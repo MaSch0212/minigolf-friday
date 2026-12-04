@@ -5,9 +5,8 @@ import { ErrorTextDirective } from './error-text.directive';
 import { TranslateService } from '../services/translate.service';
 
 @Component({
-  standalone: true,
-  imports: [ErrorTextDirective],
-  template: '<small [formControlErrors]="errors()"></small>',
+    imports: [ErrorTextDirective],
+    template: '<small [formControlErrors]="errors()"></small>'
 })
 class HostComponent {
   public readonly errors = signal<Record<string, unknown> | null>(null);

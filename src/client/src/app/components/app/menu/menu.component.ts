@@ -17,26 +17,25 @@ import { UpdateService } from '../../../services/update.service';
 import { chainSignals } from '../../../utils/signal.utils';
 
 @Component({
-  selector: 'app-menu',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CommonModule,
-    MenuModule,
-    MenubarModule,
-    OverlayPanelModule,
-    TooltipModule,
-  ],
-  templateUrl: './menu.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('flyInTopAnimation', [
-      transition(':enter', [
-        style({ transform: 'translateY(-200%)', opacity: 0 }),
-        animate('300ms ease-out', style({ transform: 'translateY(0)', opacity: 1 })),
-      ]),
-    ]),
-  ],
+    selector: 'app-menu',
+    imports: [
+        ButtonModule,
+        CommonModule,
+        MenuModule,
+        MenubarModule,
+        OverlayPanelModule,
+        TooltipModule,
+    ],
+    templateUrl: './menu.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [
+        trigger('flyInTopAnimation', [
+            transition(':enter', [
+                style({ transform: 'translateY(-200%)', opacity: 0 }),
+                animate('300ms ease-out', style({ transform: 'translateY(0)', opacity: 1 })),
+            ]),
+        ]),
+    ]
 })
 export class MenuComponent {
   private readonly _store = inject(Store);

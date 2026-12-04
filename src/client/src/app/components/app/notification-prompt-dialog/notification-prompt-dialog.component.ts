@@ -7,11 +7,10 @@ import { TranslateService } from '../../../services/translate.service';
 import { WebPushService } from '../../../services/web-push.service';
 
 @Component({
-  selector: 'app-notification-prompt-dialog',
-  standalone: true,
-  imports: [ButtonModule, DialogModule],
-  templateUrl: './notification-prompt-dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-notification-prompt-dialog',
+    imports: [ButtonModule, DialogModule],
+    templateUrl: './notification-prompt-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NotificationPromptDialogComponent {
   private readonly _webPushService = inject(WebPushService);

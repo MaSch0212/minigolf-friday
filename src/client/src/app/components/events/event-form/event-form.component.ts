@@ -19,11 +19,10 @@ import { TranslateService } from '../../../services/translate.service';
 import { hasTouchScreen } from '../../../utils/user-agent.utils';
 
 @Component({
-  selector: 'app-event-form',
-  standalone: true,
-  imports: [CalendarModule, ErrorTextDirective, MessagesModule, ReactiveFormsModule],
-  templateUrl: './event-form.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-event-form',
+    imports: [CalendarModule, ErrorTextDirective, MessagesModule, ReactiveFormsModule],
+    templateUrl: './event-form.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EventFormComponent {
   private readonly _formBuilder = inject(FormBuilder);

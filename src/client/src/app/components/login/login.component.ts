@@ -25,22 +25,21 @@ import { Logger } from '../../services/logger.service';
 import { TranslateService } from '../../services/translate.service';
 
 @Component({
-  selector: 'app-login',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CardModule,
-    CommonModule,
-    ErrorTextDirective,
-    InputTextModule,
-    OnEnterDirective,
-    PasswordModule,
-    ProgressSpinnerModule,
-    ReactiveFormsModule,
-    TooltipModule,
-  ],
-  templateUrl: './login.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-login',
+    imports: [
+        ButtonModule,
+        CardModule,
+        CommonModule,
+        ErrorTextDirective,
+        InputTextModule,
+        OnEnterDirective,
+        PasswordModule,
+        ProgressSpinnerModule,
+        ReactiveFormsModule,
+        TooltipModule,
+    ],
+    templateUrl: './login.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginComponent {
   private readonly _authService = inject(AuthService);

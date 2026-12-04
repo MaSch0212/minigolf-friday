@@ -20,18 +20,17 @@ import { Event } from '../../../../models/parsed-models';
 import { TranslateService } from '../../../../services/translate.service';
 
 @Component({
-  selector: 'app-modify-external-uri-dialog',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    DialogModule,
-    FormsModule,
-    InputGroupModule,
-    InputMaskModule,
-    InputTextModule,
-  ],
-  templateUrl: './modify-external-uri-dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-modify-external-uri-dialog',
+    imports: [
+        ButtonModule,
+        DialogModule,
+        FormsModule,
+        InputGroupModule,
+        InputMaskModule,
+        InputTextModule,
+    ],
+    templateUrl: './modify-external-uri-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ModifyExternalUriDialogComponent {
   private readonly _store = inject(Store);

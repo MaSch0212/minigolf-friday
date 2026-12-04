@@ -28,22 +28,21 @@ function userMatchesFilter(map: User | undefined, lowerCaseFilter: string): map 
 }
 
 @Component({
-  selector: 'app-users',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CommonModule,
-    FormsModule,
-    InputTextModule,
-    MessagesModule,
-    ProgressSpinnerModule,
-    UserDialogComponent,
-    UserItemComponent,
-    UserPushDialogComponent,
-  ],
-  templateUrl: './users.component.html',
-  styleUrl: './users.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-users',
+    imports: [
+        ButtonModule,
+        CommonModule,
+        FormsModule,
+        InputTextModule,
+        MessagesModule,
+        ProgressSpinnerModule,
+        UserDialogComponent,
+        UserItemComponent,
+        UserPushDialogComponent,
+    ],
+    templateUrl: './users.component.html',
+    styleUrl: './users.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UsersComponent {
   private readonly _store = inject(Store);

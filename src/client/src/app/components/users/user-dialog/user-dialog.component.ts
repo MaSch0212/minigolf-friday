@@ -44,26 +44,25 @@ import { UserItemComponent } from '../user-item/user-item.component';
 import { UserWelcomeDialogComponent } from '../user-welcome-dialog/user-welcome-dialog.component';
 
 @Component({
-  selector: 'app-user-dialog',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CheckboxModule,
-    CommonModule,
-    DialogModule,
-    FloatLabelModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
-    ListboxModule,
-    MessagesModule,
-    OverlayPanelModule,
-    ReactiveFormsModule,
-    UserItemComponent,
-    UserWelcomeDialogComponent,
-  ],
-  templateUrl: './user-dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-user-dialog',
+    imports: [
+        ButtonModule,
+        CheckboxModule,
+        CommonModule,
+        DialogModule,
+        FloatLabelModule,
+        IconFieldModule,
+        InputIconModule,
+        InputTextModule,
+        ListboxModule,
+        MessagesModule,
+        OverlayPanelModule,
+        ReactiveFormsModule,
+        UserItemComponent,
+        UserWelcomeDialogComponent,
+    ],
+    templateUrl: './user-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserDialogComponent {
   private readonly _formBuilder = inject(FormBuilder);

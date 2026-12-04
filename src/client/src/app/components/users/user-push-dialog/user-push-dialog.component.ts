@@ -12,19 +12,18 @@ import { User } from '../../../models/parsed-models';
 import { TranslateService } from '../../../services/translate.service';
 
 @Component({
-  selector: 'app-user-push-dialog',
-  standalone: true,
-  imports: [
-    AutoFocusModule,
-    ButtonModule,
-    CommonModule,
-    DialogModule,
-    InputTextModule,
-    InputTextareaModule,
-    ReactiveFormsModule,
-  ],
-  templateUrl: './user-push-dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-user-push-dialog',
+    imports: [
+        AutoFocusModule,
+        ButtonModule,
+        CommonModule,
+        DialogModule,
+        InputTextModule,
+        InputTextareaModule,
+        ReactiveFormsModule,
+    ],
+    templateUrl: './user-push-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserPushDialogComponent {
   protected readonly translations = inject(TranslateService).translations;

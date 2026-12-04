@@ -28,21 +28,20 @@ function mapMatchesFilter(
 }
 
 @Component({
-  selector: 'app-maps',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CommonModule,
-    FormsModule,
-    InputTextModule,
-    MapDialogComponent,
-    MapItemComponent,
-    MessagesModule,
-    ProgressSpinnerModule,
-  ],
-  templateUrl: './maps.component.html',
-  styleUrl: './maps.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-maps',
+    imports: [
+        ButtonModule,
+        CommonModule,
+        FormsModule,
+        InputTextModule,
+        MapDialogComponent,
+        MapItemComponent,
+        MessagesModule,
+        ProgressSpinnerModule,
+    ],
+    templateUrl: './maps.component.html',
+    styleUrl: './maps.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MapsComponent {
   private readonly _store = inject(Store);

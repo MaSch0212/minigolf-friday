@@ -21,9 +21,8 @@ class FakeControlDirective implements ControlValueAccessor {
 }
 
 @Component({
-  standalone: true,
-  imports: [FakeControlDirective, FormsModule, ResetNgModelDirective],
-  template: '<div appFakeControl [ngModel]="value" [resetNgModel]="reset"></div>',
+    imports: [FakeControlDirective, FormsModule, ResetNgModelDirective],
+    template: '<div appFakeControl [ngModel]="value" [resetNgModel]="reset"></div>'
 })
 class HostComponent {
   public value = 'saved';

@@ -18,11 +18,10 @@ import { TranslateService } from '../../../services/translate.service';
 import { selectSignal } from '../../../utils/ngrx.utils';
 
 @Component({
-  selector: 'app-user-welcome-dialog',
-  standalone: true,
-  imports: [ButtonModule, CommonModule, DialogModule, ProgressSpinnerModule],
-  templateUrl: './user-welcome-dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-user-welcome-dialog',
+    imports: [ButtonModule, CommonModule, DialogModule, ProgressSpinnerModule],
+    templateUrl: './user-welcome-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserWelcomeDialogComponent {
   private readonly _messageService = inject(MessageService);

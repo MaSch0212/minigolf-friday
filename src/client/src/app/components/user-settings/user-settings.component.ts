@@ -49,24 +49,23 @@ type NotifyTimeslotStartOption = {
 };
 
 @Component({
-  selector: 'app-user-settings',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CardModule,
-    CommonModule,
-    DropdownModule,
-    FloatLabelModule,
-    FormsModule,
-    InputSwitchModule,
-    MessagesModule,
-    ProgressSpinnerModule,
-    ResetNgModelDirective,
-    SavedFadingMessageComponent,
-  ],
-  templateUrl: './user-settings.component.html',
-  styleUrl: './user-settings.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-user-settings',
+    imports: [
+        ButtonModule,
+        CardModule,
+        CommonModule,
+        DropdownModule,
+        FloatLabelModule,
+        FormsModule,
+        InputSwitchModule,
+        MessagesModule,
+        ProgressSpinnerModule,
+        ResetNgModelDirective,
+        SavedFadingMessageComponent,
+    ],
+    templateUrl: './user-settings.component.html',
+    styleUrl: './user-settings.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserSettingsComponent {
   private readonly _store = inject(Store);

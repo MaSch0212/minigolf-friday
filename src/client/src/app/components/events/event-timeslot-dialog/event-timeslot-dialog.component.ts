@@ -40,21 +40,20 @@ import { selectSignal } from '../../../utils/ngrx.utils';
 import { hasTouchScreen } from '../../../utils/user-agent.utils';
 
 @Component({
-  selector: 'app-event-timeslot-dialog',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CalendarModule,
-    DialogModule,
-    DropdownModule,
-    ErrorTextDirective,
-    InputSwitchModule,
-    MessagesModule,
-    ReactiveFormsModule,
-  ],
-  templateUrl: './event-timeslot-dialog.component.html',
-  styleUrl: './event-timeslot-dialog.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-event-timeslot-dialog',
+    imports: [
+        ButtonModule,
+        CalendarModule,
+        DialogModule,
+        DropdownModule,
+        ErrorTextDirective,
+        InputSwitchModule,
+        MessagesModule,
+        ReactiveFormsModule,
+    ],
+    templateUrl: './event-timeslot-dialog.component.html',
+    styleUrl: './event-timeslot-dialog.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EventTimeslotDialogComponent {
   private readonly _store = inject(Store);

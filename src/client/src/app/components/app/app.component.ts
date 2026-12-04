@@ -14,21 +14,20 @@ import { AuthService } from '../../services/auth.service';
 import { WebPushService } from '../../services/web-push.service';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    CommonModule,
-    ConfirmDialogModule,
-    FooterComponent,
-    MenuComponent,
-    NotificationPromptDialogComponent,
-    RouterOutlet,
-    ToastModule,
-  ],
-  providers: [ConfirmationService, MessageService],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-root',
+    imports: [
+        CommonModule,
+        ConfirmDialogModule,
+        FooterComponent,
+        MenuComponent,
+        NotificationPromptDialogComponent,
+        RouterOutlet,
+        ToastModule,
+    ],
+    providers: [ConfirmationService, MessageService],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
   private readonly _authService = inject(AuthService);

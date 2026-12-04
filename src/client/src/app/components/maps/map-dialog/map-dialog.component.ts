@@ -23,18 +23,17 @@ import { TranslateService } from '../../../services/translate.service';
 import { selectSignal } from '../../../utils/ngrx.utils';
 
 @Component({
-  selector: 'app-map-dialog',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CommonModule,
-    DialogModule,
-    InputTextModule,
-    MessagesModule,
-    ReactiveFormsModule,
-  ],
-  templateUrl: './map-dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-map-dialog',
+    imports: [
+        ButtonModule,
+        CommonModule,
+        DialogModule,
+        InputTextModule,
+        MessagesModule,
+        ReactiveFormsModule,
+    ],
+    templateUrl: './map-dialog.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MapDialogComponent {
   private readonly _formBuilder = inject(FormBuilder);

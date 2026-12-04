@@ -4,9 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { OnEnterDirective } from './on-enter.directive';
 
 @Component({
-  standalone: true,
-  imports: [OnEnterDirective],
-  template: '<input (enterPressed)="count = count + 1" />',
+    imports: [OnEnterDirective],
+    template: '<input (enterPressed)="count = count + 1" />'
 })
 class HostComponent {
   public count = 0;
