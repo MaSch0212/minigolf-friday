@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Users;
 public class DeleteUserTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task DeleteUser_Success(DatabaseProvider databaseProvider)
+    public async Task DeleteUser_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var (user, _) = await sut.User().BuildAsync();
 
         await sut.AppClient.DeleteUserAsync(user.Id);

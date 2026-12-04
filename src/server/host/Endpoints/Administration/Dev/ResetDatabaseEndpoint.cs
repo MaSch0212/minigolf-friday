@@ -17,6 +17,6 @@ public class ResetDatabaseEndpoint(DatabaseContext databaseContext) : EndpointWi
     {
         await databaseContext.Database.EnsureDeletedAsync(ct);
         await databaseContext.Database.MigrateAsync(ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
     }
 }

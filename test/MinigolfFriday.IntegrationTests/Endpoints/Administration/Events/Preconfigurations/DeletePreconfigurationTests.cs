@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Precon
 public class DeletePreconfigurationTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task DeletePreconfiguration_Success(DatabaseProvider databaseProvider)
+    public async Task DeletePreconfiguration_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()
             .WithTimeslot(map.Id, x => x.WithPreconfiguration())
@@ -22,19 +21,14 @@ public class DeletePreconfigurationTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task DeletePreconfiguration_WithPlayers_Success(DatabaseProvider databaseProvider)
+    public async Task DeletePreconfiguration_WithPlayers_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var users = await sut.User().BuildAsync(3);
         var @event = await sut.Event()
-            .WithTimeslot(
-                map.Id,
-                x =>
-                    x.WithPreconfiguration(x =>
-                        x.WithPlayers(users.Select(x => x.User.Id).ToArray())
-                    )
+            .WithTimeslot(map.Id, x =>
+                x.WithPreconfiguration(x => x.WithPlayers(users.Select(x => x.User.Id).ToArray()))
             )
             .BuildAsync();
 

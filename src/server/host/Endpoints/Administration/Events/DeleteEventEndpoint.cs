@@ -57,7 +57,7 @@ public class DeleteEventEndpoint(
         }
 
         await databaseContext.Events.Where(x => x.Id == eventId).ExecuteDeleteAsync(ct);
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventChanged(

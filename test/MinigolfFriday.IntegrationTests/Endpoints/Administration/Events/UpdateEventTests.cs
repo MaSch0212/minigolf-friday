@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events;
 public class UpdateEventTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateEvent_Commit_PublishesEvent(DatabaseProvider databaseProvider)
+    public async Task UpdateEvent_Commit_PublishesEvent()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var @event = await sut.Event().BuildAsync();
 
@@ -18,10 +17,9 @@ public class UpdateEventTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateEvent_ExternalUri_IsStored(DatabaseProvider databaseProvider)
+    public async Task UpdateEvent_ExternalUri_IsStored()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var @event = await sut.Event().BuildAsync();
 
         await sut.AppClient.UpdateEventAsync(

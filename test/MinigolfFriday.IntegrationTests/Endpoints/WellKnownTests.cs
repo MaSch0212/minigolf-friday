@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints;
 public class WellKnownTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetWellKnownConfiguration_Success(DatabaseProvider databaseProvider)
+    public async Task GetWellKnownConfiguration_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider, getAdminToken: false);
+        await using var sut = await Sut.CreateAsync(getAdminToken: false);
         sut.AppClient.Token = null;
 
         var response = await sut.AppClient.GetWellKnownConfigurationAsync();

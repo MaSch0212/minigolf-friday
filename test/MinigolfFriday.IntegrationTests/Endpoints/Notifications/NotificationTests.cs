@@ -6,10 +6,9 @@ public class NotificationTests
     private const string PushEndpoint = "https://push.example.invalid/subscription";
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task SubscribeToNotifications_Success(DatabaseProvider databaseProvider)
+    public async Task SubscribeToNotifications_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
 
         await user.CallApi(x =>
@@ -19,7 +18,7 @@ public class NotificationTests
                     Lang = "en",
                     Endpoint = PushEndpoint,
                     P256DH = "key",
-                    Auth = "auth"
+                    Auth = "auth",
                 }
             )
         );
@@ -29,10 +28,9 @@ public class NotificationTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UnsubscribeFromNotifications_Success(DatabaseProvider databaseProvider)
+    public async Task UnsubscribeFromNotifications_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         await user.CallApi(x =>
             x.SubscribeToNotificationsAsync(
@@ -41,7 +39,7 @@ public class NotificationTests
                     Lang = "en",
                     Endpoint = PushEndpoint,
                     P256DH = "key",
-                    Auth = "auth"
+                    Auth = "auth",
                 }
             )
         );
@@ -55,10 +53,9 @@ public class NotificationTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task SendNotification_Success(DatabaseProvider databaseProvider)
+    public async Task SendNotification_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
 
         var send = () =>

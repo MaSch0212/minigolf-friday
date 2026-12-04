@@ -4,12 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Instan
 public class SetEventInstancesEditingTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task SetEventInstancesEditing_SetsAndClearsEditor(
-        DatabaseProvider databaseProvider
-    )
+    public async Task SetEventInstancesEditing_SetsAndClearsEditor()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var admin = await sut.User().WithRoles(Role.Admin).BuildAsync();
         var @event = await sut.Event().BuildAsync();
 

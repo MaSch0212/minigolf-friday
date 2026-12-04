@@ -4,12 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Events;
 public class PatchPlayerEventRegistrationsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task PatchPlayerEventRegistrations_AddAndRemove_Success(
-        DatabaseProvider databaseProvider
-    )
+    public async Task PatchPlayerEventRegistrations_AddAndRemove_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event().WithTimeslot(map.Id).BuildAsync();
@@ -21,7 +18,7 @@ public class PatchPlayerEventRegistrationsTests
             {
                 TimeslotId = timeslotId,
                 UserId = user.User.Id,
-                IsRegistered = true
+                IsRegistered = true,
             }
         );
         var added = await sut.AppClient.GetEventAsync(@event.Id);
@@ -31,7 +28,7 @@ public class PatchPlayerEventRegistrationsTests
             {
                 TimeslotId = timeslotId,
                 UserId = user.User.Id,
-                IsRegistered = false
+                IsRegistered = false,
             }
         );
         var removed = await sut.AppClient.GetEventAsync(@event.Id);

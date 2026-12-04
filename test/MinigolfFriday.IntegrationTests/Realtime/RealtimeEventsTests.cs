@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Realtime;
 public class RealtimeEventsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateMap_SendsMapChanged(DatabaseProvider databaseProvider)
+    public async Task CreateMap_SendsMapChanged()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         await using var listener = await RealtimeListener.ConnectAsync(
             sut.AppBaseUrl,
             sut.AdminToken,
@@ -22,10 +21,9 @@ public class RealtimeEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateUser_SendsUserChanged(DatabaseProvider databaseProvider)
+    public async Task CreateUser_SendsUserChanged()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         await using var listener = await RealtimeListener.ConnectAsync(
             sut.AppBaseUrl,
             sut.AdminToken,
@@ -39,10 +37,9 @@ public class RealtimeEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateEvent_SendsEventChanged(DatabaseProvider databaseProvider)
+    public async Task UpdateEvent_SendsEventChanged()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var created = await sut.Event().BuildAsync();
         await using var listener = await RealtimeListener.ConnectAsync(
             sut.AppBaseUrl,
@@ -58,12 +55,9 @@ public class RealtimeEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task Register_SendsPlayerEventRegistrationChanged(
-        DatabaseProvider databaseProvider
-    )
+    public async Task Register_SendsPlayerEventRegistrationChanged()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var created = await sut.Event()
@@ -81,7 +75,7 @@ public class RealtimeEventsTests
                 created.Id,
                 new()
                 {
-                    TimeslotRegistrations = [new() { TimeslotId = created.Timeslots.Single().Id }]
+                    TimeslotRegistrations = [new() { TimeslotId = created.Timeslots.Single().Id }],
                 }
             )
         );
@@ -91,10 +85,9 @@ public class RealtimeEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUserSettings_SendsUserSettingsChanged(DatabaseProvider databaseProvider)
+    public async Task UpdateUserSettings_SendsUserSettingsChanged()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         await using var listener = await RealtimeListener.ConnectAsync(
             sut.AppBaseUrl,

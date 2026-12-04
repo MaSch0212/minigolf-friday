@@ -12,10 +12,9 @@ internal interface IHttpClientAccessor
     HttpClient HttpClient { get; }
 }
 
-[TestClass]
 internal sealed class Sut : IAsyncDisposable, IHttpClientAccessor
 {
-    private static readonly ConcurrentQueue<AppContainer> _freeSqliteAppContainers = new();
+    private static readonly ConcurrentQueue<AppContainer> _freeAppContainers = new();
 
     private readonly AppContainer _app;
     private readonly HttpClient _httpClient;
@@ -58,7 +57,7 @@ internal sealed class Sut : IAsyncDisposable, IHttpClientAccessor
         {
             await TraceContainerLog(App, _start);
             await AppClient.ResetDatabase();
-            GetAppContainerQueue(_app.DatabaseProvider).Enqueue(_app);
+            _freeAppContainers.Enqueue(_app);
         }
         catch
         {
@@ -82,15 +81,11 @@ internal sealed class Sut : IAsyncDisposable, IHttpClientAccessor
         Trace.WriteLine($"{containerName} (stderr):\n{stderr}");
     }
 
-    public static async Task<Sut> CreateAsync(
-        DatabaseProvider databaseProvider,
-        bool getAdminToken = true
-    )
+    public static async Task<Sut> CreateAsync(bool getAdminToken = true)
     {
         var start = DateTime.Now;
-        var queue = GetAppContainerQueue(databaseProvider);
-        if (!queue.TryDequeue(out var container))
-            container = await CreateContainerAsync(databaseProvider);
+        if (!_freeAppContainers.TryDequeue(out var container))
+            container = await CreateContainerAsync();
         try
         {
             var scope = new Sut(start, container);
@@ -104,53 +99,22 @@ internal sealed class Sut : IAsyncDisposable, IHttpClientAccessor
         }
         catch
         {
-            queue.Enqueue(container);
+            _freeAppContainers.Enqueue(container);
             throw;
         }
     }
 
-    [AssemblyInitialize]
-    public static void InitializeAssembly(TestContext _)
+    public static Task DisposeContainersAsync() =>
+        Task.WhenAll(_freeAppContainers.Select(x => x.Container.DisposeAsync().AsTask()));
+
+    private static async Task<AppContainer> CreateContainerAsync()
     {
-        AssertionOptions.AssertEquivalencyUsing(options =>
-            options
-                .Using<DateTimeOffset>(ctx =>
-                    ctx.Subject.Should().BeCloseTo(ctx.Expectation, TimeSpan.FromSeconds(1))
-                )
-                .WhenTypeIs<DateTimeOffset>()
-        );
-    }
-
-    [AssemblyCleanup]
-    public static async Task CleanupAssembly()
-    {
-        await Task.WhenAll(
-            _freeSqliteAppContainers.Select(x => x.Container.DisposeAsync().AsTask())
-        );
-    }
-
-    private static ConcurrentQueue<AppContainer> GetAppContainerQueue(
-        DatabaseProvider databaseProvider
-    ) =>
-        databaseProvider switch
-        {
-            DatabaseProvider.Sqlite => _freeSqliteAppContainers,
-            _ => throw new ArgumentOutOfRangeException(nameof(databaseProvider))
-        };
-
-    private static async Task<AppContainer> CreateContainerAsync(DatabaseProvider databaseProvider)
-    {
-        if (databaseProvider != DatabaseProvider.Sqlite)
-            throw new ArgumentOutOfRangeException(nameof(databaseProvider));
-
         var tokenExpiration = TimeSpan.FromSeconds(Random.Shared.Next(300, 180000));
-        var container = new ContainerBuilder()
-            .WithImage("masch0212/minigolf-friday:intttest")
+        var container = new ContainerBuilder("masch0212/minigolf-friday:intttest")
             .WithPortBinding(80, true)
             .WithEnvironment("LOGGING__LOGLEVEL__MICROSOFT.ASPNETCORE", "Information")
             .WithEnvironment("LOGGING__ENABLEDBLOGGING", "true")
             .WithEnvironment("AUTHENTICATION__JWT__EXPIRATION", tokenExpiration.ToString())
-            .WithEnvironment("DATABASE__PROVIDER", databaseProvider.ToString())
             .WithEnvironment(
                 "DATABASE__SQLITECONNECTIONSTRING",
                 "Data Source=data/MinigolfFriday.db"
@@ -169,12 +133,8 @@ internal sealed class Sut : IAsyncDisposable, IHttpClientAccessor
             throw;
         }
 
-        return new(container, tokenExpiration, databaseProvider);
+        return new(container, tokenExpiration);
     }
 
-    private record AppContainer(
-        IContainer Container,
-        TimeSpan TokenExpiration,
-        DatabaseProvider DatabaseProvider
-    );
+    private record AppContainer(IContainer Container, TimeSpan TokenExpiration);
 }

@@ -48,6 +48,6 @@ public class GetUserLoginTokenEndpoint(DatabaseContext databaseContext, IIdServi
             return;
         }
 
-        await SendAsync(new(user.LoginToken), cancellation: ct);
+        await Send.ResponseAsync(new(user.LoginToken), cancellation: ct);
     }
 }

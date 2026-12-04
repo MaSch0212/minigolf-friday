@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.UserSettings;
 public class UserSettingsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetUserSettings_Default_Success(DatabaseProvider databaseProvider)
+    public async Task GetUserSettings_Default_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
 
         var response = await user.CallApi(x => x.GetUserSettingsAsync());
@@ -22,16 +21,15 @@ public class UserSettingsTests
                     NotifyOnEventStart = true,
                     NotifyOnEventUpdated = true,
                     NotifyOnTimeslotStart = true,
-                    SecondsToNotifyBeforeTimeslotStart = 600
+                    SecondsToNotifyBeforeTimeslotStart = 600,
                 }
             );
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUserSettings_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateUserSettings_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
 
         await user.CallApi(x =>

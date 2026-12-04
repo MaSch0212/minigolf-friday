@@ -80,7 +80,7 @@ public class GetPlayerEventsEndpoint(
 
         DateOnly? nextContinuation = events.Length == req.Amount ? events[^1].Date : null;
 
-        await SendAsync(
+        await Send.ResponseAsync(
             new(events, nextContinuation?.ToString(CONTINUATION_FORMAT)),
             cancellation: ct
         );

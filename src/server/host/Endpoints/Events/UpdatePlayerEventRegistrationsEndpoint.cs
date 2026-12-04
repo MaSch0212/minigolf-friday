@@ -117,7 +117,7 @@ public class UpdatePlayerEventRegistrationsEndpoint(
                 TimeslotId = idService.EventTimeslot.DecodeSingle(x.TimeslotId),
                 FallbackTimeslotId = x.FallbackTimeslotId == null
                     ? null
-                    : (long?)idService.EventTimeslot.DecodeSingle(x.FallbackTimeslotId)
+                    : (long?)idService.EventTimeslot.DecodeSingle(x.FallbackTimeslotId),
             })
             .ToArray();
         databaseContext.EventTimeslotRegistrations.RemoveRange(
@@ -139,7 +139,7 @@ public class UpdatePlayerEventRegistrationsEndpoint(
                     {
                         EventTimeslot = databaseContext.EventTimeslotById(reg.TimeslotId),
                         Player = databaseContext.UserById(userId),
-                        FallbackEventTimeslot = fallbackTimeslot
+                        FallbackEventTimeslot = fallbackTimeslot,
                     }
                 );
             }
@@ -149,7 +149,7 @@ public class UpdatePlayerEventRegistrationsEndpoint(
             }
         }
         await databaseContext.SaveChangesAsync(ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.PlayerEventRegistrationChanged(

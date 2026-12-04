@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Instan
 public class PutEventInstancesTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task PutEventInstances_ReplacesGroups(DatabaseProvider databaseProvider)
+    public async Task PutEventInstances_ReplacesGroups()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var users = await sut.User().BuildAsync(10);
         var @event = await sut.Event()

@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Events;
 public class GetPlayerEventsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetPlayerEvents_Multiple_Success(DatabaseProvider databaseProvider)
+    public async Task GetPlayerEvents_Multiple_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var events = await sut.Event()
@@ -25,10 +24,9 @@ public class GetPlayerEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetPlayerEvents_Multiple_Not_Commited(DatabaseProvider databaseProvider)
+    public async Task GetPlayerEvents_Multiple_Not_Commited()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var events = await sut.Event()
@@ -58,10 +56,10 @@ public class GetPlayerEventsTests
                 {
                     Id = x.Id,
                     IsFallbackAllowed = x.IsFallbackAllowed,
-                    Time = x.Time
+                    Time = x.Time,
                 })
                 .ToArray(),
-            PlayerEventRegistrations = []
+            PlayerEventRegistrations = [],
         });
     }
 }

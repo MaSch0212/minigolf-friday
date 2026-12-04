@@ -26,6 +26,6 @@ public class GetMapsEndpoint(DatabaseContext databaseContext, IMinigolfMapMapper
             .Maps.Select(minigolfMapMapper.MapMinigolfMapExpression)
             .ToArrayAsync(ct);
 
-        await SendAsync(new(maps), cancellation: ct);
+        await Send.ResponseAsync(new(maps), cancellation: ct);
     }
 }

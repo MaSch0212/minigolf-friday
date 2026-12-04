@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
@@ -19,6 +19,7 @@
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="Newtonsoft.Json" />
     <PackageReference Include="MSTest.TestFramework" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
     <PackageReference Include="Testcontainers" />
@@ -26,14 +27,12 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/server/host/MinigolfFriday.Host.csproj" ReferenceOutputAssembly="false" />
-    <ProjectReference Include="../../src/server/domain/MinigolfFriday.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
     <Using Include="FluentAssertions" />
     <Using Include="MinigolfFriday.IntegrationTests.Api" />
-    <Using Include="MinigolfFriday.Domain.Models.DatabaseProvider" Alias="DatabaseProvider" />
   </ItemGroup>
 
 </Project>

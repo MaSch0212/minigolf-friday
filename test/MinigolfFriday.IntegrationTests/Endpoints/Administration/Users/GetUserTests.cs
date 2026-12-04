@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Users;
 public class GetUserTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetUser_Success(DatabaseProvider databaseProvider)
+    public async Task GetUser_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var (user, _) = await sut.User().BuildAsync();
 
         var response = await sut.AppClient.GetUserAsync(user.Id);
@@ -16,10 +15,9 @@ public class GetUserTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetUser_WithPrefs_Success(DatabaseProvider databaseProvider)
+    public async Task GetUser_WithPrefs_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var users = await sut.User().BuildAsync(2);
         var (user, _) = await sut.User()
             .WithAvoidedPlayers(users[0].User.Id)

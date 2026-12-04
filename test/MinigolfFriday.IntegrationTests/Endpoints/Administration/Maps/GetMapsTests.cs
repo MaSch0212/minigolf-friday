@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Maps;
 public class GetMapsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetMaps_Single_Success(DatabaseProvider databaseProvider)
+    public async Task GetMaps_Single_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
 
         var response = await sut.AppClient.GetMapsAsync();
@@ -16,10 +15,9 @@ public class GetMapsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetMaps_Multiple_Success(DatabaseProvider databaseProvider)
+    public async Task GetMaps_Multiple_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var maps = await sut.MinigolfMap().BuildAsync(3);
 
         var response = await sut.AppClient.GetMapsAsync();

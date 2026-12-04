@@ -4,12 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Events;
 public class UpdatePlayerEventRegistrationsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdatePlayerEventRegistrations_WithFallback_Success(
-        DatabaseProvider databaseProvider
-    )
+    public async Task UpdatePlayerEventRegistrations_WithFallback_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()
@@ -28,8 +25,8 @@ public class UpdatePlayerEventRegistrationsTests
                 {
                     TimeslotRegistrations =
                     [
-                        new() { TimeslotId = first, FallbackTimeslotId = second }
-                    ]
+                        new() { TimeslotId = first, FallbackTimeslotId = second },
+                    ],
                 }
             )
         );
@@ -41,12 +38,9 @@ public class UpdatePlayerEventRegistrationsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdatePlayerEventRegistrations_Remove_Success(
-        DatabaseProvider databaseProvider
-    )
+    public async Task UpdatePlayerEventRegistrations_Remove_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()

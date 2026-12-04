@@ -63,6 +63,6 @@ public class GetEventInstancesEndpoint(
                 x.Select(x => x.Model).ToArray()
             ))
             .ToArray();
-        await SendAsync(new(instances), cancellation: ct);
+        await Send.ResponseAsync(new(instances), cancellation: ct);
     }
 }

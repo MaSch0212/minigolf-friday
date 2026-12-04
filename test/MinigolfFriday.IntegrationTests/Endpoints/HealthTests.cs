@@ -6,10 +6,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints;
 public class HealthTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task Health_Success(DatabaseProvider databaseProvider)
+    public async Task Health_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider, getAdminToken: false);
+        await using var sut = await Sut.CreateAsync(getAdminToken: false);
         using var client = new HttpClient();
 
         var response = await client.GetAsync($"{sut.AppBaseUrl}/healthz");

@@ -24,6 +24,6 @@ public class SetRegistrationDeadlineEndpoint(DatabaseContext databaseContext, II
             x => x.SetProperty(x => x.RegistrationDeadline, req.Deadline),
             ct
         );
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
     }
 }

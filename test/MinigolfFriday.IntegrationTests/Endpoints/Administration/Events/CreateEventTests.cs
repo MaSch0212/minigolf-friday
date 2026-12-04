@@ -4,15 +4,14 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events;
 public class CreateEventTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateEvent_Success(DatabaseProvider databaseProvider)
+    public async Task CreateEvent_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
 
         var request = new CreateEventRequest()
         {
             Date = DateTime.Now.Date,
-            RegistrationDeadline = DateTime.Now.Date.AddHours(19)
+            RegistrationDeadline = DateTime.Now.Date.AddHours(19),
         };
         var response = await sut.AppClient.CreateEventAsync(request);
 

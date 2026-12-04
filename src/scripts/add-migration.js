@@ -19,24 +19,17 @@ if (buildResult.status !== 0) {
   process.exit(buildResult.status);
 }
 
-migrate("Sqlite");
-migrate("MsSql");
-migrate("PostgreSql");
-
-function migrate(provider) {
-  spawnSync(
-    "dotnet",
-    [
-      "ef",
-      "migrations",
-      "add",
-      name,
-      `--project=../migrations/${provider.toLowerCase()}`,
-      "--no-build",
-      "--",
-      `--database:provider=${provider}`,
-      "--database:skipmigration=true",
-    ],
-    { cwd: path.resolve(repoRootDir, "src/server/host"), stdio: "inherit" }
-  );
-}
+spawnSync(
+  "dotnet",
+  [
+    "ef",
+    "migrations",
+    "add",
+    name,
+    "--project=../migrations/sqlite",
+    "--no-build",
+    "--",
+    "--database:skipmigration=true",
+  ],
+  { cwd: path.resolve(repoRootDir, "src/server/host"), stdio: "inherit" }
+);

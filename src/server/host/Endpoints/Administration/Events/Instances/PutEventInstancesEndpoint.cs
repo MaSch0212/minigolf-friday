@@ -66,7 +66,7 @@ public class PutEventInstancesEndpoint(
                     ))
                     .ToArray(),
                 e.RegistrationDeadline,
-                e.StartedAt
+                e.StartedAt,
             })
             .FirstOrDefaultAsync(ct);
 
@@ -95,7 +95,7 @@ public class PutEventInstancesEndpoint(
 
         await eventInstanceService.PersistEventInstancesAsync(req.Instances, ct);
 
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventInstancesChanged(idService.Event.Encode(eventId)),
@@ -186,7 +186,7 @@ public class PutEventInstancesEndpoint(
                             i.Players.Count
                         ))
                         .ToArray()
-                )
+                ),
             })
             .ToArrayAsync(ct);
         foreach (var notification in notifications)

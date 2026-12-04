@@ -38,6 +38,6 @@ public class GetUserSettingsEndpoint(
             .Users.Where(x => x.Id == userId)
             .Select(userSettingsMapper.MapUserToUserSettingsExpression)
             .FirstOrDefaultAsync(ct);
-        await SendAsync(new(settings ?? new()), cancellation: ct);
+        await Send.ResponseAsync(new(settings ?? new()), cancellation: ct);
     }
 }
