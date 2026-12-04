@@ -3,6 +3,12 @@
  * `@awdlab/jig-playwright`, so that moving to jig means changing these exports.
  */
 export { PngButtonHarness as ButtonHarness } from './primeng/button';
+export { PngCheckboxHarness as CheckboxHarness } from './primeng/checkbox';
+export { PngConfirmDialogHarness as ConfirmDialogHarness } from './primeng/confirm-dialog';
+export { PngDialogHarness as DialogHarness } from './primeng/dialog';
 export { PngHarness as Harness } from './primeng/harness';
+export { PngIconHarness as IconHarness } from './primeng/icon';
 export { PngInputHarness as InputHarness } from './primeng/input';
+export { PngListBoxHarness as ListBoxHarness } from './primeng/list-box';
 export { PngSpinnerHarness as SpinnerHarness } from './primeng/spinner';
+export { PngToastHostHarness as ToastHostHarness } from './primeng/toast';

@@ -1,4 +1,5 @@
 <p-dialog
+  data-testid="push-dialog"
   [header]="translations.users_notificationDialog_dialogTitle()"
   [visible]="visible()"
   (visibleChange)="visible.set($event)"
@@ -14,6 +15,7 @@
 
     <span class="p-float-label">
       <input
+        data-testid="push-title"
         pInputText
         [id]="id('title')"
         type="text"
@@ -28,6 +30,7 @@
 
     <span class="p-float-label">
       <textarea
+        data-testid="push-body"
         pInputTextarea
         [id]="id('body')"
         formControlName="body"
@@ -45,6 +48,7 @@
       (onClick)="close()"
     />
     <p-button
+      data-testid="push-send"
       [disabled]="isLoading()"
       label="{{ translations.shared_send() }}"
       (onClick)="submit()"

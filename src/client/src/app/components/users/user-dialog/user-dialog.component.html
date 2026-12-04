@@ -1,4 +1,5 @@
 <p-dialog
+  data-testid="user-dialog"
   [header]="
     userToUpdate()
       ? translations.users_dialog_editHeader(userToUpdate())
@@ -10,9 +11,9 @@
   [draggable]="false"
   [resizable]="false"
 >
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" [formGroup]="form">
+  <div class="sm:grid-cols-2 grid grid-cols-1 gap-6" [formGroup]="form">
     @if (hasFailed()) {
-      <p-messages class="-mt-4 sm:col-span-2" severity="error">
+      <p-messages class="sm:col-span-2 -mt-4" severity="error">
         <ng-template pTemplate>
           <span class="i-[mdi--close-circle-outline] mr-2"></span>
           <span
@@ -24,17 +25,25 @@
     }
 
     <span class="p-float-label required sm:col-span-2">
-      <input pInputText [id]="id('alias')" type="text" formControlName="alias" autocomplete="off" />
+      <input
+        data-testid="user-alias"
+        pInputText
+        [id]="id('alias')"
+        type="text"
+        formControlName="alias"
+        autocomplete="off"
+      />
       <label [htmlFor]="id('alias')">{{ translations.users_dialog_alias() }}</label>
     </span>
 
     @if (userToUpdate()) {
-      <div class="flex flex-row gap-2 sm:col-span-2">
+      <div class="sm:col-span-2 flex flex-row gap-2">
         <p-iconField class="p-float-label min-w-0 grow" [iconPosition]="'right'">
           @if (isTokenLoading()) {
             <p-inputIcon styleClass="i-[mdi--loading] animate-spin" />
           } @else if (!tokenVisible()) {
             <p-inputIcon
+              data-testid="user-token-show"
               styleClass="i-[mdi--eye-outline] cursor-pointer"
               (click)="loadLoginToken()"
             ></p-inputIcon>
@@ -45,6 +54,7 @@
             ></p-inputIcon>
           }
           <input
+            data-testid="user-token"
             pInputText
             [id]="id('loginToken')"
             [type]="tokenVisible() ? 'text' : 'password'"
@@ -55,6 +65,7 @@
           <label [htmlFor]="id('loginToken')">{{ translations.users_dialog_loginToken() }}</label>
         </p-iconField>
         <p-button
+          data-testid="user-welcome-open"
           icon="i-[mdi--book-open-blank-variant-outline]"
           (onClick)="openUserWelcomeDialog()"
         />
@@ -65,16 +76,19 @@
       <h4 class="m-0 mb-2">{{ translations.users_dialog_roles_title() }}</h4>
       <div class="flex flex-row flex-wrap gap-x-4 gap-y-2">
         <p-checkbox
+          data-testid="user-role-player"
           formControlName="isPlayer"
           [binary]="true"
           [label]="translations.users_dialog_roles_player()"
         />
         <p-checkbox
+          data-testid="user-role-admin"
           formControlName="isAdmin"
           [binary]="true"
           [label]="translations.users_dialog_roles_admin()"
         />
         <p-checkbox
+          data-testid="user-role-developer"
           formControlName="isDeveloper"
           [binary]="true"
           [label]="translations.users_dialog_roles_developer()"
@@ -88,6 +102,7 @@
           >👎 {{ translations.users_dialog_avoid() }}</label
         >
         <p-button
+          data-testid="user-avoid-add"
           icon="i-[mdi--plus]"
           [rounded]="true"
           [text]="true"
@@ -98,11 +113,13 @@
       </div>
       @for (user of avoidUsers(); track user.id; let index = $index) {
         <div
+          data-testid="user-avoid-row"
           class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
           [class.border-b-[1px]]="index > 0"
         >
           <app-user-item [user]="user" class="min-w-0 grow" />
           <p-button
+            data-testid="user-avoid-remove"
             icon="i-[mdi--delete]"
             [rounded]="true"
             [text]="true"
@@ -115,12 +132,13 @@
       }
     </span>
 
-    <span class="flex flex-col gap-1 sm:gap-2">
+    <span class="sm:gap-2 flex flex-col gap-1">
       <div class="flex flex-row items-center gap-1">
         <label class="grow" [htmlFor]="id('prefer')"
           >👍 {{ translations.users_dialog_prefer() }}</label
         >
         <p-button
+          data-testid="user-prefer-add"
           icon="i-[mdi--plus]"
           [rounded]="true"
           [text]="true"
@@ -131,11 +149,13 @@
       </div>
       @for (user of preferUsers(); track user.id; let index = $index) {
         <div
+          data-testid="user-prefer-row"
           class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
           [class.border-b-[1px]]="index > 0"
         >
           <app-user-item [user]="user" class="min-w-0 grow" />
           <p-button
+            data-testid="user-prefer-remove"
             icon="i-[mdi--delete]"
             [rounded]="true"
             [text]="true"
@@ -156,6 +176,7 @@
       (onClick)="close()"
     />
     <p-button
+      data-testid="user-save"
       [disabled]="isLoading()"
       label="{{ translations.shared_save() }}"
       (onClick)="submit()"
@@ -166,6 +187,7 @@
 <p-overlayPanel #addAvoidPanel styleClass="p-0">
   <ng-template pTemplate="content">
     <p-listbox
+      data-testid="user-avoid-options"
       [autofocus]="true"
       styleClass="border-none"
       [options]="unassignedUsers()"
@@ -184,6 +206,7 @@
 <p-overlayPanel #addPreferPanel styleClass="p-0">
   <ng-template pTemplate="content">
     <p-listbox
+      data-testid="user-prefer-options"
       [autofocus]="true"
       styleClass="border-none"
       [options]="unassignedUsers()"

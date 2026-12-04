@@ -14,6 +14,7 @@
         <span class="p-input-icon-left">
           <i class="i-[mdi--magnify]"></i>
           <input
+            data-testid="users-filter"
             class="w-full max-w-[350px]"
             type="text"
             pInputText
@@ -24,6 +25,7 @@
         </span>
       </div>
       <p-button
+        data-testid="users-add"
         icon="i-[mdi--plus]"
         label="{{ translations.shared_add() }}"
         (onClick)="dialog.create(filter()); filter.set('')"
@@ -33,12 +35,14 @@
       <div class="rounded-lg border-[1px] border-solid border-surface-d bg-surface-a">
         @for (user of users(); track user.id; let index = $index) {
           <div
+            data-testid="user-row"
             class="flex min-w-0 flex-row items-center gap-2 border-0 border-solid border-surface-d p-2 pl-4"
             [class.border-t-[1px]]="index > 0"
           >
             <app-user-item [user]="user" class="min-w-0 grow" />
             @if (user.hasPushSubscription) {
               <p-button
+                data-testid="user-push"
                 icon="i-[mdi--bell]"
                 [rounded]="true"
                 [text]="true"
@@ -47,6 +51,7 @@
               />
             }
             <p-button
+              data-testid="user-edit"
               icon="i-[mdi--pencil]"
               [rounded]="true"
               [text]="true"
@@ -54,6 +59,7 @@
               (onClick)="dialog.edit(user)"
             />
             <p-button
+              data-testid="user-delete"
               icon="i-[mdi--delete]"
               [rounded]="true"
               [text]="true"
@@ -67,6 +73,7 @@
           <div class="flex min-w-0 items-center gap-2">
             <span class="i-[mdi--crown]"></span> {{ translations.users_footer_admins() }}:
             <span
+              data-testid="users-admin-count"
               class="inline-block rounded-full bg-primary pl-2 pr-2 text-center font-bold text-primary-text"
               >{{ admins().length }}
             </span>
@@ -74,6 +81,7 @@
           <div class="flex min-w-0 items-center gap-2">
             <span class="i-[mdi--account]"></span> {{ translations.users_footer_players() }}:
             <span
+              data-testid="users-player-count"
               class="inline-block rounded-full bg-primary pl-2 pr-2 text-center font-bold text-primary-text"
               >{{ players().length }}
             </span>
