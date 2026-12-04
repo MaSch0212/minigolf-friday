@@ -1,4 +1,9 @@
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptorsFromDi,
+  withXhr,
+} from "@angular/common/http";
 import {
   ApplicationConfig,
   provideExperimentalZonelessChangeDetection,
@@ -6,36 +11,36 @@ import {
   APP_INITIALIZER,
   inject,
   Injector,
-} from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { provideRouter } from '@angular/router';
-import { provideServiceWorker } from '@angular/service-worker';
-import { provideRouterStore, routerReducer } from '@ngrx/router-store';
-import { provideStore } from '@ngrx/store';
-import { provideStoreDevtools } from '@ngrx/store-devtools';
+} from "@angular/core";
+import { provideAnimations } from "@angular/platform-browser/animations";
+import { provideRouter } from "@angular/router";
+import { provideServiceWorker } from "@angular/service-worker";
+import { provideRouterStore, routerReducer } from "@ngrx/router-store";
+import { provideStore } from "@ngrx/store";
+import { provideStoreDevtools } from "@ngrx/store-devtools";
 
-import { provideAppState } from './+state/app';
-import { provideEventsState } from './+state/events';
-import { provideMapsState } from './+state/maps';
-import { providePlayerEventsState } from './+state/player-events';
-import { provideUserSettingsState } from './+state/user-settings';
-import { provideUsersState } from './+state/users';
-import { provideApi } from './api/services';
-import { routes } from './app.routes';
-import { environment } from './environments/environment';
-import { AuthInterceptor } from './services/auth.interceptor';
-import { AuthService } from './services/auth.service';
-import { ThemeService } from './services/theme.service';
-import { UpdateService } from './services/update.service';
-import { WebPushService } from './services/web-push.service';
+import { provideAppState } from "./+state/app";
+import { provideEventsState } from "./+state/events";
+import { provideMapsState } from "./+state/maps";
+import { providePlayerEventsState } from "./+state/player-events";
+import { provideUserSettingsState } from "./+state/user-settings";
+import { provideUsersState } from "./+state/users";
+import { provideApi } from "./api/services";
+import { routes } from "./app.routes";
+import { environment } from "./environments/environment";
+import { AuthInterceptor } from "./services/auth.interceptor";
+import { AuthService } from "./services/auth.service";
+import { ThemeService } from "./services/theme.service";
+import { UpdateService } from "./services/update.service";
+import { WebPushService } from "./services/web-push.service";
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideExperimentalZonelessChangeDetection(),
     provideRouter(routes),
     provideAnimations(),
-    provideHttpClient(withInterceptorsFromDi()),
-    provideApi({ rootUrl: '' }),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
+    provideApi({ rootUrl: "" }),
     provideStore({
       router: routerReducer,
     }),
@@ -52,9 +57,9 @@ export const appConfig: ApplicationConfig = {
     providePlayerEventsState(),
     provideUserSettingsState(),
     environment.getProviders(),
-    provideServiceWorker('ngsw-worker.js', {
+    provideServiceWorker("ngsw-worker.js", {
       enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000',
+      registrationStrategy: "registerWhenStable:30000",
     }),
     {
       provide: HTTP_INTERCEPTORS,

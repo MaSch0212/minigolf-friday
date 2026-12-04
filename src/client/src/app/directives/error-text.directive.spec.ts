@@ -1,19 +1,25 @@
-import { Component, provideExperimentalZonelessChangeDetection, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import {
+  Component,
+  provideExperimentalZonelessChangeDetection,
+  signal,
+  ChangeDetectionStrategy,
+} from "@angular/core";
+import { TestBed } from "@angular/core/testing";
 
-import { ErrorTextDirective } from './error-text.directive';
-import { TranslateService } from '../services/translate.service';
+import { ErrorTextDirective } from "./error-text.directive";
+import { TranslateService } from "../services/translate.service";
 
 @Component({
-    imports: [ErrorTextDirective],
-    template: '<small [formControlErrors]="errors()"></small>'
+  imports: [ErrorTextDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<small [formControlErrors]="errors()"></small>',
 })
 class HostComponent {
   public readonly errors = signal<Record<string, unknown> | null>(null);
 }
 
-describe('ErrorTextDirective', () => {
-  it('shows the translation of the first error', async () => {
+describe("ErrorTextDirective", () => {
+  it("shows the translation of the first error", async () => {
     TestBed.configureTestingModule({
       providers: [
         provideExperimentalZonelessChangeDetection(),
@@ -26,6 +32,6 @@ describe('ErrorTextDirective', () => {
     fixture.componentInstance.errors.set({ required: true });
     await fixture.whenStable();
 
-    expect(fixture.nativeElement.textContent).toBe('t:validation_required');
+    expect(fixture.nativeElement.textContent).toBe("t:validation_required");
   });
 });

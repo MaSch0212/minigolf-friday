@@ -1,14 +1,19 @@
-import { Component, Directive, provideExperimentalZonelessChangeDetection } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { Subject } from 'rxjs';
+import {
+  Component,
+  Directive,
+  provideExperimentalZonelessChangeDetection,
+  ChangeDetectionStrategy,
+} from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from "@angular/forms";
+import { Subject } from "rxjs";
 
-import { ResetNgModelDirective } from './reset-ng-model.directive';
+import { ResetNgModelDirective } from "./reset-ng-model.directive";
 
 const written: unknown[] = [];
 
 @Directive({
-  selector: '[appFakeControl]',
+  selector: "[appFakeControl]",
   standalone: true,
   providers: [{ provide: NG_VALUE_ACCESSOR, multi: true, useExisting: FakeControlDirective }],
 })
@@ -21,16 +26,17 @@ class FakeControlDirective implements ControlValueAccessor {
 }
 
 @Component({
-    imports: [FakeControlDirective, FormsModule, ResetNgModelDirective],
-    template: '<div appFakeControl [ngModel]="value" [resetNgModel]="reset"></div>'
+  imports: [FakeControlDirective, FormsModule, ResetNgModelDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<div appFakeControl [ngModel]="value" [resetNgModel]="reset"></div>',
 })
 class HostComponent {
-  public value = 'saved';
+  public value = "saved";
   public readonly reset = new Subject<void>();
 }
 
-describe('ResetNgModelDirective', () => {
-  it('writes the model value again when the observable emits', async () => {
+describe("ResetNgModelDirective", () => {
+  it("writes the model value again when the observable emits", async () => {
     TestBed.configureTestingModule({ providers: [provideExperimentalZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(HostComponent);
     fixture.autoDetectChanges();
@@ -40,6 +46,6 @@ describe('ResetNgModelDirective', () => {
 
     fixture.componentInstance.reset.next();
 
-    expect(written).toEqual(['saved']);
+    expect(written).toEqual(["saved"]);
   });
 });

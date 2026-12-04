@@ -1,13 +1,13 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col">
   <div class="absolute right-4 z-50 mt-4 rounded-2xl bg-primary opacity-75">
     @if (hasFailed() || isBusy() || event()) {
-      @if (user()?.roles?.includes('admin') && event()) {
+      @if (user()?.roles?.includes("admin") && event()) {
         <p-button
           [pTooltip]="translations.shared_edit()"
           [text]="true"
           [rounded]="true"
           icon="i-[mdi--pencil] bg-primary-text"
-          [routerLink]="['/manage', 'events', event()?.id]"
+          [routerLink]="['/manage', 'events', $safeNavigationMigration(event()?.id)]"
         />
       }
     }
@@ -29,31 +29,31 @@
     <div class="flex flex-col gap-2 overflow-auto py-4">
       @if (event(); as event) {
         <p-card data-testid="player-event-info">
-          <div class="xs:grid-cols-2 xs:gap-2 grid grid-cols-1 gap-0">
+          <div class="grid grid-cols-1 gap-0 xs:grid-cols-2 xs:gap-2">
             <div class="rounded-md">
-              <p class="xs:text-right m-0 text-left font-semibold">
+              <p class="m-0 text-left font-semibold xs:text-right">
                 {{ translations.events_date() }}:
               </p>
             </div>
-            <div class="xs:pl-0 rounded-md pl-4">
+            <div class="rounded-md pl-4 xs:pl-0">
               <p class="m-0">
-                {{ event.date | date: 'mediumDate' : undefined : locale() }}
+                {{ event.date | date: "mediumDate" : undefined : locale() }}
               </p>
             </div>
-            <div class="xs:pt-0 rounded-md pt-2">
-              <p class="xs:text-right m-0 text-left font-semibold">
+            <div class="rounded-md pt-2 xs:pt-0">
+              <p class="m-0 text-left font-semibold xs:text-right">
                 {{ translations.events_registrationDeadline() }}:
               </p>
             </div>
-            <div class="xs:pl-0 rounded-md pl-4">
+            <div class="rounded-md pl-4 xs:pl-0">
               <p class="m-0">
-                {{ event.registrationDeadline | date: 'medium' : undefined : locale() }}
+                {{ event.registrationDeadline | date: "medium" : undefined : locale() }}
               </p>
             </div>
-            <div class="xs:pt-0 rounded-md pt-2">
-              <p class="xs:text-right m-0 text-left font-semibold">Facebook Event:</p>
+            <div class="rounded-md pt-2 xs:pt-0">
+              <p class="m-0 text-left font-semibold xs:text-right">Facebook Event:</p>
             </div>
-            <div class="xs:pl-0 rounded-md pl-4">
+            <div class="rounded-md pl-4 xs:pl-0">
               <p-button
                 data-testid="player-event-external"
                 icon="i-[mdi--facebook] text-xl"
@@ -196,8 +196,8 @@
               <h3 class="m-0 pb-8">
                 <span class="i-[mdi--clock-time-four-outline]"></span>
                 <span>
-                  {{ game.timeslot.time.hour | number: '2.0-0' }}:{{
-                    game.timeslot.time.minute | number: '2.0-0'
+                  {{ game.timeslot.time.hour | number: "2.0-0" }}:{{
+                    game.timeslot.time.minute | number: "2.0-0"
                   }}
                 </span>
               </h3>
@@ -253,8 +253,8 @@
               class="top-0 z-10 bg-surface-b px-1 py-2 text-xs"
               [ngClass]="$index === 0 ? 'rounded-l-xl' : ''"
             >
-              {{ timeslot.time.hour | number: '2.0-0' }}:{{
-                timeslot.time.minute | number: '2.0-0'
+              {{ timeslot.time.hour | number: "2.0-0" }}:{{
+                timeslot.time.minute | number: "2.0-0"
               }}
             </div>
           }
@@ -299,6 +299,6 @@
 <ng-template let-item #timeslotTemplate>
   <div class="flex flex-row items-center gap-4">
     <span class="i-[mdi--clock-time-four-outline]"></span>
-    <span> {{ item.time.hour | number: '2.0-0' }}:{{ item.time.minute | number: '2.0-0' }} </span>
+    <span> {{ item.time.hour | number: "2.0-0" }}:{{ item.time.minute | number: "2.0-0" }} </span>
   </div>
 </ng-template>
