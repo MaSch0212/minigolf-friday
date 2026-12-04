@@ -1,5 +1,5 @@
 @if (isAdmin()) {
-  <p-menubar class="relative block p-2 pb-0" [model]="adminMenuItems()" [autoDisplay]="false">
+  <p-menubar data-testid="admin-menu" class="relative block p-2 pb-0" [model]="adminMenuItems()" [autoDisplay]="false">
     <ng-template pTemplate="end">
       <div class="flex flex-row gap-4">
         <div class="flex flex-row flex-wrap items-baseline justify-end gap-x-4 text-end">
@@ -33,6 +33,7 @@
 } @else if (isLoggedIn()) {
   <div class="relative flex flex-row gap-2">
     <p-button
+      data-testid="nav-home"
       [icon]="'i-[mdi--home]'"
       [pTooltip]="translations.nav_home()"
       [rounded]="true"
@@ -57,6 +58,7 @@
       </p-overlayPanel>
     }
     <p-button
+      data-testid="nav-settings"
       [icon]="'i-[mdi--cog]'"
       [pTooltip]="translations.nav_settings()"
       [rounded]="true"
@@ -73,6 +75,7 @@
     <div class="top-5 absolute-center">
       <div [@flyInTopAnimation]>
         <p-button
+          data-testid="update-app"
           [icon]="'i-[mdi--cloud-download]'"
           [label]="translations.shared_update()"
           [severity]="'success'"
