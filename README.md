@@ -91,6 +91,26 @@ or
 2. Run the `🚀 Start Client (with Service Worker)` task in Visual Studio Code.
    - If you change the client, you need to rerun this task.
 
+### Tests
+
+Run `pnpm install` in the root directory first; it also generates the API client and its stubs.
+The browser for the end-to-end tests is installed once by running
+`pnpm exec playwright install chromium` in the `src/client` directory.
+
+| Tests                                         | Directory    | Command                 |
+| --------------------------------------------- | ------------ | ----------------------- |
+| Backend integration tests (needs Docker)      | root         | `pnpm test:integration` |
+| Client unit tests (Jest)                      | `src/client` | `pnpm test`             |
+| End-to-end tests against the production build | `src/client` | `pnpm e2e`              |
+| End-to-end tests against `ng serve`           | `src/client` | `pnpm e2e:serve`        |
+
+The end-to-end tests run against a stubbed backend (`src/client/e2e`). Tests that need the
+service worker are skipped on `ng serve`. Specs and page objects use the control harnesses in
+`e2e/controls`; only `e2e/controls/primeng` knows about PrimeNG.
+
+Tests marked with `test.fail` or `it.failing` document known bugs. They start failing once the
+bug is fixed; remove the marker then.
+
 ### Build
 
 1. Run `pnpm build` in the root directory to build the server, client and docker container.
