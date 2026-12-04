@@ -30,7 +30,7 @@ describe('OnEnterDirective', () => {
     expect(fixture.debugElement.children[0].injector.get(OnEnterDirective, null)).toBeNull();
   });
 
-  it.failing.each(['Enter', 'NumpadEnter'])('emits when %s is pressed', async key => {
+  it.failing.each(['Enter', 'NumpadEnter'])('[known bug] emits when %s is pressed', async key => {
     TestBed.configureTestingModule({ providers: [provideExperimentalZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(HostComponent);
     fixture.autoDetectChanges();

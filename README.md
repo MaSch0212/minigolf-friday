@@ -108,8 +108,9 @@ The end-to-end tests run against a stubbed backend (`src/client/e2e`). Tests tha
 service worker are skipped on `ng serve`. Specs and page objects use the control harnesses in
 `e2e/controls`; only `e2e/controls/primeng` knows about PrimeNG.
 
-Tests marked with `test.fail` or `it.failing` document known bugs. They start failing once the
-bug is fixed; remove the marker then.
+Tests whose name starts with `[known bug]` are expected to fail (`test.fail` or `it.failing`),
+so they show as passed while the bug exists. They start failing once it is fixed; remove the
+marker and the label then.
 
 ### Build
 

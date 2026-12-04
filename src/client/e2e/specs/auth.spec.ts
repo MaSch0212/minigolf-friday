@@ -37,11 +37,11 @@ test('lands on the events page after signing in from a deep link', async ({ page
   await expect(page).toHaveURL('/events');
 });
 
-test('returns to the requested page after signing in', async ({ page }) => {
+test('[known bug] returns to the requested page after signing in', async ({ page }) => {
   // Known bug, not fixed here: when signed out, the anonymous `/.well-known` request goes
   // through the auth interceptor, which signs out and navigates to `/login` without the
   // `returnUrl`. Signing in then lands on the events page.
-  test.fail();
+  test.fail(true, 'Known bug: a signed out visitor loses the returnUrl.');
   await page.goto('/manage/maps');
 
   await new LoginPage(page).signIn('secret');

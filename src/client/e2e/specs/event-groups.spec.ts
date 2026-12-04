@@ -110,8 +110,11 @@ test('offers the groups of the first timeslot when moving a player of the second
   await expect(options).toHaveText(['abc', 'def', 'Remove'], { ignoreCase: true });
 });
 
-test('offers the groups of the same timeslot when moving a player', async ({ page, api }) => {
-  test.fail();
+test('[known bug] offers the groups of the same timeslot when moving a player', async ({
+  page,
+  api,
+}) => {
+  test.fail(true, 'Known bug: move options are always built from the first timeslot.');
 
   const options = await openMoveOptionsOfSecondTimeslot(page, api);
 

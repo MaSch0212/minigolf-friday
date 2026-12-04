@@ -205,7 +205,7 @@ describe('events reducer', () => {
     expect(event()?.externalUri).toBeUndefined();
   });
 
-  it.failing('keeps a staged event staged when only the link changes', () => {
+  it.failing('[known bug] keeps a staged event staged when only the link changes', () => {
     const { store, event } = setup();
 
     store.dispatch(
@@ -215,7 +215,7 @@ describe('events reducer', () => {
     expect(event()?.staged).toBe(true);
   });
 
-  it.failing('keeps the link when the event is published', () => {
+  it.failing('[known bug] keeps the link when the event is published', () => {
     const { store, event } = setup();
     store.dispatch(
       updateEventAction.success({ eventId: 'e1', externalUri: 'https://example.com' }, undefined)
@@ -226,7 +226,7 @@ describe('events reducer', () => {
     expect(event()?.externalUri).toBe('https://example.com');
   });
 
-  it.failing('marks a published event as no longer staged', () => {
+  it.failing('[known bug] marks a published event as no longer staged', () => {
     const { store, event } = setup();
 
     store.dispatch(updateEventAction.success({ eventId: 'e1', commit: true }, undefined));
