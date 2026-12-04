@@ -6,15 +6,13 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { JigButton } from '@awdlab/jig/button';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigSpinner } from '@awdlab/jig/spinner';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { InputTextModule } from 'primeng/inputtext';
-import { PasswordModule } from 'primeng/password';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { TooltipModule } from 'primeng/tooltip';
 import { distinctUntilChanged, map, startWith } from 'rxjs';
 
 import { ErrorTextDirective } from '../../directives/error-text.directive';
@@ -26,15 +24,13 @@ import { TranslateService } from '../../services/translate.service';
 @Component({
   selector: 'app-login',
   imports: [
-    ButtonModule,
-    CardModule,
     ErrorTextDirective,
-    InputTextModule,
     OnEnterDirective,
-    PasswordModule,
-    ProgressSpinnerModule,
     ReactiveFormsModule,
-    TooltipModule,
+    JigButton,
+    JigInput,
+    JigInputField,
+    JigSpinner,
   ],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

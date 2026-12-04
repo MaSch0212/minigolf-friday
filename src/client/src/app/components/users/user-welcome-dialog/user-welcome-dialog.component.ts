@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigSpinner } from '@awdlab/jig/spinner';
 import { Store } from '@ngrx/store';
 import copyToClipboard from 'copy-to-clipboard';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 import { isActionBusy } from '../../../+state/action-state';
 import {
@@ -13,17 +12,18 @@ import {
   selectUsersActionState,
 } from '../../../+state/users';
 import { User } from '../../../models/parsed-models';
+import { ToastService } from '../../../services/toast.service';
 import { TranslateService } from '../../../services/translate.service';
 import { selectSignal } from '../../../utils/ngrx.utils';
 
 @Component({
   selector: 'app-user-welcome-dialog',
-  imports: [ButtonModule, DialogModule, ProgressSpinnerModule],
+  imports: [JigButton, JigDialog, JigSpinner],
   templateUrl: './user-welcome-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserWelcomeDialogComponent {
-  private readonly _messageService = inject(MessageService);
+  private readonly _toastService = inject(ToastService);
   private readonly _store = inject(Store);
   protected readonly translations = inject(TranslateService).translations;
 
@@ -57,7 +57,7 @@ export class UserWelcomeDialogComponent {
       url: (document.head.querySelector('base') as HTMLBaseElement).href,
     });
     copyToClipboard(message);
-    this._messageService.add({
+    this._toastService.show({
       severity: 'success',
       summary: this.translations.users_userWelcomeDialog_welcomeMessageCopied(),
       life: 2000,
@@ -66,7 +66,7 @@ export class UserWelcomeDialogComponent {
 
   protected copyPassword(password: string) {
     copyToClipboard(password);
-    this._messageService.add({
+    this._toastService.show({
       severity: 'success',
       summary: this.translations.users_dialog_loginTokenCopied(),
       life: 2000,

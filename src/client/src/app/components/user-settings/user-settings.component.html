@@ -1,61 +1,57 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col gap-4 overflow-auto pt-4">
   <h1 data-testid="settings-title" class="m-0">{{ translations.nav_settings() }}</h1>
 
-  <p-card [header]="translations.settings_general_title()">
-    <div class="flex flex-col gap-4">
-      <p-floatLabel>
-        <p-dropdown
+  <section class="app-card">
+    <div class="app-card-title">{{ translations.settings_general_title() }}</div>
+    <div class="flex flex-col gap-4 pt-4">
+      <jig-input-field labelKind="floatOn" [label]="translations.settings_general_language()">
+        <jig-select
           data-testid="settings-language"
-          [options]="languageOptions()"
           [ngModel]="currentLanguageOption()"
-          (ngModelChange)="changeLanguage($event)"
-          inputId="language"
+          [options]="languageItems()"
+          (ngModelChange)="changeLanguage($event!)"
         >
-          <ng-template let-option pTemplate="item">
+          <ng-template #item let-item>
             <div class="flex items-center gap-2">
-              <span [ngClass]="option.icon"></span>
-              <span>{{ option.label }}</span>
+              <span [ngClass]="item.data.icon"></span>
+              <span>{{ item.data.label }}</span>
             </div>
           </ng-template>
-        </p-dropdown>
-        <label for="language">{{ translations.settings_general_language() }}</label>
-      </p-floatLabel>
+        </jig-select>
+      </jig-input-field>
 
-      <p-floatLabel>
-        <p-dropdown
+      <jig-input-field labelKind="floatOn" [label]="translations.settings_general_theme()">
+        <jig-select
           data-testid="settings-theme"
-          [options]="themeOptions()"
           [ngModel]="currentThemeOption()"
-          (ngModelChange)="changeTheme($event)"
-          inputId="theme"
+          [options]="themeItems()"
+          (ngModelChange)="changeTheme($event!)"
         >
-          <ng-template let-option pTemplate="item">
+          <ng-template #item let-item>
             <div class="flex items-center gap-2">
-              <span [ngClass]="option.icon"></span>
-              <span>{{ option.label }}</span>
+              <span [ngClass]="item.data.icon"></span>
+              <span>{{ item.data.label }}</span>
             </div>
           </ng-template>
-        </p-dropdown>
-        <label for="theme">{{ translations.settings_general_theme() }}</label>
-      </p-floatLabel>
+        </jig-select>
+      </jig-input-field>
     </div>
-  </p-card>
+  </section>
 
   @if (isLoading()) {
-    <p-progressSpinner class="m-8 self-center"></p-progressSpinner>
+    <jig-spinner class="m-8 self-center" />
   } @else if (hasFailed()) {
-    <p-messages severity="error">
-      <ng-template pTemplate>
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
-        <span
-          >{{ translations.settings_error_load() }} {{ translations.shared_tryAgainLater() }}</span
-        >
-      </ng-template>
-    </p-messages>
+    <jig-message color="error">
+      <span class="i-[mdi--close-circle-outline] mr-2"></span>
+      <span
+        >{{ translations.settings_error_load() }} {{ translations.shared_tryAgainLater() }}</span
+      >
+    </jig-message>
   } @else {
     @if (settings(); as settings) {
-      <p-card [header]="translations.settings_notifications_title()">
-        <div class="flex flex-col gap-4">
+      <section class="app-card">
+        <div class="app-card-title">{{ translations.settings_notifications_title() }}</div>
+        <div class="flex flex-col gap-4 pt-4">
           <!-- this toggle caused confusion during alpha testing -->
           <!--
           <div class="flex flex-row items-center gap-4">
@@ -63,7 +59,7 @@
               {{ translations.settings_notifications_enabledOnAllDevices() }}
             </div>
             <div class="relative -my-4">
-              <p-inputSwitch
+              <jig-switch
                 class="flex"
                 [disabled]="isUpdating()"
                 [ngModel]="settings.enableNotifications"
@@ -82,7 +78,7 @@
                 {{ translations.settings_notifications_eanbled() }}
               </div>
               <div class="relative -my-4">
-                <p-inputSwitch
+                <jig-switch
                   data-testid="settings-push"
                   class="flex"
                   [disabled]="
@@ -91,7 +87,7 @@
                     isUpdatingPushSubscription()
                   "
                   [ngModel]="settings.enableNotifications ? notificationsEnabled() : false"
-                  (ngModelChange)="toggleNotifications($event)"
+                  (ngModelChange)="toggleNotifications(!!$event)"
                   [resetNgModel]="resetNgModel"
                 />
                 <app-saved-fading-message [showTrigger]="settingsSaveStates.eanbled | async" />
@@ -110,15 +106,15 @@
                 {{ translations.settings_notifications_testNotification_text() }}
               </div>
               <div class="relative -my-4 p-0">
-                <p-button
+                <button
+                  jigButton
                   data-testid="settings-test-send"
-                  class="items-center"
-                  [label]="translations.shared_send()"
-                  icon="i-[mdi--send]"
-                  size="small"
-                  [severity]="'primary'"
-                  (onClick)="sendTestNotification()"
-                />
+                  type="button"
+                  (click)="sendTestNotification()"
+                >
+                  <span class="i-[mdi--send]"></span>
+                  {{ translations.shared_send() }}
+                </button>
                 <app-saved-fading-message [showTrigger]="settingsSaveStates.testSend | async">{{
                   translations.shared_sent()
                 }}</app-saved-fading-message>
@@ -131,12 +127,12 @@
                   {{ translations.settings_notifications_notify_eventPublish() }}
                 </div>
                 <div class="relative -my-4">
-                  <p-inputSwitch
+                  <jig-switch
                     data-testid="settings-notify-publish"
                     class="flex"
                     [disabled]="isUpdating()"
                     [ngModel]="settings.notifyOnEventPublish"
-                    (ngModelChange)="updateUserSettings({ notifyOnEventPublish: $event })"
+                    (ngModelChange)="updateUserSettings({ notifyOnEventPublish: !!$event })"
                     [resetNgModel]="resetNgModel"
                   />
                   <app-saved-fading-message
@@ -150,12 +146,12 @@
                   {{ translations.settings_notifications_notify_eventStart() }}
                 </div>
                 <div class="relative -my-4">
-                  <p-inputSwitch
+                  <jig-switch
                     data-testid="settings-notify-start"
                     class="flex"
                     [disabled]="isUpdating()"
                     [ngModel]="settings.notifyOnEventStart"
-                    (ngModelChange)="updateUserSettings({ notifyOnEventStart: $event })"
+                    (ngModelChange)="updateUserSettings({ notifyOnEventStart: !!$event })"
                     [resetNgModel]="resetNgModel"
                   />
                   <app-saved-fading-message
@@ -169,12 +165,12 @@
                   {{ translations.settings_notifications_notify_eventUpdated() }}
                 </div>
                 <div class="relative -my-4">
-                  <p-inputSwitch
+                  <jig-switch
                     data-testid="settings-notify-updated"
                     class="flex"
                     [disabled]="isUpdating()"
                     [ngModel]="settings.notifyOnEventUpdated"
-                    (ngModelChange)="updateUserSettings({ notifyOnEventUpdated: $event })"
+                    (ngModelChange)="updateUserSettings({ notifyOnEventUpdated: !!$event })"
                     [resetNgModel]="resetNgModel"
                   />
                   <app-saved-fading-message
@@ -214,17 +210,20 @@
             </div>
           }
         </div>
-      </p-card>
+      </section>
     }
   }
 
-  <p-button
-    data-testid="settings-sign-out"
+  <button
+    jigButton
+    kind="text"
+    color="error"
     class="self-center"
-    [label]="translations.settings_signOut()"
-    icon="i-[mdi--logout]"
-    [text]="true"
-    [severity]="'danger'"
-    (onClick)="logout()"
-  />
+    data-testid="settings-sign-out"
+    type="button"
+    (click)="logout()"
+  >
+    <span class="i-[mdi--logout]"></span>
+    {{ translations.settings_signOut() }}
+  </button>
 </div>

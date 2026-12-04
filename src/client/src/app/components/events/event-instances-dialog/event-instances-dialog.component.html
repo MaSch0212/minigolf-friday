@@ -126,6 +126,11 @@
       [label]="translations.shared_cancel()"
       (onClick)="visible.set(false)"
     />
-    <p-button data-testid="groups-save" [disabled]="isBusy()" [label]="translations.shared_save()" (onClick)="submit()" />
+    <p-button
+      data-testid="groups-save"
+      [disabled]="isBusy()"
+      [label]="translations.shared_save()"
+      (onClick)="submit()"
+    />
   </p-footer>
 </p-dialog>

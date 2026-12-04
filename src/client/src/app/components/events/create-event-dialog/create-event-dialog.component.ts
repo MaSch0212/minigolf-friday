@@ -7,9 +7,9 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
 
 import { isActionBusy } from '../../../+state/action-state';
 import { addEventAction, selectEventsActionState } from '../../../+state/events';
@@ -18,7 +18,7 @@ import { EventFormComponent } from '../event-form/event-form.component';
 
 @Component({
   selector: 'app-create-event-dialog',
-  imports: [ButtonModule, DialogModule, EventFormComponent],
+  imports: [EventFormComponent, JigButton, JigDialog],
   templateUrl: './create-event-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -43,6 +43,18 @@ test('adds a timeslot', async ({ page, api }) => {
   ]);
 });
 
+test('does not save an incomplete time', async ({ page, api }) => {
+  const details = new EventDetailsPage(page);
+  await details.goto('friday');
+
+  await details.addTimeslot.click();
+  await details.timeslotDialog.time.fill('1');
+  await details.timeslotDialog.save.click();
+
+  await details.timeslotDialog.expectOpened(true);
+  expect(api.eventAdministration.createEventTimeslotRequests).toEqual([]);
+});
+
 test('edits a timeslot', async ({ page, api }) => {
   api.eventAdministration.stubUpdateEventTimeslot(respondWith => respondWith(200));
   const details = new EventDetailsPage(page);

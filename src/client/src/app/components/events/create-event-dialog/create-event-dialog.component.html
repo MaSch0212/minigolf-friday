@@ -1,24 +1,33 @@
-<p-dialog
+<jig-dialog
   data-testid="event-dialog"
-  [visible]="visible()"
-  (visibleChange)="visible.set($event)"
+  closeBy="escape"
   [modal]="true"
-  [header]="translations.events_createDialog_title()"
+  [open]="visible()"
+  [title]="translations.events_createDialog_title()"
+  (openChange)="visible.set($event)"
 >
   <app-event-form #form [actionState]="actionState()" (submitted)="onSubmit($event)" />
 
-  <ng-template pTemplate="footer">
-    <p-button
-      [disabled]="isBusy()"
-      [text]="true"
-      [label]="translations.shared_cancel()"
-      (onClick)="visible.set(false)"
-    />
-    <p-button
-      data-testid="event-save"
-      [disabled]="isBusy()"
-      [label]="translations.shared_save()"
-      (onClick)="form.submit()"
-    />
+  <ng-template #footer>
+    <div class="app-dialog-footer">
+      <button
+        jigButton
+        kind="text"
+        type="button"
+        [disabled]="isBusy()"
+        (click)="visible.set(false)"
+      >
+        {{ translations.shared_cancel() }}
+      </button>
+      <button
+        jigButton
+        data-testid="event-save"
+        type="button"
+        [disabled]="isBusy()"
+        (click)="form.submit()"
+      >
+        {{ translations.shared_save() }}
+      </button>
+    </div>
   </ng-template>
-</p-dialog>
+</jig-dialog>

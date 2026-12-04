@@ -6,14 +6,14 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessagesModule } from 'primeng/messages';
 
 import { isActionBusy } from '../../../+state/action-state';
 import { addMapAction, selectMapsActionState, updateMapAction } from '../../../+state/maps';
@@ -23,7 +23,7 @@ import { selectSignal } from '../../../utils/ngrx.utils';
 
 @Component({
   selector: 'app-map-dialog',
-  imports: [ButtonModule, DialogModule, InputTextModule, MessagesModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, JigButton, JigDialog, JigInput, JigInputField],
   templateUrl: './map-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

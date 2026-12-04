@@ -1,6 +1,7 @@
 <jig-dialog
   data-testid="confirm-dialog"
   [modal]="true"
+  closeBy="escape"
   [open]="confirmService.isOpen()"
   [title]="confirmService.options()?.header"
   [size]="{ width: '28rem', maxWidth: '90vw' }"
@@ -12,7 +13,8 @@
   <ng-template #footer>
     <div class="flex flex-row flex-wrap-reverse items-center justify-end gap-2">
       <button
-        jigButton="text"
+        jigButton
+        kind="text"
         type="button"
         data-testid="confirm-reject"
         (click)="confirmService.respond(false)"

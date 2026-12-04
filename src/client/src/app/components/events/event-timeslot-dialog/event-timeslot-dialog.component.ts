@@ -9,14 +9,16 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { transformToJigItems } from '@awdlab/jig/api';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMaskInput } from '@awdlab/jig/mask-input';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSelect } from '@awdlab/jig/select';
+import { JigSwitch } from '@awdlab/jig/switch';
 import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CalendarModule } from 'primeng/calendar';
-import { DialogModule } from 'primeng/dialog';
-import { DropdownModule } from 'primeng/dropdown';
-import { InputSwitchModule } from 'primeng/inputswitch';
-import { MessagesModule } from 'primeng/messages';
 
 import { hasActionFailed, isActionBusy } from '../../../+state/action-state';
 import {
@@ -29,27 +31,21 @@ import { keepMapsLoaded } from '../../../+state/maps/maps.utils';
 import { ErrorTextDirective } from '../../../directives/error-text.directive';
 import { Event, EventTimeslot } from '../../../models/parsed-models';
 import { TranslateService } from '../../../services/translate.service';
-import {
-  compareTimes,
-  dateWithTime,
-  getTimeFromDate,
-  roundToNextHour,
-  timeToString,
-} from '../../../utils/date.utils';
+import { compareTimes, getTimeFromDate, parseTime, timeToString } from '../../../utils/date.utils';
 import { selectSignal } from '../../../utils/ngrx.utils';
-import { hasTouchScreen } from '../../../utils/user-agent.utils';
 
 @Component({
   selector: 'app-event-timeslot-dialog',
   imports: [
-    ButtonModule,
-    CalendarModule,
-    DialogModule,
-    DropdownModule,
     ErrorTextDirective,
-    InputSwitchModule,
-    MessagesModule,
     ReactiveFormsModule,
+    JigButton,
+    JigDialog,
+    JigInputField,
+    JigMaskInput,
+    JigMessage,
+    JigSelect,
+    JigSwitch,
   ],
   templateUrl: './event-timeslot-dialog.component.html',
   styleUrl: './event-timeslot-dialog.component.scss',
@@ -64,7 +60,6 @@ export class EventTimeslotDialogComponent {
   public readonly timeslot = input<EventTimeslot | null>(null);
 
   protected readonly translations = inject(TranslateService).translations;
-  protected readonly hasTouchScreen = hasTouchScreen;
 
   protected readonly actionState = selectSignal(
     computed(() => selectEventsActionState(this.timeslot() ? 'updateTimeslot' : 'addTimeslot'))
@@ -73,12 +68,13 @@ export class EventTimeslotDialogComponent {
   protected readonly isBusy = computed(() => isActionBusy(this.actionState()));
   protected readonly visible = signal(false);
   protected readonly maps = this._store.selectSignal(mapSelectors.selectAll);
-  protected readonly roundedRegistrationDeadline = computed(() =>
-    roundToNextHour(this.event().registrationDeadline)
+  protected readonly mapItems = computed(() =>
+    transformToJigItems(this.maps(), { label: 'name', value: 'id' })
   );
 
   protected readonly form = this._formBuilder.group({
-    time: this._formBuilder.control<Date | null>(null, [
+    /** `HH:mm` */
+    time: this._formBuilder.control<string | null>(null, [
       Validators.required,
       this.getTimeValidator(),
     ]),
@@ -108,7 +104,7 @@ export class EventTimeslotDialogComponent {
         if (this.visible() && timeslot) {
           untracked(() =>
             this.form.setValue({
-              time: dateWithTime(new Date(), timeslot.time),
+              time: timeToString(timeslot.time, 'minutes'),
               mapId: timeslot.mapId ?? null,
               isFallbackAllowed: timeslot.isFallbackAllowed,
             })
@@ -160,11 +156,12 @@ export class EventTimeslotDialogComponent {
         })
       );
     } else {
-      if (!time) return;
+      const parsedTime = time ? parseTime(time) : null;
+      if (!parsedTime) return;
       this._store.dispatch(
         addEventTimeslotAction({
           eventId: event.id,
-          time: getTimeFromDate(time),
+          time: parsedTime,
           mapId: mapId ?? null,
           isFallbackAllowed: !!isFallbackAllowed,
         })
@@ -181,8 +178,8 @@ export class EventTimeslotDialogComponent {
         return null;
       }
 
-      if (!(control.value instanceof Date)) return null;
-      const time = getTimeFromDate(control.value);
+      const time = control.value ? parseTime(control.value) : null;
+      if (!time) return null;
 
       if (
         event.timeslots.some(

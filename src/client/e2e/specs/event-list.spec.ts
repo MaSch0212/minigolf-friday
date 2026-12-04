@@ -41,3 +41,23 @@ test('creates an event with a suggested registration deadline', async ({ page, a
     { date: '2030-06-28', registrationDeadline: '2030-06-28T17:45:00.000Z' },
   ]);
 });
+
+test('creates an event with a date typed in German format', async ({ page, context, api }) => {
+  await context.addInitScript(() => localStorage.setItem('minigolf-friday-manager-lang', 'de'));
+  const created = anEvent({ id: 'new', date: '2030-06-28', staged: true });
+  api.eventAdministration.stubCreateEvent(respondWith => respondWith(201, { event: created }));
+  api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event: created }));
+  stubLookups(api);
+  const events = new EventsPage(page);
+  await events.goto();
+
+  await events.add.click();
+  await events.dialog.date.fill('28.06.2030');
+  await events.dialog.deadline.expectValue('28.06.2030 19:45');
+  await events.dialog.save.click();
+
+  await expect(page).toHaveURL('/manage/events/new');
+  expect(api.eventAdministration.createEventRequests.map(x => x.body)).toEqual([
+    { date: '2030-06-28', registrationDeadline: '2030-06-28T17:45:00.000Z' },
+  ]);
+});
