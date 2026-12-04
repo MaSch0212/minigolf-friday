@@ -11,6 +11,7 @@
           <span class="p-float-label required">
             <input
               pInputText
+              data-testid="login-password"
               type="password"
               formControlName="loginToken"
               (keyup.enter)="login()"
@@ -34,7 +35,12 @@
                 strokeWidth="5px"
               />
             }
-            <p-button icon="i-[mdi--login]" [label]="translations.login_login()" type="submit" />
+            <p-button
+              data-testid="login-submit"
+              icon="i-[mdi--login]"
+              [label]="translations.login_login()"
+              type="submit"
+            />
           </div>
         </form>
       </div>

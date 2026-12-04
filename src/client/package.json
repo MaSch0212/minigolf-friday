@@ -16,9 +16,16 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "pretest": "node -e \"require('fs').rmSync('dist/test-out', { recursive: true, force: true })\"",
-    "test": "ng test"
+    "test": "ng test",
+    "e2e": "playwright test",
+    "e2e:serve": "playwright test -c playwright.serve.config.ts"
   },
   "private": true,
+  "pnpm": {
+    "neverBuiltDependencies": [
+      "playwright-easy-network-stub"
+    ]
+  },
   "packageManager": "pnpm@9.2.0",
   "dependencies": {
     "@angular/animations": "^18.1.1",
@@ -66,11 +73,13 @@
     "@ngneers/eslint-config": "^1.0.0",
     "@ngneers/eslint-config-angular": "^1.0.1",
     "@ngneers/prettier-config": "^1.0.0",
+    "@playwright/test": "^1.65.2",
     "@types/jest": "^29.5.12",
     "@types/node": "^20.14.11",
     "@typescript-eslint/eslint-plugin": "^7.16.1",
     "@typescript-eslint/parser": "^7.16.1",
     "autoprefixer": "^10.4.19",
+    "easy-network-stub": "^9.0.1",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.29.1",
@@ -80,6 +89,7 @@
     "http-server": "^14.1.1",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
+    "playwright-easy-network-stub": "^7.0.0",
     "postcss": "^8.4.39",
     "prettier": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.6.5",

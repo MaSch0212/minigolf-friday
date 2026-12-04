@@ -138,6 +138,9 @@ importers:
       '@ngneers/prettier-config':
         specifier: ^1.0.0
         version: 1.0.0(prettier@3.3.3)
+      '@playwright/test':
+        specifier: ^1.65.2
+        version: 1.65.2
       '@types/jest':
         specifier: ^29.5.12
         version: 29.5.12
@@ -153,6 +156,9 @@ importers:
       autoprefixer:
         specifier: ^10.4.19
         version: 10.4.19(postcss@8.4.39)
+      easy-network-stub:
+        specifier: ^9.0.1
+        version: 9.0.1(ws@8.18.0)
       eslint:
         specifier: ^8.57.0
         version: 8.57.0
@@ -180,6 +186,9 @@ importers:
       jest-environment-jsdom:
         specifier: ^29.7.0
         version: 29.7.0
+      playwright-easy-network-stub:
+        specifier: ^7.0.0
+        version: 7.0.0(@playwright/test@1.65.2)(easy-network-stub@9.0.1(ws@8.18.0))(ws@8.18.0)
       postcss:
         specifier: ^8.4.39
         version: 8.4.39
@@ -1872,6 +1881,11 @@ packages:
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
     engines: {node: '>=14'}
 
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   '@rollup/rollup-android-arm-eabi@4.18.0':
     resolution: {integrity: sha512-Tya6xypR10giZV1XzxmH5wr25VcZSncG0pZIjfePT0OVBvqNEurzValetGNarVrGiq66EBVAFn15iYX4w6FKgQ==}
     cpu: [arm]
@@ -3209,6 +3223,14 @@ packages:
 
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
+
+  easy-network-stub@9.0.1:
+    resolution: {integrity: sha512-T2QjitOKi0eOI110DYqwtH8ElvCH0+wNdJ2zV0F4REzZf4YQnLpUspgwdIpYPu6tWbZAP1kPm5vU2bMi2NDb3g==}
+    peerDependencies:
+      ws: ^8.16.0
+    peerDependenciesMeta:
+      ws:
+        optional: true
 
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
@@ -5009,6 +5031,26 @@ packages:
   pkg-dir@7.0.0:
     resolution: {integrity: sha512-Ie9z/WINcxxLp27BKOCHGde4ITq9UklYKDzVo1nhk5sqGEXU3FpkwP5GM2voTGJkGd9B3Otl+Q4uwSOeSUtOBA==}
     engines: {node: '>=14.16'}
+
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright-easy-network-stub@7.0.0:
+    resolution: {integrity: sha512-3UGdu+AQhGhVsE/AGv/KUP9pGHFx9ExIm/3qtz8eb7dgLtd84dkZzTjH6bMAhb/4HeQRRbzHUNak5RV/MOV+fA==}
+    peerDependencies:
+      '@playwright/test': '>= 1.18.0'
+      easy-network-stub: '>= 8.0.0'
+      ws: '>= 8.16.0'
+    peerDependenciesMeta:
+      ws:
+        optional: true
+
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   portfinder@1.0.32:
     resolution: {integrity: sha512-on2ZJVVDXRADWE6jnQaX0ioEylzgBpQk8r55NE4wjXW1ZxO+BgDlY6DXwj20i0V8eB4SenDQ00WEaxfiIQPcxg==}
@@ -8549,6 +8591,10 @@ snapshots:
   '@pkgjs/parseargs@0.11.0':
     optional: true
 
+  '@playwright/test@1.65.2':
+    dependencies:
+      playwright: 1.65.2
+
   '@rollup/rollup-android-arm-eabi@4.18.0':
     optional: true
 
@@ -9947,6 +9993,10 @@ snapshots:
   duplexer@0.1.2: {}
 
   eastasianwidth@0.2.0: {}
+
+  easy-network-stub@9.0.1(ws@8.18.0):
+    optionalDependencies:
+      ws: 8.18.0
 
   ee-first@1.1.1: {}
 
@@ -12157,6 +12207,19 @@ snapshots:
   pkg-dir@7.0.0:
     dependencies:
       find-up: 6.3.0
+
+  playwright-core@1.65.2: {}
+
+  playwright-easy-network-stub@7.0.0(@playwright/test@1.65.2)(easy-network-stub@9.0.1(ws@8.18.0))(ws@8.18.0):
+    dependencies:
+      '@playwright/test': 1.65.2
+      easy-network-stub: 9.0.1(ws@8.18.0)
+    optionalDependencies:
+      ws: 8.18.0
+
+  playwright@1.65.2:
+    dependencies:
+      playwright-core: 1.65.2
 
   portfinder@1.0.32:
     dependencies:

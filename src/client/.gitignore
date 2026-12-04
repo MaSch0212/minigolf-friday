@@ -11,3 +11,7 @@
 # OpenAPI
 openapi.yml
 /src/app/api
+
+# Playwright
+/playwright-report
+/test-results
