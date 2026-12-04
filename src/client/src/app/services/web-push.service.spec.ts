@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection, signal } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SwPush } from '@angular/service-worker';
 import { BehaviorSubject, of } from 'rxjs';
@@ -53,7 +53,7 @@ describe('WebPushService', () => {
     };
     TestBed.configureTestingModule({
       providers: [
-        provideExperimentalZonelessChangeDetection(),
+        provideZonelessChangeDetection(),
         { provide: SwPush, useValue: swPush },
         { provide: NotificationsService, useValue: api },
         { provide: AuthService, useValue: auth },

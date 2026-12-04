@@ -1,25 +1,25 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
-import { Store } from "@ngrx/store";
-import copyToClipboard from "copy-to-clipboard";
-import { MessageService } from "primeng/api";
-import { ButtonModule } from "primeng/button";
-import { DialogModule } from "primeng/dialog";
-import { ProgressSpinnerModule } from "primeng/progressspinner";
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Store } from '@ngrx/store';
+import copyToClipboard from 'copy-to-clipboard';
+import { MessageService } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
-import { isActionBusy } from "../../../+state/action-state";
+import { isActionBusy } from '../../../+state/action-state';
 import {
   loadUserLoginTokenAction,
   selectUserLoginToken,
   selectUsersActionState,
-} from "../../../+state/users";
-import { User } from "../../../models/parsed-models";
-import { TranslateService } from "../../../services/translate.service";
-import { selectSignal } from "../../../utils/ngrx.utils";
+} from '../../../+state/users';
+import { User } from '../../../models/parsed-models';
+import { TranslateService } from '../../../services/translate.service';
+import { selectSignal } from '../../../utils/ngrx.utils';
 
 @Component({
-  selector: "app-user-welcome-dialog",
+  selector: 'app-user-welcome-dialog',
   imports: [ButtonModule, DialogModule, ProgressSpinnerModule],
-  templateUrl: "./user-welcome-dialog.component.html",
+  templateUrl: './user-welcome-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserWelcomeDialogComponent {
@@ -29,10 +29,10 @@ export class UserWelcomeDialogComponent {
 
   protected readonly visible = signal(false);
   protected readonly user = signal<User | undefined>(undefined);
-  private readonly _loadTokenState = selectSignal(selectUsersActionState("loadLoginToken"));
+  private readonly _loadTokenState = selectSignal(selectUsersActionState('loadLoginToken'));
   protected readonly isLoading = computed(() => isActionBusy(this._loadTokenState()));
   protected readonly loginToken = selectSignal(
-    computed(() => selectUserLoginToken(this.user()?.id)),
+    computed(() => selectUserLoginToken(this.user()?.id))
   );
 
   protected loadLoginToken() {
@@ -54,11 +54,11 @@ export class UserWelcomeDialogComponent {
 
   protected copyWelcomeMessage() {
     const message = this.translations.users_userWelcomeDialog_welcomeMessage({
-      url: (document.head.querySelector("base") as HTMLBaseElement).href,
+      url: (document.head.querySelector('base') as HTMLBaseElement).href,
     });
     copyToClipboard(message);
     this._messageService.add({
-      severity: "success",
+      severity: 'success',
       summary: this.translations.users_userWelcomeDialog_welcomeMessageCopied(),
       life: 2000,
     });
@@ -67,7 +67,7 @@ export class UserWelcomeDialogComponent {
   protected copyPassword(password: string) {
     copyToClipboard(password);
     this._messageService.add({
-      severity: "success",
+      severity: 'success',
       summary: this.translations.users_dialog_loginTokenCopied(),
       life: 2000,
     });

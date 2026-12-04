@@ -40,28 +40,28 @@ import { EventInstancesDialogComponent } from '../event-instances-dialog/event-i
 import { EventTimeslotDialogComponent } from '../event-timeslot-dialog/event-timeslot-dialog.component';
 
 @Component({
-    selector: 'app-event-details',
-    imports: [
-        AccordionModule,
-        ButtonModule,
-        CardModule,
-        CommonModule,
-        EventFormComponent,
-        EventInstancesDialogComponent,
-        EventTimeslotDialogComponent,
-        FormsModule,
-        InputGroupAddonModule,
-        InputGroupModule,
-        InputTextModule,
-        MessagesModule,
-        ModifyExternalUriDialogComponent,
-        ProgressSpinnerModule,
-        RouterLink,
-        TooltipModule,
-    ],
-    templateUrl: './event-details.component.html',
-    styleUrl: './event-details.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-event-details',
+  imports: [
+    AccordionModule,
+    ButtonModule,
+    CardModule,
+    CommonModule,
+    EventFormComponent,
+    EventInstancesDialogComponent,
+    EventTimeslotDialogComponent,
+    FormsModule,
+    InputGroupAddonModule,
+    InputGroupModule,
+    InputTextModule,
+    MessagesModule,
+    ModifyExternalUriDialogComponent,
+    ProgressSpinnerModule,
+    RouterLink,
+    TooltipModule,
+  ],
+  templateUrl: './event-details.component.html',
+  styleUrl: './event-details.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EventDetailsComponent {
   private readonly _store = inject(Store);

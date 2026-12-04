@@ -52,25 +52,25 @@ function asString(value: unknown): string | null {
 type EventPlayer = Partial<User> & { id: string };
 
 @Component({
-    selector: 'app-event-timeslot',
-    imports: [
-        AccordionModule,
-        ButtonModule,
-        CardModule,
-        CommonModule,
-        DropdownModule,
-        EventTimeslotDialogComponent,
-        FormsModule,
-        ListboxModule,
-        MessagesModule,
-        OverlayPanelModule,
-        ProgressSpinnerModule,
-        TooltipModule,
-        UserItemComponent,
-    ],
-    templateUrl: './event-timeslot.component.html',
-    styleUrl: './event-timeslot.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-event-timeslot',
+  imports: [
+    AccordionModule,
+    ButtonModule,
+    CardModule,
+    CommonModule,
+    DropdownModule,
+    EventTimeslotDialogComponent,
+    FormsModule,
+    ListboxModule,
+    MessagesModule,
+    OverlayPanelModule,
+    ProgressSpinnerModule,
+    TooltipModule,
+    UserItemComponent,
+  ],
+  templateUrl: './event-timeslot.component.html',
+  styleUrl: './event-timeslot.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EventTimeslotComponent {
   private readonly _store = inject(Store);

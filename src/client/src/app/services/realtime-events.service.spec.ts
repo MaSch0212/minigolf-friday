@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection, signal } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { HubConnection, HubConnectionBuilder, HubConnectionState } from '@microsoft/signalr';
 
@@ -43,7 +43,7 @@ describe('RealtimeEventsService', () => {
     const token = signal<object | null>({ token: 'jwt' });
     TestBed.configureTestingModule({
       providers: [
-        provideExperimentalZonelessChangeDetection(),
+        provideZonelessChangeDetection(),
         { provide: AuthService, useValue: { token, ensureTokenNotExpired: async () => {} } },
       ],
     });

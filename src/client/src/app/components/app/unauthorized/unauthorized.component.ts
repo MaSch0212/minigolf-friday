@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: "app-unauthorized",
+  selector: 'app-unauthorized',
   imports: [],
-  templateUrl: "./unauthorized.component.html",
+  templateUrl: './unauthorized.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UnauthorizedComponent {}

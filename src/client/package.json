@@ -23,19 +23,17 @@
   "private": true,
   "packageManager": "pnpm@12.24.0",
   "dependencies": {
-    "@angular/animations": "^22.3.0",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
-    "@angular/platform-browser-dynamic": "^22.3.0",
     "@angular/pwa": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@angular/service-worker": "^22.3.0",
     "@microsoft/signalr": "^8.0.7",
-    "@ngneers/easy-ngrx-distinct-selector": "^0.1.1",
-    "@ngneers/signal-translate": "^0.1.3",
+    "@ngneers/easy-ngrx-distinct-selector": "^22.0.0",
+    "@ngneers/signal-translate": "^22.0.1",
     "@ngrx/effects": "22.0.1",
     "@ngrx/entity": "22.0.1",
     "@ngrx/operators": "22.0.1",
@@ -46,14 +44,11 @@
     "copy-to-clipboard": "^3.3.3",
     "eruda": "^3.2.1",
     "immer": "^10.1.1",
-    "primeng": "17.18.5",
     "rxjs": "~7.8.1",
     "tslib": "^2.6.3",
-    "tsx": "^4.16.2",
-    "zone.js": "~0.15.1"
+    "tsx": "^4.16.2"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.3.0",
     "@angular-eslint/builder": "^18.1.0",
     "@angular-eslint/eslint-plugin": "^18.1.0",
     "@angular-eslint/eslint-plugin-template": "^18.1.0",
@@ -90,7 +85,8 @@
     "prettier-plugin-tailwindcss": "^0.6.5",
     "run-script-os": "^1.1.6",
     "tailwindcss": "^3.4.6",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "@angular/build": "^22.3.0"
   },
   "engines": {
     "node": ">=26"

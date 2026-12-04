@@ -5,26 +5,26 @@ import {
   effect,
   inject,
   signal,
-} from "@angular/core";
-import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
-import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
-import { ActivatedRoute, Router } from "@angular/router";
-import { ButtonModule } from "primeng/button";
-import { CardModule } from "primeng/card";
-import { InputTextModule } from "primeng/inputtext";
-import { PasswordModule } from "primeng/password";
-import { ProgressSpinnerModule } from "primeng/progressspinner";
-import { TooltipModule } from "primeng/tooltip";
-import { distinctUntilChanged, map, startWith } from "rxjs";
+} from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { InputTextModule } from 'primeng/inputtext';
+import { PasswordModule } from 'primeng/password';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { TooltipModule } from 'primeng/tooltip';
+import { distinctUntilChanged, map, startWith } from 'rxjs';
 
-import { ErrorTextDirective } from "../../directives/error-text.directive";
-import { OnEnterDirective } from "../../directives/on-enter.directive";
-import { AuthService, SignInResult } from "../../services/auth.service";
-import { Logger } from "../../services/logger.service";
-import { TranslateService } from "../../services/translate.service";
+import { ErrorTextDirective } from '../../directives/error-text.directive';
+import { OnEnterDirective } from '../../directives/on-enter.directive';
+import { AuthService, SignInResult } from '../../services/auth.service';
+import { Logger } from '../../services/logger.service';
+import { TranslateService } from '../../services/translate.service';
 
 @Component({
-  selector: "app-login",
+  selector: 'app-login',
   imports: [
     ButtonModule,
     CardModule,
@@ -36,7 +36,7 @@ import { TranslateService } from "../../services/translate.service";
     ReactiveFormsModule,
     TooltipModule,
   ],
-  templateUrl: "./login.component.html",
+  templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
@@ -47,9 +47,9 @@ export class LoginComponent {
 
   private readonly _returnUrl = toSignal(
     this._activatedRoute.queryParams.pipe(
-      map((params) => params["returnUrl"] ?? "/"),
-      startWith("/"),
-    ),
+      map(params => params['returnUrl'] ?? '/'),
+      startWith('/')
+    )
   );
 
   protected readonly translations = inject(TranslateService).translations;
@@ -58,9 +58,9 @@ export class LoginComponent {
   protected readonly loginResult = signal<SignInResult | null>(null);
 
   protected readonly loginForm = this._formBuilder.group({
-    loginToken: this._formBuilder.control<string>("", {
+    loginToken: this._formBuilder.control<string>('', {
       nonNullable: true,
-      updateOn: "change",
+      updateOn: 'change',
       validators: [Validators.required],
     }),
   });
@@ -69,7 +69,7 @@ export class LoginComponent {
     this.loginForm.valueChanges
       .pipe(
         takeUntilDestroyed(),
-        distinctUntilChanged((a, b) => a.loginToken === b.loginToken),
+        distinctUntilChanged((a, b) => a.loginToken === b.loginToken)
       )
       .subscribe(() => this.loginResult.set(null));
 
@@ -81,7 +81,7 @@ export class LoginComponent {
           this.loginForm.enable();
         }
       },
-      { allowSignalWrites: true },
+      { allowSignalWrites: true }
     );
 
     effect(
@@ -90,7 +90,7 @@ export class LoginComponent {
           this._router.navigate([this._returnUrl()]);
         }
       },
-      { allowSignalWrites: true },
+      { allowSignalWrites: true }
     );
   }
 
@@ -104,12 +104,12 @@ export class LoginComponent {
     this.isLoggingIn.set(true);
     this.loginResult.set(null);
     try {
-      const loginToken = this.loginForm.value.loginToken ?? "";
+      const loginToken = this.loginForm.value.loginToken ?? '';
       const result = await this._authService.signIn(loginToken);
       this.loginResult.set(result);
     } catch (error) {
-      Logger.logError("LoginComponent", "Failed to sign in", error);
-      this.loginResult.set("error");
+      Logger.logError('LoginComponent', 'Failed to sign in', error);
+      this.loginResult.set('error');
     } finally {
       this.isLoggingIn.set(false);
     }

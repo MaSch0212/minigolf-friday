@@ -17,10 +17,10 @@ import { TranslateService } from '../../../services/translate.service';
 import { EventFormComponent } from '../event-form/event-form.component';
 
 @Component({
-    selector: 'app-create-event-dialog',
-    imports: [ButtonModule, DialogModule, EventFormComponent],
-    templateUrl: './create-event-dialog.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-create-event-dialog',
+  imports: [ButtonModule, DialogModule, EventFormComponent],
+  templateUrl: './create-event-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateEventDialogComponent {
   private readonly _store = inject(Store);

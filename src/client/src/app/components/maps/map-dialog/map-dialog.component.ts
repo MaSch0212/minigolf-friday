@@ -5,26 +5,26 @@ import {
   effect,
   inject,
   signal,
-} from "@angular/core";
-import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
-import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { Actions, ofType } from "@ngrx/effects";
-import { Store } from "@ngrx/store";
-import { ButtonModule } from "primeng/button";
-import { DialogModule } from "primeng/dialog";
-import { InputTextModule } from "primeng/inputtext";
-import { MessagesModule } from "primeng/messages";
+} from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Actions, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { InputTextModule } from 'primeng/inputtext';
+import { MessagesModule } from 'primeng/messages';
 
-import { isActionBusy } from "../../../+state/action-state";
-import { addMapAction, selectMapsActionState, updateMapAction } from "../../../+state/maps";
-import { MinigolfMap } from "../../../models/parsed-models";
-import { TranslateService } from "../../../services/translate.service";
-import { selectSignal } from "../../../utils/ngrx.utils";
+import { isActionBusy } from '../../../+state/action-state';
+import { addMapAction, selectMapsActionState, updateMapAction } from '../../../+state/maps';
+import { MinigolfMap } from '../../../models/parsed-models';
+import { TranslateService } from '../../../services/translate.service';
+import { selectSignal } from '../../../utils/ngrx.utils';
 
 @Component({
-  selector: "app-map-dialog",
+  selector: 'app-map-dialog',
   imports: [ButtonModule, DialogModule, InputTextModule, MessagesModule, ReactiveFormsModule],
-  templateUrl: "./map-dialog.component.html",
+  templateUrl: './map-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MapDialogComponent {
@@ -34,14 +34,14 @@ export class MapDialogComponent {
 
   protected readonly form = this._formBuilder.group({
     id: new FormControl<string | null>(null),
-    name: new FormControl<string>("", { nonNullable: true, validators: [Validators.required] }),
+    name: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
   });
   protected readonly translations = inject(TranslateService).translations;
   protected readonly mapToUpdate = signal<MinigolfMap | undefined>(undefined);
   protected readonly visible = signal(false);
 
   private readonly _actionState = selectSignal(
-    computed(() => selectMapsActionState(this.mapToUpdate() ? "update" : "add")),
+    computed(() => selectMapsActionState(this.mapToUpdate() ? 'update' : 'add'))
   );
   protected readonly isLoading = computed(() => isActionBusy(this._actionState()));
 
@@ -63,7 +63,7 @@ export class MapDialogComponent {
           this.form.enable();
         }
       },
-      { allowSignalWrites: true },
+      { allowSignalWrites: true }
     );
   }
 
@@ -82,10 +82,10 @@ export class MapDialogComponent {
     const mapToUpdate = this.mapToUpdate();
     if (mapToUpdate) {
       this._store.dispatch(
-        updateMapAction({ mapId: mapToUpdate.id, name: this.form.value.name ?? "" }),
+        updateMapAction({ mapId: mapToUpdate.id, name: this.form.value.name ?? '' })
       );
     } else {
-      this._store.dispatch(addMapAction({ name: this.form.value.name ?? "" }));
+      this._store.dispatch(addMapAction({ name: this.form.value.name ?? '' }));
     }
   }
 

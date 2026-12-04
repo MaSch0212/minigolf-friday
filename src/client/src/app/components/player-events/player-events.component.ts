@@ -20,18 +20,18 @@ import { selectSignal } from '../../utils/ngrx.utils';
 const dayMillis = 24 * 60 * 60 * 1000;
 
 @Component({
-    selector: 'app-player-events',
-    imports: [
-        ButtonModule,
-        CommonModule,
-        MessagesModule,
-        ProgressSpinnerModule,
-        RouterLink,
-        TooltipModule,
-    ],
-    templateUrl: './player-events.component.html',
-    styleUrl: './player-events.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-player-events',
+  imports: [
+    ButtonModule,
+    CommonModule,
+    MessagesModule,
+    ProgressSpinnerModule,
+    RouterLink,
+    TooltipModule,
+  ],
+  templateUrl: './player-events.component.html',
+  styleUrl: './player-events.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlayerEventsComponent {
   private readonly _translateService = inject(TranslateService);

@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { ThemeService } from './theme.service';
@@ -16,7 +16,7 @@ describe('ThemeService', () => {
       ({ matches: false, addListener() {}, removeListener() {} }) as unknown as MediaQueryList;
     TestBed.configureTestingModule({
       providers: [
-        provideExperimentalZonelessChangeDetection(),
+        provideZonelessChangeDetection(),
         {
           provide: TranslateService,
           useValue: {

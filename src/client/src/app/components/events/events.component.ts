@@ -25,22 +25,22 @@ import { TranslateService } from '../../services/translate.service';
 import { selectSignal } from '../../utils/ngrx.utils';
 
 @Component({
-    selector: 'app-events',
-    imports: [
-        ButtonModule,
-        CommonModule,
-        CreateEventDialogComponent,
-        MenuModule,
-        MessagesModule,
-        ProgressSpinnerModule,
-        RippleModule,
-        RouterLink,
-        TooltipModule,
-    ],
-    templateUrl: './events.component.html',
-    styleUrl: './events.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [DatePipe]
+  selector: 'app-events',
+  imports: [
+    ButtonModule,
+    CommonModule,
+    CreateEventDialogComponent,
+    MenuModule,
+    MessagesModule,
+    ProgressSpinnerModule,
+    RippleModule,
+    RouterLink,
+    TooltipModule,
+  ],
+  templateUrl: './events.component.html',
+  styleUrl: './events.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [DatePipe],
 })
 export class EventsComponent {
   private readonly _store = inject(Store);

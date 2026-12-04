@@ -39,18 +39,18 @@ import { UserItemComponent } from '../../users/user-item/user-item.component';
 type EventInstances = { timeslot: EventTimeslot; instances: EventInstance[] }[];
 
 @Component({
-    selector: 'app-event-instances-dialog',
-    imports: [
-        ButtonModule,
-        CommonModule,
-        DialogModule,
-        InputGroupModule,
-        ListboxModule,
-        OverlayPanelModule,
-        UserItemComponent,
-    ],
-    templateUrl: './event-instances-dialog.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-event-instances-dialog',
+  imports: [
+    ButtonModule,
+    CommonModule,
+    DialogModule,
+    InputGroupModule,
+    ListboxModule,
+    OverlayPanelModule,
+    UserItemComponent,
+  ],
+  templateUrl: './event-instances-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EventInstancesDialogComponent {
   private readonly _store = inject(Store);

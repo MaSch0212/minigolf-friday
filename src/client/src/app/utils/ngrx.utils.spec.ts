@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection, signal } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { createReducer, provideState, provideStore } from '@ngrx/store';
 import { MessageService } from 'primeng/api';
@@ -14,7 +14,7 @@ describe('ngrx utils', () => {
     add.mockClear();
     TestBed.configureTestingModule({
       providers: [
-        provideExperimentalZonelessChangeDetection(),
+        provideZonelessChangeDetection(),
         provideStore(),
         provideState('test', createReducer({ value: 'stored' })),
         { provide: MessageService, useValue: { add } },

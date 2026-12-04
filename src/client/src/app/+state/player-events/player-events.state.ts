@@ -13,7 +13,7 @@ export type PlayerEventsFeatureState = EntityState<PlayerEvent> & {
 };
 
 export const playerEventEntityAdapter = createEntityAdapter<PlayerEvent>({
-  selectId: event => event.id,
+  selectId: (event: PlayerEvent) => event.id,
   sortComparer: (a, b) => b.date.getTime() - a.date.getTime(),
 });
 

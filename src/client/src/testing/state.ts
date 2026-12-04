@@ -1,8 +1,4 @@
-import {
-  EnvironmentProviders,
-  Provider,
-  provideExperimentalZonelessChangeDetection,
-} from '@angular/core';
+import { EnvironmentProviders, Provider, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideEffects } from '@ngrx/effects';
 import { Action, ActionsSubject, Selector, Store, provideStore } from '@ngrx/store';
@@ -40,7 +36,7 @@ export function setupState(providers: (Provider | EnvironmentProviders)[]) {
   const realtime = fakeRealtime();
   TestBed.configureTestingModule({
     providers: [
-      provideExperimentalZonelessChangeDetection(),
+      provideZonelessChangeDetection(),
       provideStore(),
       provideEffects(),
       { provide: RealtimeEventsService, useValue: realtime },

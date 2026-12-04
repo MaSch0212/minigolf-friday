@@ -1,8 +1,4 @@
-import {
-  InjectionToken,
-  Injector,
-  provideExperimentalZonelessChangeDetection,
-} from '@angular/core';
+import { InjectionToken, Injector, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { injectEx } from './angular.utils';
@@ -12,10 +8,7 @@ const TOKEN = new InjectionToken<string>('token');
 describe('angular utils', () => {
   it('injectEx uses the current injection context', () => {
     TestBed.configureTestingModule({
-      providers: [
-        provideExperimentalZonelessChangeDetection(),
-        { provide: TOKEN, useValue: 'context' },
-      ],
+      providers: [provideZonelessChangeDetection(), { provide: TOKEN, useValue: 'context' }],
     });
 
     expect(TestBed.runInInjectionContext(() => injectEx(TOKEN))).toBe('context');

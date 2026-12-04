@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, RouterStateSnapshot } from '@angular/router';
 
@@ -14,7 +14,7 @@ describe('AuthGuard', () => {
     const router = { navigate: jest.fn() };
     TestBed.configureTestingModule({
       providers: [
-        provideExperimentalZonelessChangeDetection(),
+        provideZonelessChangeDetection(),
         { provide: Router, useValue: router },
         { provide: AuthService, useValue: { token: () => (user ? { user } : null) } },
       ],

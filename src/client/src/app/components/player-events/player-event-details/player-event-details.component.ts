@@ -40,25 +40,25 @@ import { hasTouchScreen } from '../../../utils/user-agent.utils';
 const gameDuration = 90 * 60 * 1000;
 
 @Component({
-    selector: 'app-player-event-details',
-    imports: [
-        ButtonModule,
-        CardModule,
-        CommonModule,
-        DropdownModule,
-        FadingMessageComponent,
-        FormsModule,
-        InputSwitchModule,
-        MessagesModule,
-        OverlayPanelModule,
-        ProgressSpinnerModule,
-        ResetNgModelDirective,
-        RouterLink,
-        TooltipModule,
-    ],
-    templateUrl: './player-event-details.component.html',
-    styleUrl: './player-event-details.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-player-event-details',
+  imports: [
+    ButtonModule,
+    CardModule,
+    CommonModule,
+    DropdownModule,
+    FadingMessageComponent,
+    FormsModule,
+    InputSwitchModule,
+    MessagesModule,
+    OverlayPanelModule,
+    ProgressSpinnerModule,
+    ResetNgModelDirective,
+    RouterLink,
+    TooltipModule,
+  ],
+  templateUrl: './player-event-details.component.html',
+  styleUrl: './player-event-details.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlayerEventDetailsComponent {
   private readonly _store = inject(Store);

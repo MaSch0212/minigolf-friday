@@ -1,4 +1,4 @@
-import { provideExperimentalZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SwUpdate } from '@angular/service-worker';
 import { Subject } from 'rxjs';
@@ -19,7 +19,7 @@ describe('UpdateService', () => {
     const realtime = { onReconnected$: new Subject<void>() };
     TestBed.configureTestingModule({
       providers: [
-        provideExperimentalZonelessChangeDetection(),
+        provideZonelessChangeDetection(),
         { provide: SwUpdate, useValue: swUpdate },
         { provide: RealtimeEventsService, useValue: realtime },
       ],

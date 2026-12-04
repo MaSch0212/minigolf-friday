@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, Input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-import { MinigolfMap } from "../../../models/parsed-models";
+import { MinigolfMap } from '../../../models/parsed-models';
 
 @Component({
-  selector: "app-map-item",
+  selector: 'app-map-item',
   imports: [],
-  templateUrl: "./map-item.component.html",
+  templateUrl: './map-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MapItemComponent {

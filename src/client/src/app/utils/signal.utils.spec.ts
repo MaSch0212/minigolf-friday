@@ -1,11 +1,11 @@
-import { computed, provideExperimentalZonelessChangeDetection, signal } from '@angular/core';
+import { computed, provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { chainSignals, ensureSignalValue } from './signal.utils';
 
 describe('signal utils', () => {
   beforeEach(() =>
-    TestBed.configureTestingModule({ providers: [provideExperimentalZonelessChangeDetection()] })
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] })
   );
 
   it('chainSignals returns the last signal of the chain', () => {
