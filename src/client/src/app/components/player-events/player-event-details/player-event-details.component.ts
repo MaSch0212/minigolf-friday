@@ -153,14 +153,11 @@ export class PlayerEventDetailsComponent {
   constructor() {
     keepPlayerEventLoaded(this.eventId);
 
-    effect(
-      () => {
-        if (hasActionFailed(this.registerActionState())) {
-          this.resetNgModel.next();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (hasActionFailed(this.registerActionState())) {
+        this.resetNgModel.next();
+      }
+    });
 
     errorToastEffect(
       computed(() => this.translations.playerEvents_error_registration()),

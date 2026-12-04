@@ -35,14 +35,11 @@ export class CreateEventDialogComponent {
   protected readonly form!: EventFormComponent;
 
   constructor() {
-    effect(
-      () => {
-        if (this.actionState().state === 'success') {
-          this.visible.set(false);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.actionState().state === 'success') {
+        this.visible.set(false);
+      }
+    });
 
     effect(() => {
       if (!this.visible()) {

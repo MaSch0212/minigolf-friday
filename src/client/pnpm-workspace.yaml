@@ -7,3 +7,4 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   playwright-easy-network-stub: false
+  '@parcel/watcher': false

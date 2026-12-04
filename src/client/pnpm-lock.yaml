@@ -291,6 +291,9 @@ importers:
       '@angular/compiler-cli':
         specifier: ^22.3.0
         version: 22.3.0(@angular/compiler@22.3.0)(typescript@6.0.3)
+      '@awdlab/jig-playwright':
+        specifier: 0.0.9
+        version: 0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(059cda4ca2a612ca8c6f13e2fd0d2199))(@playwright/test@1.65.1)
       '@goast/core':
         specifier: ^0.3.1
         version: 0.3.8(encoding@0.1.14)
@@ -610,6 +613,13 @@ packages:
 
   '@awdlab/jig-custom-types@0.0.3':
     resolution: {integrity: sha512-qBn/VDnmKSwauuRQU5avMdWEyCqHdMoqcTDKTPJta4geATSvS/13hbZr4g+O1bXU+g8uic7KPP+22YrmamXivA==}
+
+  '@awdlab/jig-playwright@0.0.9':
+    resolution: {integrity: sha512-QBg4vw7TKevn2SgfKfG1VzltfDkt9lQGwZG5qD2xVlpdA9aifFRD0AD8WQqR1VlwDpb6DMytl3CAxJgW9e7MjA==}
+    peerDependencies:
+      '@awdlab/jig': 0.0.14
+      '@awdlab/jig-themes': 0.0.11
+      '@playwright/test': '>=1.55.0'
 
   '@awdlab/jig-themes@0.0.11':
     resolution: {integrity: sha512-4V/+dRqdffKzd66ylllByDbKKRNlmSkihcKhhN9nl7ykv/QX5dSu4QUvsjFCuL7KVXKSOFXNNfpqjD2UpMNztg==}
@@ -5620,6 +5630,12 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
       tslib: 2.9.1
+
+  '@awdlab/jig-playwright@0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(059cda4ca2a612ca8c6f13e2fd0d2199))(@playwright/test@1.65.1)':
+    dependencies:
+      '@awdlab/jig': 0.0.14(059cda4ca2a612ca8c6f13e2fd0d2199)
+      '@awdlab/jig-themes': 0.0.11
+      '@playwright/test': 1.65.1
 
   '@awdlab/jig-themes@0.0.11':
     dependencies:

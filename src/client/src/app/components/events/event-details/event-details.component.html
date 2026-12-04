@@ -122,7 +122,7 @@
             jigButton
             data-testid="timeslot-add"
             type="button"
-            (click)="createTimeslotDialog.open()"
+            (click)="timeslotDialog.open()"
           >
             <span class="i-[mdi--plus]"></span> {{ translations.shared_add() }}
           </button>
@@ -171,12 +171,11 @@
               data-testid="timeslot-edit"
               type="button"
               [jigTooltip]="translations.shared_edit()"
-              (click)="editTimeslotDialog.open()"
+              (click)="timeslotDialog.open(timeslot)"
             >
               <span class="i-[mdi--pencil]"></span>
             </button>
           </div>
-          <app-event-timeslot-dialog #editTimeslotDialog [event]="event" [timeslot]="timeslot" />
         }
         @if (event.timeslots.length === 0) {
           <div class="px-4 py-2 text-center leading-8">
@@ -288,7 +287,7 @@
         </button>
       }
 
-      <app-event-timeslot-dialog #createTimeslotDialog [event]="event" />
+      <app-event-timeslot-dialog #timeslotDialog [event]="event" />
       <app-modify-external-uri-dialog #modifyExternalUriDialog [event]="event" />
     } @else {
       <div class="mt-16 flex flex-col items-center gap-8">

@@ -129,3 +129,18 @@ test('sends a push notification to a user', async ({ page, api }) => {
     { userId: 'bob', title: 'Tee time', body: 'We start at six.' },
   ]);
 });
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('picks a player from a list inside a dialog', async ({ page }) => {
+    const users = new UsersPage(page);
+    await users.goto();
+
+    await users.add.click();
+    await users.dialog.addAvoid.click();
+    await users.dialog.avoidOptions.clickItemByText('Bob');
+
+    await expect(users.dialog.avoided).toHaveText(['Bob']);
+  });
+});

@@ -4,7 +4,7 @@
   [modal]="true"
   [open]="visible()"
   [title]="
-    timeslot()
+    editedTimeslot()
       ? translations.events_updateTimeslotDialog_title()
       : translations.events_createTimeslotDialog_title()
   "
@@ -16,7 +16,7 @@
         <span class="i-[mdi--close-circle-outline] mr-2"></span>
         <span
           >{{
-            timeslot()
+            editedTimeslot()
               ? translations.events_updateTimeslotDialog_error_save()
               : translations.events_createTimeslotDialog_error_save()
           }}

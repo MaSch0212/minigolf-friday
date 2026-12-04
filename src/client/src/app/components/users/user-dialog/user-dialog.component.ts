@@ -127,25 +127,19 @@ export class UserDialogComponent {
       .pipe(ofType(loadUserLoginTokenAction.success), takeUntilDestroyed())
       .subscribe(() => this.tokenVisible.set(true));
 
-    effect(
-      () => {
-        if (!this.visible()) {
-          this.tokenVisible.set(false);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (!this.visible()) {
+        this.tokenVisible.set(false);
+      }
+    });
 
-    effect(
-      () => {
-        if (this.isLoading()) {
-          this.form.disable();
-        } else {
-          this.form.enable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.isLoading()) {
+        this.form.disable();
+      } else {
+        this.form.enable();
+      }
+    });
   }
 
   public edit(user: User) {

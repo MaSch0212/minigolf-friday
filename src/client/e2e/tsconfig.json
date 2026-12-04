@@ -4,6 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "noEmit": true,
+    "rootDir": "..",
     "types": ["node"]
   },
   "include": ["./**/*.ts", "../playwright.config.ts", "../playwright.serve.config.ts"]

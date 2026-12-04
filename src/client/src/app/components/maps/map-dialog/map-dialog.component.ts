@@ -55,16 +55,13 @@ export class MapDialogComponent {
       .pipe(ofType(addMapAction.success, updateMapAction.success), takeUntilDestroyed())
       .subscribe(() => this.close());
 
-    effect(
-      () => {
-        if (this.isLoading()) {
-          this.form.disable();
-        } else {
-          this.form.enable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.isLoading()) {
+        this.form.disable();
+      } else {
+        this.form.enable();
+      }
+    });
   }
 
   public open(map?: MinigolfMap) {

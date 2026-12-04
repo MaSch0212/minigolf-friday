@@ -1,6 +1,6 @@
 import {
   ButtonHarness,
-  CalendarHarness,
+  TimeInputHarness,
   DialogHarness,
   SelectHarness,
   SwitchHarness,
@@ -8,7 +8,7 @@ import {
 
 /** The dialog to create and edit a timeslot; only one instance is open at a time. */
 export class TimeslotDialog extends DialogHarness {
-  public readonly time = new CalendarHarness(this.page.getByTestId('timeslot-time'));
+  public readonly time = new TimeInputHarness(this.page.getByTestId('timeslot-time'));
   public readonly map = new SelectHarness(this.page.getByTestId('timeslot-map'));
   public readonly fallbackAllowed = new SwitchHarness(
     this.page.getByTestId('timeslot-fallback-allowed')

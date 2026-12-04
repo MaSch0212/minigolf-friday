@@ -23,7 +23,8 @@ import { UserSettingsPage } from '../pages/user-settings.page';
 import { UsersPage } from '../pages/users.page';
 
 const root =
-  process.env['BASELINE_DIR'] ?? resolve(__dirname, '../../../../docs/superpowers/ui-baseline');
+  process.env['BASELINE_DIR'] ??
+  resolve(import.meta.dirname, '../../../../docs/superpowers/ui-baseline');
 
 /** Waits for overlays to settle, then saves the viewport. */
 async function shot(page: Page, info: TestInfo, name: string) {
@@ -202,11 +203,27 @@ test('events', async ({ page, signIn }, info) => {
   await events.add.click();
   await events.dialog.expectOpened();
   await shot(page, info, 'events-dialog');
-  await events.dialog.date.locator.locator('input').focus();
+  const calendar = async (testId: string) => {
+    // Touch devices get a button that opens the calendar in a dialog of its own.
+    const picker = page.getByTestId(`${testId}-picker`);
+    if (await picker.isVisible()) {
+      await picker.click();
+    } else {
+      await page.getByTestId(testId).locator('input').focus();
+    }
+  };
+  const leave = async () => {
+    if (info.project.use.hasTouch) {
+      await page.keyboard.press('Escape');
+    } else {
+      await page.locator(':focus').blur();
+    }
+  };
+  await calendar('event-date');
   await shot(page, info, 'events-dialog-calendar-open');
-  await page.keyboard.press('Enter');
+  await leave();
   await events.dialog.date.fill('06/28/2030');
-  await events.dialog.deadline.locator.locator('input').focus();
+  await calendar('event-deadline');
   await shot(page, info, 'events-dialog-datetime-open');
 });
 
@@ -222,9 +239,8 @@ test('event details', async ({ page, api, signIn }, info) => {
   await details.addTimeslot.click();
   await details.timeslotDialog.expectOpened();
   await shot(page, info, 'timeslot-dialog');
-  await details.timeslotDialog.time.locator.locator('input').focus();
+  await details.timeslotDialog.time.focus();
   await shot(page, info, 'timeslot-dialog-time-open');
-  await page.keyboard.press('Enter');
   await details.timeslotDialog.map.open();
   await shot(page, info, 'timeslot-dialog-select-open');
   await details.timeslotDialog.map.clickItemByText(maps[1].name);

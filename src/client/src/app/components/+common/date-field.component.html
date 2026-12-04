@@ -25,23 +25,22 @@
   <small [formControlErrors]="control().errors"></small>
 </div>
 
-@if (hasTouchScreen) {
+<!-- Only there while open: a closed dialog would still sit inside a surrounding one. -->
+@if (pickerOpen()) {
   <jig-dialog
     closeBy="any"
     [modal]="true"
-    [open]="pickerOpen()"
+    [open]="true"
     [title]="label()"
     (openChange)="pickerOpen.set($event)"
   >
-    @if (pickerOpen()) {
-      <jig-calendar
-        [inline]="true"
-        [showTime]="showTime()"
-        [firstDayOfWeek]="firstDayOfWeek()"
-        [value]="control().value"
-        (valueChange)="pick($event)"
-      />
-    }
+    <jig-calendar
+      [inline]="true"
+      [showTime]="showTime()"
+      [firstDayOfWeek]="firstDayOfWeek()"
+      [value]="control().value"
+      (valueChange)="pick($event)"
+    />
     <ng-template #footer>
       <div class="app-dialog-footer">
         <button jigButton type="button" (click)="pickerOpen.set(false)">

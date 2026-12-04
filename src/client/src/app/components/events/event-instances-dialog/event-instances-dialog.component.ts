@@ -154,20 +154,17 @@ export class EventInstancesDialogComponent {
         this.instances.set([]);
       });
 
-    effect(
-      () => {
-        const eventEditedBy = this.eventEditedBy();
-        if (eventEditedBy !== this._authService.user()?.id && untracked(() => this.visible())) {
-          this.visible.set(false);
-          const user = eventEditedBy ? this.allUsers()[eventEditedBy] : null;
-          void this._confirmService.confirm({
-            message: this.translations.events_removeFromEditingBy(user),
-            acceptLabel: this.translations.shared_ok(),
-          });
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      const eventEditedBy = this.eventEditedBy();
+      if (eventEditedBy !== this._authService.user()?.id && untracked(() => this.visible())) {
+        this.visible.set(false);
+        const user = eventEditedBy ? this.allUsers()[eventEditedBy] : null;
+        void this._confirmService.confirm({
+          message: this.translations.events_removeFromEditingBy(user),
+          acceptLabel: this.translations.shared_ok(),
+        });
+      }
+    });
 
     errorToastEffect(this.translations.events_error_changeGroups, this._actionState);
 

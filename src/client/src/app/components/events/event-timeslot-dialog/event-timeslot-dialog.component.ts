@@ -57,12 +57,16 @@ export class EventTimeslotDialogComponent {
   private readonly _injector = inject(Injector);
 
   public readonly event = input.required<Event>();
+  /** The timeslot `open` edits when it is not given one; without any, a new one is created. */
   public readonly timeslot = input<EventTimeslot | null>(null);
 
   protected readonly translations = inject(TranslateService).translations;
 
+  protected readonly editedTimeslot = signal<EventTimeslot | null>(null);
   protected readonly actionState = selectSignal(
-    computed(() => selectEventsActionState(this.timeslot() ? 'updateTimeslot' : 'addTimeslot'))
+    computed(() =>
+      selectEventsActionState(this.editedTimeslot() ? 'updateTimeslot' : 'addTimeslot')
+    )
   );
   protected readonly hasFailed = computed(() => hasActionFailed(this.actionState()));
   protected readonly isBusy = computed(() => isActionBusy(this.actionState()));
@@ -83,48 +87,40 @@ export class EventTimeslotDialogComponent {
   });
 
   constructor() {
-    effect(
-      () => {
-        if (this.actionState().state === 'success') {
-          this.visible.set(false);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.actionState().state === 'success') {
+        this.visible.set(false);
+      }
+    });
 
-    effect(
-      () => {
-        if (!this.visible()) {
-          this.form.reset();
-          this.form.controls.mapId.markAsPristine();
-          this.form.controls.time.enable();
-        }
+    effect(() => {
+      if (!this.visible()) {
+        this.form.reset();
+        this.form.controls.mapId.markAsPristine();
+        this.form.controls.time.enable();
+      }
 
-        const timeslot = untracked(() => this.timeslot());
-        if (this.visible() && timeslot) {
-          untracked(() =>
-            this.form.setValue({
-              time: timeToString(timeslot.time, 'minutes'),
-              mapId: timeslot.mapId ?? null,
-              isFallbackAllowed: timeslot.isFallbackAllowed,
-            })
-          );
-          this.form.controls.time.disable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+      const timeslot = untracked(() => this.editedTimeslot());
+      if (this.visible() && timeslot) {
+        untracked(() =>
+          this.form.setValue({
+            time: timeToString(timeslot.time, 'minutes'),
+            mapId: timeslot.mapId ?? null,
+            isFallbackAllowed: timeslot.isFallbackAllowed,
+          })
+        );
+        this.form.controls.time.disable();
+      }
+    });
 
-    effect(
-      () => {
-        this.event();
-        this.form.controls.time.updateValueAndValidity();
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      this.event();
+      this.form.controls.time.updateValueAndValidity();
+    });
   }
 
-  public open() {
+  public open(timeslot: EventTimeslot | null = this.timeslot()) {
+    this.editedTimeslot.set(timeslot);
     keepMapsLoaded({ injector: this._injector, enabled: this.visible });
 
     this.visible.set(true);
@@ -142,7 +138,7 @@ export class EventTimeslotDialogComponent {
     }
 
     const { time, mapId, isFallbackAllowed } = this.form.value;
-    const timeslot = this.timeslot();
+    const timeslot = this.editedTimeslot();
 
     if (timeslot) {
       this._store.dispatch(
@@ -185,7 +181,7 @@ export class EventTimeslotDialogComponent {
         event.timeslots.some(
           t =>
             timeToString(t.time, 'minutes') === timeToString(time, 'minutes') &&
-            t.id !== this.timeslot()?.id
+            t.id !== this.editedTimeslot()?.id
         )
       ) {
         return { duplicateTimeslot: true };

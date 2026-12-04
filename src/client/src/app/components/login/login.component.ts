@@ -67,25 +67,19 @@ export class LoginComponent {
       )
       .subscribe(() => this.loginResult.set(null));
 
-    effect(
-      () => {
-        if (this.isLoggingIn()) {
-          this.loginForm.disable();
-        } else {
-          this.loginForm.enable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.isLoggingIn()) {
+        this.loginForm.disable();
+      } else {
+        this.loginForm.enable();
+      }
+    });
 
-    effect(
-      () => {
-        if (this._authService.isAuthorized()) {
-          this._router.navigate([this._returnUrl()]);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this._authService.isAuthorized()) {
+        this._router.navigate([this._returnUrl()]);
+      }
+    });
   }
 
   protected async login(): Promise<void> {
