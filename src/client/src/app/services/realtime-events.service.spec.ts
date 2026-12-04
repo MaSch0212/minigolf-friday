@@ -21,25 +21,25 @@ const EVENTS = [
 ] as const;
 
 describe('RealtimeEventsService', () => {
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => vi.restoreAllMocks());
 
   async function setup() {
-    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
     const handlers = new Map<string, (event: object) => void>();
     const connection = {
       state: HubConnectionState.Disconnected,
       on: (name: string, handler: (event: object) => void) => handlers.set(name, handler),
-      onreconnecting: jest.fn(),
-      onreconnected: jest.fn(),
-      onclose: jest.fn(),
-      start: jest.fn(async () => {
+      onreconnecting: vi.fn(),
+      onreconnected: vi.fn(),
+      onclose: vi.fn(),
+      start: vi.fn(async () => {
         connection.state = HubConnectionState.Connected;
       }),
-      stop: jest.fn(async () => {}),
+      stop: vi.fn(async () => {}),
     };
-    jest
-      .spyOn(HubConnectionBuilder.prototype, 'build')
-      .mockReturnValue(connection as unknown as HubConnection);
+    vi.spyOn(HubConnectionBuilder.prototype, 'build').mockReturnValue(
+      connection as unknown as HubConnection
+    );
     const token = signal<object | null>({ token: 'jwt' });
     TestBed.configureTestingModule({
       providers: [
@@ -49,7 +49,7 @@ describe('RealtimeEventsService', () => {
     });
     const service = TestBed.inject(RealtimeEventsService);
     const flush = async () => {
-      TestBed.flushEffects();
+      TestBed.tick();
       await settle();
     };
     await flush();

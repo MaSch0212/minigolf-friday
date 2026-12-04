@@ -18,12 +18,12 @@ import { UserAdministrationService } from '../../api/services';
 describe('users effects', () => {
   function setup() {
     const api = {
-      getUsers: jest.fn().mockResolvedValue(okResponse({ users: [aUser()] })),
-      getUser: jest.fn().mockResolvedValue(okResponse({ user: aUser({ id: 'u2', alias: 'Bob' }) })),
-      createUser: jest.fn().mockResolvedValue(okResponse({ user: aUser(), loginToken: 'new' })),
-      updateUser: jest.fn().mockResolvedValue(okResponse(null)),
-      deleteUser: jest.fn().mockResolvedValue(okResponse(null)),
-      getUserLoginToken: jest.fn().mockResolvedValue(okResponse({ loginToken: 'secret' })),
+      getUsers: vi.fn().mockResolvedValue(okResponse({ users: [aUser()] })),
+      getUser: vi.fn().mockResolvedValue(okResponse({ user: aUser({ id: 'u2', alias: 'Bob' }) })),
+      createUser: vi.fn().mockResolvedValue(okResponse({ user: aUser(), loginToken: 'new' })),
+      updateUser: vi.fn().mockResolvedValue(okResponse(null)),
+      deleteUser: vi.fn().mockResolvedValue(okResponse(null)),
+      getUserLoginToken: vi.fn().mockResolvedValue(okResponse({ loginToken: 'secret' })),
     };
     const state = setupState([
       { provide: UserAdministrationService, useValue: api },

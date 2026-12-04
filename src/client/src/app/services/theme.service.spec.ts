@@ -33,7 +33,7 @@ describe('ThemeService', () => {
 
   it('follows the system theme by default', () => {
     const service = TestBed.inject(ThemeService);
-    TestBed.flushEffects();
+    TestBed.tick();
 
     expect(service.theme()).toBe('light');
     expect(link.href).toContain('light-theme.css');
@@ -44,7 +44,7 @@ describe('ThemeService', () => {
     const service = TestBed.inject(ThemeService);
 
     service.setTheme('dark');
-    TestBed.flushEffects();
+    TestBed.tick();
 
     expect(link.href).toContain('dark-theme.css');
     expect(document.body.classList.contains('dark')).toBe(true);

@@ -2,7 +2,7 @@ import { SignalrRetryPolicy } from './signalr-retry-policy';
 
 describe('SignalrRetryPolicy', () => {
   it('backs off up to 30 seconds and keeps retrying', () => {
-    const onRetry = jest.fn();
+    const onRetry = vi.fn();
     const policy = new SignalrRetryPolicy(onRetry);
 
     const delays = [0, 1, 2, 3, 4, 5, 6, 7, 20].map(previousRetryCount =>

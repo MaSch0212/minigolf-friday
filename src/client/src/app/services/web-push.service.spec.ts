@@ -32,15 +32,15 @@ describe('WebPushService', () => {
     const swPush = {
       isEnabled: true,
       subscription: current,
-      requestSubscription: jest.fn(async () => {
+      requestSubscription: vi.fn(async () => {
         current.next(subscription);
         return subscription;
       }),
-      unsubscribe: jest.fn(async () => current.next(null)),
+      unsubscribe: vi.fn(async () => current.next(null)),
     };
     const api = {
-      subscribeToNotifications: jest.fn(async () => ({ ok: true })),
-      unsubscribeFromNotifications: jest.fn(async () => ({ ok: true })),
+      subscribeToNotifications: vi.fn(async () => ({ ok: true })),
+      unsubscribeFromNotifications: vi.fn(async () => ({ ok: true })),
     };
     let beforeSignOut: () => Promise<void> = async () => {};
     const auth = {
@@ -63,7 +63,7 @@ describe('WebPushService', () => {
     });
     const service = TestBed.inject(WebPushService);
     const flush = async () => {
-      TestBed.flushEffects();
+      TestBed.tick();
       await settle();
     };
     await flush();

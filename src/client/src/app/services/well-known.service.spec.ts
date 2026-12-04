@@ -9,7 +9,7 @@ import { WellKnownService as WellKnownApiService } from '../api/services';
 describe('WellKnownService', () => {
   it('provides the well known configuration', async () => {
     const api = {
-      getWellKnownConfiguration: jest.fn(async () => okResponse({ vapidPublicKey: 'key' })),
+      getWellKnownConfiguration: vi.fn(async () => okResponse({ vapidPublicKey: 'key' })),
     };
     TestBed.configureTestingModule({
       providers: [

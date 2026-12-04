@@ -18,13 +18,13 @@ import { EventsService } from '../../api/services';
 describe('player events effects', () => {
   function setup() {
     const api = {
-      getPlayerEvents: jest
+      getPlayerEvents: vi
         .fn()
         .mockResolvedValue(okResponse({ events: [anApiPlayerEvent()], continuation: 'next' })),
-      getPlayerEvent: jest
+      getPlayerEvent: vi
         .fn()
         .mockResolvedValue(okResponse({ event: anApiPlayerEvent({ id: 'e2' }) })),
-      updatePlayerEventRegistrations: jest.fn().mockResolvedValue(okResponse(null)),
+      updatePlayerEventRegistrations: vi.fn().mockResolvedValue(okResponse(null)),
     };
     const state = setupState([
       { provide: EventsService, useValue: api },
@@ -117,7 +117,7 @@ describe('player events effects', () => {
       keepPlayerEventsLoaded();
       keepPlayerEventLoaded(signal('e2'));
     });
-    TestBed.flushEffects();
+    TestBed.tick();
     await settle();
     api.getPlayerEvents.mockClear();
     api.getPlayerEvent.mockClear();

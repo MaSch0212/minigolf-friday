@@ -1,19 +1,26 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideJigControls } from '@awdlab/jig/api/ng';
 import { I18n } from '@awdlab/jig/i18n';
 
 import { TranslateService } from './translate.service';
 import { settle } from '../../testing/state';
+import { appTheme } from '../theme';
 
 describe('TranslateService', () => {
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideJigControls({ theme: { preset: appTheme }, disableAnimations: true }),
+      ],
+    });
   });
 
   async function until(condition: () => boolean) {
     for (let i = 0; i < 100 && !condition(); i++) {
-      TestBed.flushEffects();
+      TestBed.tick();
       await settle();
     }
   }

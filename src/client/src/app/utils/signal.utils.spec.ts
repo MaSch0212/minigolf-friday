@@ -22,7 +22,7 @@ describe('signal utils', () => {
     const result = TestBed.runInInjectionContext(() => ensureSignalValue(source));
 
     source.set('ready');
-    TestBed.flushEffects();
+    TestBed.tick();
 
     await expect(result).resolves.toBe('ready');
   });

@@ -139,10 +139,11 @@
           }
         },
         "test": {
-          "builder": "@angular-devkit/build-angular:jest",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "include": ["src/**/*.spec.ts"],
-            "polyfills": [],
+            "runner": "vitest",
+            "runnerConfig": "vitest-base.config.mts",
+            "include": ["**/*.spec.ts"],
             "tsConfig": "tsconfig.spec.json"
           }
         }

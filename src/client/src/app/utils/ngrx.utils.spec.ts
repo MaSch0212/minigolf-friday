@@ -8,7 +8,7 @@ import { ToastService } from '../services/toast.service';
 import { TranslateService } from '../services/translate.service';
 
 describe('ngrx utils', () => {
-  const show = jest.fn();
+  const show = vi.fn();
 
   beforeEach(() => {
     show.mockClear();
@@ -39,7 +39,7 @@ describe('ngrx utils', () => {
     TestBed.runInInjectionContext(() => errorToastEffect(signal('Saving failed'), actionState));
 
     actionState.set(errorActionState(new Error()));
-    TestBed.flushEffects();
+    TestBed.tick();
 
     expect(show).toHaveBeenCalledWith(
       expect.objectContaining({

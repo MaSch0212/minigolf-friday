@@ -16,7 +16,7 @@ import { settle } from '../../testing/state';
 describe('AuthInterceptor', () => {
   function setup() {
     const auth = {
-      ensureTokenNotExpired: jest.fn(async () => {}),
+      ensureTokenNotExpired: vi.fn(async () => {}),
       token: () => ({ token: 'jwt' }),
     };
     TestBed.configureTestingModule({

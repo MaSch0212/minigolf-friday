@@ -12,9 +12,9 @@ describe('AuthService', () => {
 
   beforeEach(() => {
     localStorage.clear();
-    jest.useFakeTimers({ now: new Date(2030, 5, 14, 12) });
+    vi.useFakeTimers({ now: new Date(2030, 5, 14, 12) });
   });
-  afterEach(() => jest.useRealTimers());
+  afterEach(() => vi.useRealTimers());
 
   function tokenResponse(expiresInMinutes = 60) {
     return {
@@ -29,8 +29,8 @@ describe('AuthService', () => {
   }
 
   function setup(response: () => unknown = () => tokenResponse()) {
-    const api = { getToken: jest.fn(async () => response()) };
-    const router = { navigate: jest.fn() };
+    const api = { getToken: vi.fn(async () => response()) };
+    const router = { navigate: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
@@ -69,7 +69,7 @@ describe('AuthService', () => {
     const { service } = setup();
 
     await expect(service.signIn('secret')).resolves.toBe('success');
-    TestBed.flushEffects();
+    TestBed.tick();
 
     expect(getLoginToken()).toBe('secret');
     expect(getAuthTokenInfo()?.token).toBe('jwt');
@@ -77,7 +77,7 @@ describe('AuthService', () => {
   });
 
   it('reports an invalid login token', async () => {
-    jest.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     const { service } = setup(() => ({ ok: false, status: 401 }));
 
     await expect(service.signIn('wrong')).resolves.toBe('invalid-token');
@@ -86,11 +86,11 @@ describe('AuthService', () => {
   it('refreshes the token a minute before it expires', async () => {
     const { service, api } = setup(() => tokenResponse(5));
     await service.signIn('secret');
-    TestBed.flushEffects();
+    TestBed.tick();
 
-    await jest.advanceTimersByTimeAsync(minutes(4) - 1000);
+    await vi.advanceTimersByTimeAsync(minutes(4) - 1000);
     expect(api.getToken).toHaveBeenCalledTimes(1);
-    await jest.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(1000);
 
     expect(api.getToken).toHaveBeenCalledTimes(2);
   });
@@ -98,12 +98,12 @@ describe('AuthService', () => {
   it('signs out, running registered actions first', async () => {
     const { service, router } = setup();
     await service.signIn('secret');
-    TestBed.flushEffects();
-    const beforeSignOut = jest.fn(async () => {});
+    TestBed.tick();
+    const beforeSignOut = vi.fn(async () => {});
     service.onBeforeSignOut(beforeSignOut);
 
     await service.signOut();
-    TestBed.flushEffects();
+    TestBed.tick();
 
     expect(beforeSignOut).toHaveBeenCalled();
     expect(getLoginToken()).toBeNull();

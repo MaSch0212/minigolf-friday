@@ -33,28 +33,28 @@ import { createTime } from '../../utils/date.utils';
 
 describe('events effects', () => {
   function setup() {
-    const ok = () => jest.fn().mockResolvedValue(okResponse(null));
+    const ok = () => vi.fn().mockResolvedValue(okResponse(null));
     const api = {
-      getEvents: jest
+      getEvents: vi
         .fn()
         .mockResolvedValue(okResponse({ events: [anApiEvent()], continuation: 'next' })),
-      getEvent: jest.fn().mockResolvedValue(okResponse({ event: anApiEvent({ id: 'e2' }) })),
-      createEvent: jest.fn().mockResolvedValue(okResponse({ event: anApiEvent({ id: 'e3' }) })),
+      getEvent: vi.fn().mockResolvedValue(okResponse({ event: anApiEvent({ id: 'e2' }) })),
+      createEvent: vi.fn().mockResolvedValue(okResponse({ event: anApiEvent({ id: 'e3' }) })),
       updateEvent: ok(),
       deleteEvent: ok(),
       startEvent: ok(),
-      createEventTimeslot: jest
+      createEventTimeslot: vi
         .fn()
         .mockResolvedValue(okResponse({ timeslot: anApiTimeslot({ id: 't2', time: '19:30' }) })),
       updateEventTimeslot: ok(),
       deleteEventTimeslot: ok(),
-      createPreconfiguration: jest
+      createPreconfiguration: vi
         .fn()
         .mockResolvedValue(okResponse({ preconfiguration: { id: 'p1', playerIds: [] } })),
       deletePreconfiguration: ok(),
       addPlayersToPreconfiguration: ok(),
       removePlayersFromPreconfiguration: ok(),
-      buildEventInstances: jest.fn().mockResolvedValue(
+      buildEventInstances: vi.fn().mockResolvedValue(
         okResponse({
           instances: [
             { timeslotId: 't1', instances: [{ id: 'i1', groupCode: 'a', playerIds: [] }] },
@@ -252,7 +252,7 @@ describe('events effects', () => {
       keepEventsLoaded();
       keepEventLoaded(signal('e2'));
     });
-    TestBed.flushEffects();
+    TestBed.tick();
     await settle();
     api.getEvents.mockClear();
     api.getEvent.mockClear();

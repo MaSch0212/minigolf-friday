@@ -4,11 +4,11 @@ import { setLogLevelEnabled } from './storage';
 
 describe('Logger', () => {
   beforeEach(() => localStorage.clear());
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => vi.restoreAllMocks());
 
   it('writes enabled levels only', () => {
-    const info = jest.spyOn(console, 'info').mockImplementation(() => {});
-    const debug = jest.spyOn(console, 'debug').mockImplementation(() => {});
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    const debug = vi.spyOn(console, 'debug').mockImplementation(() => {});
 
     Logger.logInfo('Test', 'shown');
     Logger.logDebug('Test', 'hidden');

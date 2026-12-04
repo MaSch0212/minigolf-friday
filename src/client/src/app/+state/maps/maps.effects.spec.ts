@@ -10,11 +10,11 @@ import { TestBed } from '@angular/core/testing';
 describe('maps effects', () => {
   function setup() {
     const api = {
-      getMaps: jest.fn().mockResolvedValue(okResponse({ maps: [aMap()] })),
-      getMap: jest.fn().mockResolvedValue(okResponse({ map: aMap({ id: 'm2', name: 'Loop' }) })),
-      createMap: jest.fn().mockResolvedValue(okResponse({ map: aMap() })),
-      updateMap: jest.fn().mockResolvedValue(okResponse(null)),
-      deleteMap: jest.fn().mockResolvedValue(okResponse(null)),
+      getMaps: vi.fn().mockResolvedValue(okResponse({ maps: [aMap()] })),
+      getMap: vi.fn().mockResolvedValue(okResponse({ map: aMap({ id: 'm2', name: 'Loop' }) })),
+      createMap: vi.fn().mockResolvedValue(okResponse({ map: aMap() })),
+      updateMap: vi.fn().mockResolvedValue(okResponse(null)),
+      deleteMap: vi.fn().mockResolvedValue(okResponse(null)),
     };
     const state = setupState([
       { provide: MapAdministrationService, useValue: api },

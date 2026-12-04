@@ -10,8 +10,8 @@ import { UserSettingsService } from '../../api/services';
 describe('user settings effects', () => {
   function setup() {
     const api = {
-      getUserSettings: jest.fn().mockResolvedValue(okResponse({ settings: aSettings() })),
-      updateUserSettings: jest.fn().mockResolvedValue(okResponse(null)),
+      getUserSettings: vi.fn().mockResolvedValue(okResponse({ settings: aSettings() })),
+      updateUserSettings: vi.fn().mockResolvedValue(okResponse(null)),
     };
     const state = setupState([
       { provide: UserSettingsService, useValue: api },

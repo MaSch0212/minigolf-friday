@@ -41,7 +41,7 @@ describe('ResetNgModelDirective', () => {
     const fixture = TestBed.createComponent(HostComponent);
     fixture.autoDetectChanges();
     await fixture.whenStable();
-    TestBed.flushEffects();
+    TestBed.tick();
     written.length = 0;
 
     fixture.componentInstance.reset.next();

@@ -97,7 +97,7 @@ The browser for the end-to-end tests is installed once by running
 | Tests                                         | Directory    | Command                 |
 | --------------------------------------------- | ------------ | ----------------------- |
 | Backend integration tests (needs Docker)      | root         | `pnpm test:integration` |
-| Client unit tests (Jest)                      | `src/client` | `pnpm test`             |
+| Client unit tests (Vitest)                    | `src/client` | `pnpm test`             |
 | End-to-end tests against the production build | `src/client` | `pnpm e2e`              |
 | End-to-end tests against `ng serve`           | `src/client` | `pnpm e2e:serve`        |
 

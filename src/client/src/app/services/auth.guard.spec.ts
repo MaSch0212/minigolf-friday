@@ -11,7 +11,7 @@ describe('AuthGuard', () => {
   const state = { url: '/manage/maps' } as RouterStateSnapshot;
 
   function setup(user: User | undefined) {
-    const router = { navigate: jest.fn() };
+    const router = { navigate: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),

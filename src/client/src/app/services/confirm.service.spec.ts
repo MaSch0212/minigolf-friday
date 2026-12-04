@@ -16,7 +16,7 @@ describe('ConfirmService', () => {
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
-        provideJigControls({ theme: { preset: appTheme } }),
+        provideJigControls({ theme: { preset: appTheme }, disableAnimations: true }),
       ],
     });
     fixture = TestBed.createComponent(ConfirmDialogComponent);
