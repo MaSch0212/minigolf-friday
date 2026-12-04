@@ -3,6 +3,7 @@ import { PlaywrightEasyNetworkStub } from 'playwright-easy-network-stub';
 
 import { NOW, aUser } from './data';
 import { FakeRealtime } from './realtime';
+import { ServiceWorkerControl } from './service-worker';
 import { ApiUser } from '../../src/app/api/models';
 import { ApiStubs } from '../../src/app/api/stubs';
 
@@ -18,6 +19,7 @@ type Fixtures = {
   /** The stubbed backend. A request nobody stubbed fails the test. */
   api: ApiStubs;
   realtime: FakeRealtime;
+  serviceWorker: ServiceWorkerControl;
   /** Makes the next page load start signed in. Call before the first navigation. */
   signIn: (overrides?: Partial<ApiUser>) => Promise<ApiUser>;
   browserSetup: void;
@@ -28,7 +30,8 @@ export const test = base.extend<TestOptions & Fixtures>({
 
   browserSetup: [
     async ({ context, page }, use) => {
-      await page.clock.setFixedTime(NOW);
+      // Starts the clock at NOW and lets it run: with a frozen one, debounces never fire.
+      await page.clock.install({ time: NOW });
       await context.addInitScript(() => {
         // Only on the first load of a tab, so that reloads keep what the app stored.
         if (sessionStorage.getItem('e2e-defaults')) return;
@@ -70,6 +73,10 @@ export const test = base.extend<TestOptions & Fixtures>({
     },
     { auto: true },
   ],
+
+  serviceWorker: async ({ page, context }, use) => {
+    await use(new ServiceWorkerControl(page, context));
+  },
 
   signIn: async ({ context }, use) => {
     await use(async overrides => {

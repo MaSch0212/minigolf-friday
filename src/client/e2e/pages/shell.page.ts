@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 
-import { ButtonHarness, MenuHarness } from '../controls';
+import { ButtonHarness, DialogHarness, MenuHarness } from '../controls';
 
 /** What surrounds every page: the admin menu or the player header. */
 export class Shell {
@@ -9,6 +9,8 @@ export class Shell {
   public readonly settings: ButtonHarness;
   public readonly update: ButtonHarness;
   public readonly unauthorized: Locator;
+  public readonly notificationPrompt: DialogHarness;
+  public readonly acceptNotifications: ButtonHarness;
 
   constructor(public readonly page: Page) {
     this.menu = new MenuHarness(page.getByTestId('admin-menu'));
@@ -16,5 +18,7 @@ export class Shell {
     this.settings = new ButtonHarness(page.getByTestId('nav-settings'));
     this.update = new ButtonHarness(page.getByTestId('update-app'));
     this.unauthorized = page.getByTestId('unauthorized');
+    this.notificationPrompt = new DialogHarness(page.getByTestId('notification-prompt'));
+    this.acceptNotifications = new ButtonHarness(page.getByTestId('prompt-yes'));
   }
 }

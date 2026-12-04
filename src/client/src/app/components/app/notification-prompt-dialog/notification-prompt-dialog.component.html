@@ -18,6 +18,7 @@
   <p-footer>
     <div class="flex justify-end gap-2">
       <p-button
+        data-testid="prompt-no"
         styleClass="min-w-24"
         label="{{ translations.shared_no() }}"
         [disabled]="isLoading()"
@@ -25,6 +26,7 @@
         (onClick)="onReject()"
       />
       <p-button
+        data-testid="prompt-yes"
         styleClass="min-w-24"
         label="{{ translations.shared_yes() }}"
         [disabled]="isLoading()"

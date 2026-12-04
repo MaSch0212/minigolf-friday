@@ -1,5 +1,6 @@
 import { Locator, expect } from '@playwright/test';
 
+import { animationsDone } from './animations';
 import { PngHarness } from './harness';
 
 /** `p-accordion`. */
@@ -34,5 +35,6 @@ export class PngAccordionPanelHarness extends PngHarness {
   }
   public async toggle() {
     await this.header.locator('.p-accordion-header-link').click();
+    await animationsDone(this.page);
   }
 }

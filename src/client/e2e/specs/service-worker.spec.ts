@@ -1,0 +1,171 @@
+import { aPlayerEvent, aSettings } from '../fixtures/data';
+import { PUSH_ENDPOINT, PUSH_KEY } from '../fixtures/service-worker';
+import { expect, test } from '../fixtures/test';
+import { PlayerEventsPage } from '../pages/player-events.page';
+import { Shell } from '../pages/shell.page';
+import { UserSettingsPage } from '../pages/user-settings.page';
+
+const registration = { lang: 'en', endpoint: PUSH_ENDPOINT, p256DH: PUSH_KEY, auth: PUSH_KEY };
+const push = {
+  notification: {
+    title: 'Minigolf again!',
+    body: 'You can now register.',
+    data: {
+      type: 'event-published',
+      eventId: 'friday',
+      onActionClick: {
+        default: { url: '/events/friday', operation: 'navigateLastFocusedOrOpen' },
+      },
+    },
+  },
+};
+
+test('the production build ships a service worker', async ({
+  serviceWorker,
+  expectServiceWorker,
+}) => {
+  test.skip(!expectServiceWorker, 'ng serve has no service worker');
+
+  expect(await serviceWorker.isAvailable()).toBe(true);
+});
+
+test.describe('with a service worker', () => {
+  test.beforeEach(async ({ api, signIn, serviceWorker }) => {
+    test.skip(!(await serviceWorker.isAvailable()), 'no service worker');
+    await signIn({ roles: ['player'] });
+    api.events.stubGetPlayerEvents(respondWith => respondWith(200, { events: [aPlayerEvent()] }));
+    api.events.stubGetPlayerEvent(respondWith => respondWith(200, { event: aPlayerEvent() }));
+    api.userSettings.stubGetUserSettings(respondWith =>
+      respondWith(200, { settings: aSettings() })
+    );
+    api.userSettings.stubUpdateUserSettings(respondWith => respondWith(200));
+    api.notifications.stubSubscribeToNotifications(respondWith => respondWith(200));
+    api.notifications.stubUnsubscribeFromNotifications(respondWith => respondWith(200));
+    api.notifications.stubSendNotification(respondWith => respondWith(200));
+  });
+
+  test('controls the app, which keeps working after a reload', async ({ page, serviceWorker }) => {
+    const events = new PlayerEventsPage(page);
+    await events.goto();
+    await serviceWorker.waitForControl();
+
+    await page.reload();
+
+    await expect(events.current).toHaveCount(1);
+    expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  });
+
+  test('registers for push when the prompt is accepted', async ({
+    page,
+    context,
+    api,
+    serviceWorker,
+  }) => {
+    await serviceWorker.fakePush({ subscribed: false });
+    await context.addInitScript(() => {
+      if (sessionStorage.getItem('e2e-prompt')) return;
+      sessionStorage.setItem('e2e-prompt', 'true');
+      localStorage.removeItem('has_configured_push');
+    });
+    await new PlayerEventsPage(page).goto();
+    await serviceWorker.waitForControl();
+    const shell = new Shell(page);
+
+    await shell.notificationPrompt.expectOpened();
+    await shell.acceptNotifications.click();
+
+    await shell.notificationPrompt.expectOpened(false);
+    await expect
+      .poll(() => api.notifications.subscribeToNotificationsRequests.map(x => x.body))
+      .toContainEqual(registration);
+  });
+
+  test('turns push on and off in the settings', async ({ page, api, serviceWorker }) => {
+    await serviceWorker.fakePush({ subscribed: false });
+    const settings = new UserSettingsPage(page);
+    await settings.goto();
+    await serviceWorker.waitForControl();
+    await settings.pushNotifications.expectValue(false);
+
+    await settings.pushNotifications.toggle();
+    await settings.pushNotifications.expectValue(true);
+    await expect
+      .poll(() => api.notifications.subscribeToNotificationsRequests.map(x => x.body))
+      .toContainEqual(registration);
+
+    await settings.pushNotifications.toggle();
+    await settings.pushNotifications.expectValue(false);
+    await expect
+      .poll(() => api.notifications.unsubscribeFromNotificationsRequests.map(x => x.body))
+      .toEqual([{ endpoint: PUSH_ENDPOINT }]);
+  });
+
+  test('changes what to be notified about', async ({ page, api, serviceWorker }) => {
+    await serviceWorker.fakePush({ subscribed: true });
+    const settings = new UserSettingsPage(page);
+    await settings.goto();
+    await serviceWorker.waitForControl();
+
+    for (const toggle of [
+      settings.notifyOnPublish,
+      settings.notifyOnStart,
+      settings.notifyOnUpdate,
+    ]) {
+      await toggle.expectValue(true);
+      await toggle.toggle();
+      await toggle.expectValue(false);
+    }
+
+    await expect
+      .poll(() => api.userSettings.updateUserSettingsRequests.map(x => x.body))
+      .toEqual([
+        { notifyOnEventPublish: false },
+        { notifyOnEventStart: false },
+        { notifyOnEventUpdated: false },
+      ]);
+  });
+
+  test('sends a test notification', async ({ page, api, serviceWorker }) => {
+    await serviceWorker.fakePush({ subscribed: true });
+    const settings = new UserSettingsPage(page);
+    await settings.goto();
+    await serviceWorker.waitForControl();
+
+    await settings.sendTestNotification.click();
+
+    await expect.poll(() => api.notifications.sendNotificationRequests.length).toBe(1);
+  });
+
+  test('shows a pushed notification and opens its event on click', async ({
+    page,
+    serviceWorker,
+  }) => {
+    await serviceWorker.fakePush({ subscribed: true });
+    await new PlayerEventsPage(page).goto();
+    await serviceWorker.waitForControl();
+
+    await serviceWorker.deliverPush(push);
+    await expect.poll(() => serviceWorker.notificationTitles()).toEqual(['Minigolf again!']);
+    await serviceWorker.clickNotification();
+
+    await expect(page).toHaveURL('/events/friday');
+  });
+
+  test('offers a new version and switches to it', async ({ page, serviceWorker }) => {
+    const events = new PlayerEventsPage(page);
+    await events.goto();
+    await serviceWorker.waitForControl();
+    const shell = new Shell(page);
+    await serviceWorker.publishNewVersion();
+
+    // The app checks for updates when it becomes visible again.
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await shell.update.expectVisible();
+    const reloaded = page.waitForEvent('load');
+    await shell.update.click();
+
+    await reloaded;
+    await expect(events.current).toHaveCount(1);
+    await shell.update.expectVisible(false);
+  });
+});

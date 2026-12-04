@@ -18,6 +18,8 @@ export default defineConfig<TestOptions>({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     ...devices['Desktop Chrome'],
+    // The full Chromium: the headless shell always denies notification permission.
+    channel: 'chromium',
     baseURL: 'http://localhost:4310',
     locale: 'en-US',
     timezoneId: 'Europe/Berlin',
