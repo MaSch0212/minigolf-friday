@@ -1,11 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ViewChild,
   computed,
   effect,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { JigButton } from '@awdlab/jig/button';
 import { JigDialog } from '@awdlab/jig/dialog';
@@ -31,8 +31,8 @@ export class CreateEventDialogComponent {
   protected readonly isBusy = computed(() => isActionBusy(this.actionState()));
   protected readonly visible = signal(false);
 
-  @ViewChild('form')
-  protected readonly form!: EventFormComponent;
+  // Effects run before the view exists the first time, so the form can still be missing.
+  private readonly _form = viewChild<EventFormComponent>('form');
 
   constructor() {
     effect(() => {
@@ -43,7 +43,7 @@ export class CreateEventDialogComponent {
 
     effect(() => {
       if (!this.visible()) {
-        this.form.reset();
+        this._form()?.reset();
       }
     });
   }

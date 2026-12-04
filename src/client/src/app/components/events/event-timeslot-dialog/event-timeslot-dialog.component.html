@@ -26,7 +26,7 @@
     }
 
     <div class="app-field">
-      <jig-input-field labelKind="floatOn" [label]="translations.events_timeslot_time()">
+      <jig-input-field labelKind="on" [label]="translations.events_timeslot_time()">
         <jig-mask-input data-testid="timeslot-time" mask="timeShort" formControlName="time" />
       </jig-input-field>
       <small [formControlErrors]="form.controls.time.errors"></small>
@@ -36,7 +36,7 @@
       <jig-input-field
         labelKind="floatOn"
         [label]="translations.events_timeslot_mapToPlay()"
-        [showClearButton]="true"
+        [showClearButton]="!!form.controls.mapId.value"
       >
         <jig-select
           data-testid="timeslot-map"

@@ -13,6 +13,10 @@ export const appInputField = createThemePart({
       ${c('root')} {
         background: ${v('color.background')};
       }
+      /* jig puts the clear button in front of anything that is not a native input. */
+      ${c('clear-button')} {
+        order: 1;
+      }
     `,
   },
   dark: {

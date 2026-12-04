@@ -87,7 +87,7 @@
 
       <div class="mt-4 flex flex-row flex-wrap items-center gap-2">
         <h2 class="ml-4 grow">{{ translations.events_facebookLink() }}</h2>
-        <jig-button-group orientation="horizontal">
+        <jig-button-group class="w-fit flex-none" orientation="horizontal">
           <button
             jigButton
             data-testid="event-link-edit"
@@ -187,7 +187,7 @@
       @if (canBuildInstances()) {
         <div class="flex flex-row items-center pt-4">
           <h2 class="ml-4 grow">{{ translations.events_groups() }}</h2>
-          <jig-button-group orientation="horizontal">
+          <jig-button-group class="w-fit flex-none" orientation="horizontal">
             @if (!event.startedAt) {
               <button
                 jigButton

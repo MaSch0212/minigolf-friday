@@ -134,7 +134,10 @@
                           {{ translations.playerEvents_fallbackTimeslotDescription() }}
                         </div>
                       </jig-popover>
-                      <jig-input-field class="min-w-40" [showClearButton]="true">
+                      <jig-input-field
+                        class="min-w-40"
+                        [showClearButton]="!!timeslot.chosenFallbackTimeslotId"
+                      >
                         <jig-select
                           data-testid="timeslot-fallback"
                           [disabled]="!canRegister() || isChanginRegistration()"

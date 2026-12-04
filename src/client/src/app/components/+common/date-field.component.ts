@@ -33,7 +33,17 @@ import { hasTouchScreen } from '../../utils/user-agent.utils';
     ReactiveFormsModule,
   ],
   templateUrl: './date-field.component.html',
-  styles: ':host { display: block; min-width: 0; }',
+  // The picker button replaces jig's calendar icon, which does nothing on touch devices.
+  styles: `
+    :host {
+      display: block;
+      min-width: 0;
+    }
+    :host(.has-picker) ::ng-deep jig-calendar > div > jig-icon {
+      display: none;
+    }
+  `,
+  host: { '[class.has-picker]': 'hasTouchScreen' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateFieldComponent {
