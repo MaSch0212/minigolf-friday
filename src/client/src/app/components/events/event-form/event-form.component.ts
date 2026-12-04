@@ -8,9 +8,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { JigMessage } from '@awdlab/jig/message';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { JigMessage } from '@awdlab/jig/message';
 
 import { DateFieldComponent } from '../../+common/date-field.component';
 import { ActionState, hasActionFailed } from '../../../+state/action-state';
@@ -18,7 +18,7 @@ import { TranslateService } from '../../../services/translate.service';
 
 @Component({
   selector: 'app-event-form',
-  imports: [ReactiveFormsModule, JigMessage, DateFieldComponent],
+  imports: [DateFieldComponent, JigMessage, ReactiveFormsModule],
   templateUrl: './event-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

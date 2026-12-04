@@ -114,12 +114,12 @@
 
 <ng-template #updateButtonTemplate>
   @if (newVersionAvailable()) {
-    <div class="top-5 z-50 absolute-center">
+    <div class="absolute-center top-5 z-50">
       <div class="app-fly-in-top">
         <button
           jigButton
           color="success"
-          class="whitespace-nowrap text-lg shadow-lg"
+          class="text-lg whitespace-nowrap shadow-lg"
           data-testid="update-app"
           type="button"
           (click)="updateApp()"

@@ -7,11 +7,11 @@ import {
   ElementRef,
   viewChild,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { JigButton } from '@awdlab/jig/button';
 import { JigDialog } from '@awdlab/jig/dialog';
 import { JigInput } from '@awdlab/jig/input';
 import { JigInputField } from '@awdlab/jig/input-field';
-import { FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 
 import { updateEventAction } from '../../../../+state/events';

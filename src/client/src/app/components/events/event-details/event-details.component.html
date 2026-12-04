@@ -14,7 +14,7 @@
     <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
     <jig-message color="error">
-      <span class="i-[mdi--close-circle-outline] mr-2"></span>
+      <span class="mr-2 i-[mdi--close-circle-outline]"></span>
       <span
         >{{ translations.events_error_loadOne() }} {{ translations.shared_tryAgainLater() }}</span
       >
@@ -25,12 +25,12 @@
         <div class="flex flex-col items-center gap-4">
           <div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             <span>
-              <span class="i-[mdi--calendar-month] mr-2"></span>
+              <span class="mr-2 i-[mdi--calendar-month]"></span>
               <span class="truncate font-semibold">{{ translations.events_date() }}:</span>
             </span>
             <span>{{ event.date | date: 'mediumDate' : undefined : locale() }}</span>
             <span>
-              <span class="i-[mdi--sign-caution] mr-2"></span>
+              <span class="mr-2 i-[mdi--sign-caution]"></span>
               <span class="truncate font-semibold"
                 >{{ translations.events_registrationDeadline() }}:</span
               >
@@ -48,7 +48,7 @@
                 (click)="startEvent()"
               >
                 @if (isStartBusy()) {
-                  <span class="i-[mdi--loading] animate-spin"></span>
+                  <span class="animate-spin i-[mdi--loading]"></span>
                 } @else {
                   <span class="i-[mdi--play]"></span>
                 }
@@ -75,7 +75,7 @@
               (click)="commitEvent()"
             >
               @if (isStartBusy()) {
-                <span class="i-[mdi--loading] animate-spin"></span>
+                <span class="animate-spin i-[mdi--loading]"></span>
               } @else {
                 <span class="i-[mdi--play]"></span>
               }
@@ -144,7 +144,7 @@
               <div class="flex flex-row items-center gap-2">
                 <span class="i-[mdi--clock-time-four-outline]"></span>
                 @if (timeslot.isFallbackAllowed) {
-                  <span class="i-[mdi--arrow-up-down] -mx-2"></span>
+                  <span class="-mx-2 i-[mdi--arrow-up-down]"></span>
                 }
                 <span class="grow">
                   {{ timeslot.time.hour | number: '2.0-0' }}:{{
@@ -197,7 +197,7 @@
                 (click)="buildInstances()"
               >
                 @if (isBuildBusy()) {
-                  <span class="i-[mdi--loading] animate-spin"></span>
+                  <span class="animate-spin i-[mdi--loading]"></span>
                 } @else {
                   <span class="i-[mdi--shuffle]"></span>
                 }
@@ -249,7 +249,7 @@
                   [ngClass]="$index % 2 === 0 ? 'bg-surface-a' : 'bg-surface-b'"
                 >
                   <div class="flex flex-row items-center font-semibold">
-                    <span class="i-[mdi--pound] mr-2"></span>
+                    <span class="mr-2 i-[mdi--pound]"></span>
                     <span class="grow uppercase">{{ instance.groupCode }}</span>
                   </div>
                   <div class="flex flex-col gap-1">
@@ -291,7 +291,7 @@
       <app-modify-external-uri-dialog #modifyExternalUriDialog [event]="event" />
     } @else {
       <div class="mt-16 flex flex-col items-center gap-8">
-        <span class="i-[mdi--close-octagon] text-[8rem] text-red-500"></span>
+        <span class="text-[8rem] text-red-500 i-[mdi--close-octagon]"></span>
         <h1 class="m-0 text-center">{{ translations.events_notFound() }}</h1>
         <a jigButton class="self-center" [routerLink]="['..']"
           ><span class="i-[mdi--arrow-left]"></span> {{ translations.events_backToEvents() }}</a

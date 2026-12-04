@@ -7,14 +7,14 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JigButton } from '@awdlab/jig/button';
 import { JigCheckbox } from '@awdlab/jig/checkbox';
 import { JigDialog } from '@awdlab/jig/dialog';
 import { JigInput } from '@awdlab/jig/input';
 import { JigInputField } from '@awdlab/jig/input-field';
 import { JigMessage } from '@awdlab/jig/message';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import copyToClipboard from 'copy-to-clipboard';
@@ -42,16 +42,16 @@ import { UserWelcomeDialogComponent } from '../user-welcome-dialog/user-welcome-
 @Component({
   selector: 'app-user-dialog',
   imports: [
-    ReactiveFormsModule,
-    UserItemComponent,
-    UserWelcomeDialogComponent,
     JigButton,
     JigCheckbox,
     JigDialog,
     JigInput,
     JigInputField,
     JigMessage,
+    ReactiveFormsModule,
+    UserItemComponent,
     UserPickerComponent,
+    UserWelcomeDialogComponent,
   ],
   templateUrl: './user-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -2,7 +2,7 @@
   <jig-spinner class="m-8" [size]="100" />
 } @else if (hasFailed()) {
   <jig-message color="error">
-    <span class="i-[mdi--close-circle-outline] mr-2"></span>
+    <span class="mr-2 i-[mdi--close-circle-outline]"></span>
     <span>{{ translations.maps_error_load() }} {{ translations.shared_tryAgainLater() }}</span>
   </jig-message>
 } @else {
@@ -25,7 +25,7 @@
         <span class="i-[mdi--plus]"></span> {{ translations.shared_add() }}
       </button>
     </div>
-    <div class="grow overflow-auto pb-4 pt-3">
+    <div class="grow overflow-auto pt-3 pb-4">
       <div class="rounded-lg border-[1px] border-solid border-surface-d bg-surface-a">
         @for (map of maps(); track map.id; let index = $index) {
           <div

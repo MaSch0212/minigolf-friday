@@ -29,7 +29,7 @@
     <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
     <jig-message color="error">
-      <span class="i-[mdi--close-circle-outline] mr-2"></span>
+      <span class="mr-2 i-[mdi--close-circle-outline]"></span>
       <span
         >{{ translations.events_error_loadOne() }} {{ translations.shared_tryAgainLater() }}</span
       >
@@ -37,7 +37,7 @@
   } @else {
     @if (hasUsersFailed()) {
       <jig-message color="error">
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
+        <span class="mr-2 i-[mdi--close-circle-outline]"></span>
         <span>{{ translations.users_error_load() }} {{ translations.shared_tryAgainLater() }}</span>
         <button jigButton kind="text" type="button" jigTooltip="retry" (click)="reloadUsers()">
           <span class="i-[mdi--reload]"></span>
@@ -51,12 +51,12 @@
           <div class="flex flex-col items-center">
             <div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
               <span>
-                <span class="i-[mdi--calendar-month] mr-2"></span>
+                <span class="mr-2 i-[mdi--calendar-month]"></span>
                 <span class="truncate font-semibold">{{ translations.events_date() }}:</span>
               </span>
               <span>{{ dateTime() | date: 'medium' : undefined : locale() }}</span>
               <span>
-                <span class="i-[mdi--sign-caution] mr-2"></span>
+                <span class="mr-2 i-[mdi--sign-caution]"></span>
                 <span class="truncate font-semibold"
                   >{{ translations.events_registrationDeadline() }}:</span
                 >
@@ -65,7 +65,7 @@
               @if (timeslot.mapId) {
                 @if (maps()[timeslot.mapId]; as map) {
                   <span>
-                    <span class="i-[mdi--golf] mr-2"></span>
+                    <span class="mr-2 i-[mdi--golf]"></span>
                     <span class="truncate font-semibold">{{
                       translations.events_timeslot_map()
                     }}</span>
@@ -131,7 +131,7 @@
                     @for (playerId of preconfig.playerIds; track playerId) {
                       <div
                         data-testid="preconfig-player"
-                        class="flex min-w-0 flex-row items-center border-0 border-b-[1px] border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
+                        class="flex min-w-0 flex-row items-center border-0 border-b-[1px] border-solid border-surface-d py-2 pr-2 pl-4 leading-8 hover:bg-surface-c"
                       >
                         <span class="truncate">
                           @if (allUsers()[playerId]; as user) {
@@ -264,7 +264,7 @@
     }
     @if (!event() || !timeslot()) {
       <div class="mt-16 flex flex-col items-center gap-8">
-        <span class="i-[mdi--close-octagon] text-[8rem] text-red-500"></span>
+        <span class="text-[8rem] text-red-500 i-[mdi--close-octagon]"></span>
         <h1 class="m-0 text-center">
           {{ event() ? translations.events_timeslot_notFound() : translations.events_notFound() }}
         </h1>

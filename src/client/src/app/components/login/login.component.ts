@@ -6,13 +6,13 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { JigButton } from '@awdlab/jig/button';
 import { JigInput } from '@awdlab/jig/input';
 import { JigInputField } from '@awdlab/jig/input-field';
 import { JigSpinner } from '@awdlab/jig/spinner';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
 import { distinctUntilChanged, map, startWith } from 'rxjs';
 
 import { ErrorTextDirective } from '../../directives/error-text.directive';
@@ -24,11 +24,11 @@ import { TranslateService } from '../../services/translate.service';
   selector: 'app-login',
   imports: [
     ErrorTextDirective,
-    ReactiveFormsModule,
     JigButton,
     JigInput,
     JigInputField,
     JigSpinner,
+    ReactiveFormsModule,
   ],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

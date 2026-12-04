@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { JigButton } from '@awdlab/jig/button';
 import { JigInputField } from '@awdlab/jig/input-field';
 import { JigMessage } from '@awdlab/jig/message';
@@ -8,9 +11,6 @@ import { JigSelect } from '@awdlab/jig/select';
 import { JigSpinner } from '@awdlab/jig/spinner';
 import { JigSwitch } from '@awdlab/jig/switch';
 import { JigTooltip } from '@awdlab/jig/tooltip';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { filter, map, Subject, timer } from 'rxjs';
@@ -44,8 +44,6 @@ const gameDuration = 90 * 60 * 1000;
     CommonModule,
     FadingMessageComponent,
     FormsModule,
-    ResetNgModelDirective,
-    RouterLink,
     JigButton,
     JigInputField,
     JigMessage,
@@ -54,6 +52,8 @@ const gameDuration = 90 * 60 * 1000;
     JigSpinner,
     JigSwitch,
     JigTooltip,
+    ResetNgModelDirective,
+    RouterLink,
   ],
   templateUrl: './player-event-details.component.html',
   styleUrl: './player-event-details.component.scss',

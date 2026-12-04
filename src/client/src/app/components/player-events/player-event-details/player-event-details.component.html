@@ -8,7 +8,7 @@
         [jigTooltip]="translations.shared_edit()"
         [routerLink]="['/manage', 'events', event.id]"
       >
-        <span class="i-[mdi--pencil] bg-primary-text"></span>
+        <span class="bg-primary-text i-[mdi--pencil]"></span>
       </a>
     }
   </div>
@@ -17,7 +17,7 @@
     <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
     <jig-message color="error">
-      <span class="i-[mdi--close-circle-outline] mr-2"></span>
+      <span class="mr-2 i-[mdi--close-circle-outline]"></span>
       <span
         >{{ translations.playerEvents_error_loadOne() }}
         {{ translations.shared_tryAgainLater() }}</span
@@ -58,7 +58,7 @@
                 type="button"
                 (click)="openExternalUri()"
               >
-                <span class="i-[mdi--facebook] text-xl"></span>
+                <span class="text-xl i-[mdi--facebook]"></span>
                 {{ translations.shared_open() }}
               </button>
             </div>
@@ -67,7 +67,7 @@
 
         @if (!canRegister() && !event.isStarted) {
           <jig-message color="info">
-            <span class="i-[mdi--info-circle-outline] mr-2"></span>
+            <span class="mr-2 i-[mdi--info-circle-outline]"></span>
             <span>{{ translations.playerEvents_registrationClosed() }}</span>
           </jig-message>
         }
@@ -185,7 +185,7 @@
 
           @if (games().length === 0) {
             <jig-message color="info">
-              <span class="i-[mdi--info-circle-outline] mr-2"></span>
+              <span class="mr-2 i-[mdi--info-circle-outline]"></span>
               <div class="flex flex-col gap-1">
                 <span class="font-semibold">{{ translations.playerEvents_noGames_general() }}</span>
                 <span>{{
@@ -209,17 +209,17 @@
               </h3>
               <div class="grid grid-cols-[auto_1fr] gap-x-8 gap-y-4">
                 <span>
-                  <span class="i-[mdi--pound] mr-2"></span>
+                  <span class="mr-2 i-[mdi--pound]"></span>
                   <span>{{ translations.playerEvents_groupCode() }}:</span>
                 </span>
                 <span class="uppercase" translate="no">{{ game.instance.groupCode }}</span>
                 <span>
-                  <span class="i-[mdi--golf] mr-2"></span>
+                  <span class="mr-2 i-[mdi--golf]"></span>
                   <span>{{ translations.playerEvents_map() }}:</span>
                 </span>
                 <span translate="no">{{ game.instance.map.name }}</span>
                 <span>
-                  <span class="i-[mdi--account-multiple] mr-2"></span>
+                  <span class="mr-2 i-[mdi--account-multiple]"></span>
                   <span>{{ translations.playerEvents_playerAmount() }}:</span>
                 </span>
                 <span>{{ game.instance.playerAmount }}</span>
@@ -229,7 +229,7 @@
         }
       } @else {
         <div class="mt-16 flex flex-col items-center gap-8">
-          <span class="i-[mdi--close-octagon] text-[8rem] text-red-500"></span>
+          <span class="text-[8rem] text-red-500 i-[mdi--close-octagon]"></span>
           <h1 class="m-0 text-center">{{ translations.playerEvents_notFound() }}</h1>
           <a jigButton class="self-center" [routerLink]="['..']"
             ><span class="i-[mdi--arrow-left]"></span>

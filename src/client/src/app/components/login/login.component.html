@@ -1,5 +1,5 @@
 @if (!isAuthInitialized()) {
-  <jig-spinner class="m-8 absolute-center" />
+  <jig-spinner class="absolute-center m-8" />
 } @else {
   <div class="grid h-full grid-rows-[1fr_auto_2fr] overflow-auto py-4">
     <div class="app-card row-start-2 mx-auto max-w-[600px]">
@@ -30,7 +30,7 @@
           }
           <div class="relative flex flex-row justify-end gap-2">
             @if (isLoggingIn()) {
-              <jig-spinner class="left-0 absolute-center-y" thickness="5px" [size]="42" />
+              <jig-spinner class="absolute-center-y left-0" thickness="5px" [size]="42" />
             }
             <button jigButton data-testid="login-submit" type="submit">
               <span class="i-[mdi--login]"></span>

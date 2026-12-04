@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { JigButton } from '@awdlab/jig/button';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSpinner } from '@awdlab/jig/spinner';
 import { JigTooltip } from '@awdlab/jig/tooltip';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 
@@ -26,11 +26,11 @@ import { selectSignal } from '../../utils/ngrx.utils';
   imports: [
     CommonModule,
     CreateEventDialogComponent,
-    RouterLink,
     JigButton,
     JigMessage,
     JigSpinner,
     JigTooltip,
+    RouterLink,
   ],
   templateUrl: './events.component.html',
   styleUrl: './events.component.scss',

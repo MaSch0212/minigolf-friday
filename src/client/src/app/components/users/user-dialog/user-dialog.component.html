@@ -14,7 +14,7 @@
   <div class="sm:grid-cols-2 grid grid-cols-1 gap-6 pt-2" [formGroup]="form">
     @if (hasFailed()) {
       <jig-message class="sm:col-span-2 -mt-4" color="error">
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
+        <span class="mr-2 i-[mdi--close-circle-outline]"></span>
         <span
           >{{ translations.users_dialog_error_save() }}
           {{ translations.shared_tryAgainLater() }}</span
@@ -52,7 +52,7 @@
             [value]="loginToken() ?? 'abcdefghijklmnop'"
           />
           @if (isTokenLoading()) {
-            <span class="i-[mdi--loading] animate-spin"></span>
+            <span class="animate-spin i-[mdi--loading]"></span>
           } @else if (!tokenVisible()) {
             <button
               jigButton
@@ -125,7 +125,7 @@
       @for (user of avoidUsers(); track user.id; let index = $index) {
         <div
           data-testid="user-avoid-row"
-          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
+          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pr-2 pl-4 leading-8 hover:bg-surface-c"
           [class.border-b-[1px]]="index > 0"
         >
           <app-user-item class="min-w-0 grow" [user]="user" />
@@ -164,7 +164,7 @@
       @for (user of preferUsers(); track user.id; let index = $index) {
         <div
           data-testid="user-prefer-row"
-          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
+          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pr-2 pl-4 leading-8 hover:bg-surface-c"
           [class.border-b-[1px]]="index > 0"
         >
           <app-user-item class="min-w-0 grow" [user]="user" />

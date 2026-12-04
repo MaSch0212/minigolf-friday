@@ -1,12 +1,12 @@
 import { CommonModule, formatDate } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { JigButton } from '@awdlab/jig/button';
 import { JigButtonGroup } from '@awdlab/jig/button-group';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSpinner } from '@awdlab/jig/spinner';
 import { JigTooltip } from '@awdlab/jig/tooltip';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { filter, map, timer } from 'rxjs';
@@ -39,13 +39,13 @@ import { EventTimeslotDialogComponent } from '../event-timeslot-dialog/event-tim
     CommonModule,
     EventInstancesDialogComponent,
     EventTimeslotDialogComponent,
-    ModifyExternalUriDialogComponent,
-    RouterLink,
     JigButton,
     JigButtonGroup,
     JigMessage,
     JigSpinner,
     JigTooltip,
+    ModifyExternalUriDialogComponent,
+    RouterLink,
   ],
   templateUrl: './event-details.component.html',
   styleUrl: './event-details.component.scss',

@@ -29,14 +29,14 @@ function userMatchesFilter(map: User | undefined, lowerCaseFilter: string): map 
 @Component({
   selector: 'app-users',
   imports: [
-    UserDialogComponent,
-    UserItemComponent,
-    UserPushDialogComponent,
     JigButton,
     JigInput,
     JigInputField,
     JigMessage,
     JigSpinner,
+    UserDialogComponent,
+    UserItemComponent,
+    UserPushDialogComponent,
   ],
   templateUrl: './users.component.html',
   styleUrl: './users.component.scss',

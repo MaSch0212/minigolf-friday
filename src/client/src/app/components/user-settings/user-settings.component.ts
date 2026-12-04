@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { JigButton } from '@awdlab/jig/button';
 import { JigInputField } from '@awdlab/jig/input-field';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSelect } from '@awdlab/jig/select';
 import { JigSpinner } from '@awdlab/jig/spinner';
 import { JigSwitch } from '@awdlab/jig/switch';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { filter, map, Subject } from 'rxjs';
@@ -52,14 +52,14 @@ type NotifyTimeslotStartOption = {
   imports: [
     CommonModule,
     FormsModule,
-    ResetNgModelDirective,
-    SavedFadingMessageComponent,
     JigButton,
     JigInputField,
     JigMessage,
     JigSelect,
     JigSpinner,
     JigSwitch,
+    ResetNgModelDirective,
+    SavedFadingMessageComponent,
   ],
   templateUrl: './user-settings.component.html',
   styleUrl: './user-settings.component.scss',

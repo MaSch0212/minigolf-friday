@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { JigButton } from '@awdlab/jig/button';
 import { JigInput } from '@awdlab/jig/input';
 import { JigInputField } from '@awdlab/jig/input-field';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSpinner } from '@awdlab/jig/spinner';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 
@@ -30,13 +30,13 @@ function mapMatchesFilter(
 @Component({
   selector: 'app-maps',
   imports: [
-    MapDialogComponent,
-    MapItemComponent,
     JigButton,
     JigInput,
     JigInputField,
     JigMessage,
     JigSpinner,
+    MapDialogComponent,
+    MapItemComponent,
   ],
   templateUrl: './maps.component.html',
   styleUrl: './maps.component.scss',

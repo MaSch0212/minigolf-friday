@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { JigButton } from '@awdlab/jig/button';
 import { JigDialog } from '@awdlab/jig/dialog';
 import { JigInput } from '@awdlab/jig/input';
 import { JigInputField } from '@awdlab/jig/input-field';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 
 import { NotificationsService } from '../../../api/services';
 import { User } from '../../../models/parsed-models';
@@ -11,7 +11,7 @@ import { TranslateService } from '../../../services/translate.service';
 
 @Component({
   selector: 'app-user-push-dialog',
-  imports: [ReactiveFormsModule, JigButton, JigDialog, JigInput, JigInputField],
+  imports: [JigButton, JigDialog, JigInput, JigInputField, ReactiveFormsModule],
   templateUrl: './user-push-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { transformToJigItems } from '@awdlab/jig/api';
 import { JigButton } from '@awdlab/jig/button';
 import { JigDialog } from '@awdlab/jig/dialog';
@@ -17,7 +18,6 @@ import { JigMaskInput } from '@awdlab/jig/mask-input';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSelect } from '@awdlab/jig/select';
 import { JigSwitch } from '@awdlab/jig/switch';
-import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 
 import { hasActionFailed, isActionBusy } from '../../../+state/action-state';
@@ -38,7 +38,6 @@ import { selectSignal } from '../../../utils/ngrx.utils';
   selector: 'app-event-timeslot-dialog',
   imports: [
     ErrorTextDirective,
-    ReactiveFormsModule,
     JigButton,
     JigDialog,
     JigInputField,
@@ -46,6 +45,7 @@ import { selectSignal } from '../../../utils/ngrx.utils';
     JigMessage,
     JigSelect,
     JigSwitch,
+    ReactiveFormsModule,
   ],
   templateUrl: './event-timeslot-dialog.component.html',
   styleUrl: './event-timeslot-dialog.component.scss',

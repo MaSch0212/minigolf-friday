@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
 import { JigButton } from '@awdlab/jig/button';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSpinner } from '@awdlab/jig/spinner';
 import { JigTooltip } from '@awdlab/jig/tooltip';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
 import { map, timer } from 'rxjs';
 
 import { hasActionFailed, isActionBusy } from '../../+state/action-state';
@@ -21,7 +21,7 @@ const dayMillis = 24 * 60 * 60 * 1000;
 
 @Component({
   selector: 'app-player-events',
-  imports: [CommonModule, RouterLink, JigButton, JigMessage, JigSpinner, JigTooltip],
+  imports: [CommonModule, JigButton, JigMessage, JigSpinner, JigTooltip, RouterLink],
   templateUrl: './player-events.component.html',
   styleUrl: './player-events.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

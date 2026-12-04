@@ -9,16 +9,17 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { JigButton } from '@awdlab/jig/button';
 import { JigDialog } from '@awdlab/jig/dialog';
 import { JigListBox } from '@awdlab/jig/list-box';
 import { JigPopover } from '@awdlab/jig/popover';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { produce } from 'immer';
 import { filter, firstValueFrom, pairwise } from 'rxjs';
 
+import { UserPickerComponent } from '../../+common/user-picker.component';
 import { hasActionFailed, isActionBusy, isActionIdle } from '../../../+state/action-state';
 import {
   selectEventEditor,
@@ -35,7 +36,6 @@ import { ToastService } from '../../../services/toast.service';
 import { TranslateService } from '../../../services/translate.service';
 import { notNullish } from '../../../utils/common.utils';
 import { errorToastEffect, selectSignal } from '../../../utils/ngrx.utils';
-import { UserPickerComponent } from '../../+common/user-picker.component';
 
 type EventInstances = { timeslot: EventTimeslot; instances: EventInstance[] }[];
 

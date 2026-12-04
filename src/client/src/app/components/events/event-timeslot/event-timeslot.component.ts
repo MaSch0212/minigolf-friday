@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { Router, ActivatedRoute } from '@angular/router';
 import { JigAccordion, JigAccordionPanel } from '@awdlab/jig/accordion';
 import { JigButton } from '@awdlab/jig/button';
 import { JigInputField } from '@awdlab/jig/input-field';
@@ -7,12 +9,11 @@ import { JigMessage } from '@awdlab/jig/message';
 import { JigSelect } from '@awdlab/jig/select';
 import { JigSpinner } from '@awdlab/jig/spinner';
 import { JigTooltip } from '@awdlab/jig/tooltip';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { Router, ActivatedRoute } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { map } from 'rxjs';
 
+import { UserPickerComponent } from '../../+common/user-picker.component';
 import { isActionBusy, hasActionFailed } from '../../../+state/action-state';
 import {
   addPlayerToEventPreconfigurationAction,
@@ -41,7 +42,6 @@ import { TranslateService } from '../../../services/translate.service';
 import { ifTruthy, isNullish, notNullish } from '../../../utils/common.utils';
 import { dateWithTime, timeToString } from '../../../utils/date.utils';
 import { errorToastEffect, selectSignal } from '../../../utils/ngrx.utils';
-import { UserPickerComponent } from '../../+common/user-picker.component';
 import { EventTimeslotDialogComponent } from '../event-timeslot-dialog/event-timeslot-dialog.component';
 
 function asString(value: unknown): string | null {
