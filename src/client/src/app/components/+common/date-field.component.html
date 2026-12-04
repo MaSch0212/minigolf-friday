@@ -1,13 +1,14 @@
 <div class="app-field">
   <jig-input-field labelKind="on" [label]="label()">
     <jig-calendar
+      #calendar
       [attr.data-testid]="testId()"
       [formControl]="control()"
       [format]="format()"
       [showTime]="showTime()"
       [firstDayOfWeek]="firstDayOfWeek()"
     />
-    @if (hasTouchScreen) {
+    @if (hasTouchScreen()) {
       <button
         jigButton
         jigButtonInline

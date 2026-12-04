@@ -17,6 +17,23 @@ export class CalendarHarness extends JigCalendarHarness {
     await this._mask.proxy.blur();
     await expect(this.days).toBeHidden();
   }
+  /** Removes the last part of a typed value, which leaves the input incomplete. */
+  public async removeLastPart() {
+    await focusInput(this._mask.proxy);
+    await this._mask.press('End');
+    await this._mask.press('Backspace');
+    await this._mask.proxy.blur();
+    await expect(this.days).toBeHidden();
+  }
+  /** Opens the calendar and picks a day of the month it shows. */
+  public async pickDay(day: number) {
+    await this._mask.locator.click();
+    await this.selectDay(day);
+    await expect(this.daySelected).toHaveText(String(day));
+    // Only a click outside closes the overlay; the corner of the page is beside any dialog.
+    await this.locator.page().mouse.click(5, 5);
+    await expect(this.days).toBeHidden();
+  }
   public expectValue(value: string) {
     const parts = ['section', 'section-placeholder', 'separator']
       .map(x => this._mask.classes[x as 'section'])

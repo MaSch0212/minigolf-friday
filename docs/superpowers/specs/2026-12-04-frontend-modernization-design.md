@@ -151,3 +151,27 @@ Node 26 and pnpm setup as above; the existing steps stay.
 - Exact versions, within the release age and peer ranges.
 - Which jig preset the theme builds on, and the structure of the theme files.
 - Commit granularity.
+
+## jig gaps
+
+Found with jig 0.0.14 / jig-themes 0.0.11 / jig-playwright 0.0.9, each with the workaround used here.
+
+| Gap | Workaround |
+|---|---|
+| Calendar keeps the previous date while its input is only partly filled | `app-date-field` sets the control to `null`; it reads the calendar's private mask |
+| A day picked in the calendar carries the current seconds | the event form drops seconds from the deadline |
+| No calendar popup on touch devices; its icon does nothing there | `app-date-field` opens the calendar in a dialog and hides the icon |
+| Desktop calendar opens on click, not on focus | none |
+| No time-only picker | time is typed into a mask input |
+| Buttons have no `loading` input | busy buttons are disabled and show a spinning icon |
+| Accordion has no slot for a header action | delete button nested inside the header button |
+| No card control | app style |
+| No test id for the toast host; its popover shows a browser frame without a CSS reset | theme override, own harness |
+| No `ControlValueAccessor` on controls | `ResetNgModelDirective` writes through `NgControl.control` |
+| Closed dialogs still render their content | one dialog per page; nested dialogs only rendered while open |
+| Input field puts the clear button before non-input controls | theme `order`, `-order-1` on icons, clear button only when there is a value |
+| Floating label (`floatOn`) overlaps a mask placeholder | `labelKind="on"` |
+| Off switch and dialog backdrop of the nova theme are barely visible | theme overrides |
+| Harnesses lack: list item by text, typing into masks, picking a calendar day by typing, toast header text, confirm dialog | local harnesses in `e2e/controls/local` |
+| Focus set on a mask while its dialog opens is silently lost | harness waits for focus |
+| `@awdlab/jig-playwright` is ESM only | `e2e/package.json` with `"type": "module"` |

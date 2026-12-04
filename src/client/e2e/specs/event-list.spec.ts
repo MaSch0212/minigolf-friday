@@ -61,3 +61,59 @@ test('creates an event with a date typed in German format', async ({ page, conte
     { date: '2030-06-28', registrationDeadline: '2030-06-28T17:45:00.000Z' },
   ]);
 });
+
+test('does not save a half edited registration deadline', async ({ page, api }) => {
+  const events = new EventsPage(page);
+  await events.goto();
+
+  await events.add.click();
+  await events.dialog.date.fill('06/28/2030');
+  await events.dialog.deadline.expectValue('06/28/2030 19:45');
+  await events.dialog.deadline.removeLastPart();
+  await events.dialog.save.click();
+
+  await expect(events.dialog.locator).toContainText('Cannot be blank.');
+  await events.dialog.deadline.expectValue('06/28/2030 19:MM');
+  expect(api.eventAdministration.createEventRequests).toEqual([]);
+});
+
+test('sends a day picked in the calendar like a typed one', async ({ page, api }) => {
+  await page.clock.setFixedTime(new Date('2030-06-01T14:37:12.345'));
+  const created = anEvent({ id: 'new', date: '2030-06-28', staged: true });
+  api.eventAdministration.stubCreateEvent(respondWith => respondWith(201, { event: created }));
+  api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event: created }));
+  stubLookups(api);
+  const events = new EventsPage(page);
+  await events.goto();
+
+  await events.add.click();
+  await events.dialog.date.pickDay(28);
+  await events.dialog.deadline.expectValue('06/28/2030 19:45');
+  await events.dialog.save.click();
+
+  await expect(page).toHaveURL('/manage/events/new');
+  expect(api.eventAdministration.createEventRequests.map(x => x.body)).toEqual([
+    { date: '2030-06-28', registrationDeadline: '2030-06-28T17:45:00.000Z' },
+  ]);
+});
+
+test('saves a deadline that is typed over the suggested one', async ({ page, api }) => {
+  const created = anEvent({ id: 'new', date: '2030-06-28', staged: true });
+  api.eventAdministration.stubCreateEvent(respondWith => respondWith(201, { event: created }));
+  api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event: created }));
+  stubLookups(api);
+  const events = new EventsPage(page);
+  await events.goto();
+
+  await events.add.click();
+  await events.dialog.date.fill('06/28/2030');
+  await events.dialog.deadline.expectValue('06/28/2030 19:45');
+  await events.dialog.deadline.fill('07/15/2031 18:30');
+  await events.dialog.deadline.expectValue('07/15/2031 18:30');
+  await events.dialog.save.click();
+
+  await expect(page).toHaveURL('/manage/events/new');
+  expect(api.eventAdministration.createEventRequests.map(x => x.body)).toEqual([
+    { date: '2030-06-28', registrationDeadline: '2031-07-15T16:30:00.000Z' },
+  ]);
+});

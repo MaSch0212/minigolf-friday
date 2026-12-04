@@ -69,6 +69,9 @@ export class EventFormComponent {
     const { date, registrationDeadline } = this.form.value;
     if (!date || !registrationDeadline) return;
 
-    this.submitted.emit({ date, registrationDeadline });
+    // A day picked in the calendar carries the current time; only minutes are chosen here.
+    const deadline = new Date(registrationDeadline);
+    deadline.setSeconds(0, 0);
+    this.submitted.emit({ date, registrationDeadline: deadline });
   }
 }
