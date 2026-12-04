@@ -14,16 +14,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
 
-      - name: Reset Corepack
-        run: |
-          npm uninstall -g corepack
-          npm install -g corepack
-          corepack enable
-
-      - uses: actions/setup-node@v3
+      # Reads the pnpm version from `packageManager`.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
           cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            src/client/pnpm-lock.yaml
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.x"

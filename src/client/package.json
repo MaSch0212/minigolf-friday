@@ -21,12 +21,7 @@
     "e2e:serve": "playwright test -c playwright.serve.config.ts"
   },
   "private": true,
-  "pnpm": {
-    "neverBuiltDependencies": [
-      "playwright-easy-network-stub"
-    ]
-  },
-  "packageManager": "pnpm@9.2.0",
+  "packageManager": "pnpm@12.24.0",
   "dependencies": {
     "@angular/animations": "^18.1.1",
     "@angular/common": "^18.1.1",
@@ -73,9 +68,9 @@
     "@ngneers/eslint-config": "^1.0.0",
     "@ngneers/eslint-config-angular": "^1.0.1",
     "@ngneers/prettier-config": "^1.0.0",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.65.1",
     "@types/jest": "^29.5.12",
-    "@types/node": "^20.14.11",
+    "@types/node": "^26",
     "@typescript-eslint/eslint-plugin": "^7.16.1",
     "@typescript-eslint/parser": "^7.16.1",
     "autoprefixer": "^10.4.19",
@@ -96,5 +91,8 @@
     "run-script-os": "^1.1.6",
     "tailwindcss": "^3.4.6",
     "typescript": "~5.5.3"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }
