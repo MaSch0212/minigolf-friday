@@ -15,6 +15,7 @@
     "start:sw:default": "http-server -p 4200 -c-1 dist/minigolf-friday/browser -P https://localhost:4200? --proxy-options.secure false --ssl --cert \"$HOME/.aspnet/https/${npm_package_name}.pem\" --key \"$HOME/.aspnet/https/${npm_package_name}.key\"",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "pretest": "node -e \"require('fs').rmSync('dist/test-out', { recursive: true, force: true })\"",
     "test": "ng test"
   },
   "private": true,
