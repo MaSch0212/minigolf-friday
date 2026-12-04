@@ -7,7 +7,7 @@
   [resizable]="false"
 >
   <ng-template pTemplate="header">
-    <h2 class="sm:max-w-none max-w-72">
+    <h2 class="max-w-72 sm:max-w-none">
       {{ translations.users_userWelcomeDialog_title(user()) }}
     </h2>
   </ng-template>
@@ -17,7 +17,7 @@
     </div>
   } @else {
     <div class="flex flex-col items-end gap-2">
-      <div class="sm:grid-cols-2 grid grid-cols-1 gap-2">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <p-button
           styleClass="w-full"
           [icon]="'i-[mdi--text-account]'"

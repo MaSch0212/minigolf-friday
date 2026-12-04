@@ -17,7 +17,7 @@ export class ServiceWorkerControl {
     return response.ok() && !!response.headers()['content-type']?.includes('json');
   }
 
-  /** Resolves once the service worker controls the page. */
+  /** Resolves once the service worker controls the page and has installed the app. */
   public async waitForControl(): Promise<void> {
     await this._page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     const controlled = () => !!navigator.serviceWorker.controller;
@@ -25,6 +25,24 @@ export class ServiceWorkerControl {
       await this._page.reload();
       await this._page.waitForFunction(controlled);
     });
+    // Controlling the page is not enough: until Angular's worker has stored its first version of
+    // the app, a version published now would be installed as the first one.
+    await expect
+      .poll(() => this._page.evaluate(async () => (await fetch('/ngsw/state')).text()), {
+        timeout: 30_000,
+      })
+      .toMatch(/Latest manifest hash: [0-9a-f]{40}/);
+  }
+
+  /**
+   * Reloads and resolves once the worker serves this page from its installed version, as on a
+   * returning visit. Only such pages are told about new versions.
+   */
+  public async reloadThroughWorker(): Promise<void> {
+    await this._page.reload();
+    await expect
+      .poll(() => this._page.evaluate(async () => (await fetch('/ngsw/state')).text()))
+      .toMatch(/Clients: \S+/);
   }
 
   /**

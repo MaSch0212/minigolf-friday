@@ -152,15 +152,20 @@ test.describe('with a service worker', () => {
   });
 
   test('offers a new version and switches to it', async ({ page, serviceWorker }) => {
+    test.slow();
     const events = new PlayerEventsPage(page);
     await events.goto();
     await serviceWorker.waitForControl();
+    await serviceWorker.reloadThroughWorker();
     const shell = new Shell(page);
     await serviceWorker.publishNewVersion();
 
-    // The app checks for updates when it becomes visible again.
-    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-    await shell.update.expectVisible();
+    // The app checks for updates when it becomes visible again. A busy machine can still be
+    // installing the first version then, so the check is repeated until the update is offered.
+    await expect(async () => {
+      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      await shell.update.expectVisible();
+    }).toPass({ timeout: 30_000 });
     const reloaded = page.waitForEvent('load');
     await shell.update.click();
 
