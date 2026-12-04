@@ -65,6 +65,7 @@
             ],
             "styles": [
               "src/styles.scss",
+              "src/tailwind.css",
               {
                 "input": "src/light-theme.scss",
                 "bundleName": "light-theme",

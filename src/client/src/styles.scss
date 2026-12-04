@@ -41,48 +41,6 @@
   }
 }
 
-@layer tw {
-  @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
-
-  @layer components {
-    .helper-text {
-      @apply line-clamp-2 px-4;
-      &::before {
-        @extend [class^='i-['];
-        @extend [class^='i-[mdi--'];
-        content: ' ';
-      }
-    }
-    .helper-text-info {
-      @extend .helper-text;
-      @apply i-[mdi--information];
-      &::before {
-        @apply text-blue-500;
-      }
-    }
-    .helper-text-warning {
-      @extend .helper-text;
-      @apply i-[mdi--alert];
-      &::before {
-        @apply text-yellow-500;
-      }
-    }
-    .helper-text-error {
-      @extend .helper-text;
-      @apply i-[mdi--alert-circle] text-danger;
-    }
-    .helper-text-success {
-      @extend .helper-text;
-      @apply i-[mdi--check-circle];
-      &::before {
-        @apply text-green-500;
-      }
-    }
-  }
-}
-
 @layer base {
   html,
   body {

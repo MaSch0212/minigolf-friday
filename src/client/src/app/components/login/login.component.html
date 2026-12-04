@@ -1,7 +1,7 @@
 @if (!isAuthInitialized()) {
   <jig-spinner class="m-8 absolute-center" />
 } @else {
-  <div class="grid h-full grid-rows-[1fr,auto,2fr] overflow-auto py-4">
+  <div class="grid h-full grid-rows-[1fr_auto_2fr] overflow-auto py-4">
     <div class="app-card row-start-2 mx-auto max-w-[600px]">
       <div class="app-card-title">
         {{ translations.login_loginTo({ appName: translations.title() }) }}
