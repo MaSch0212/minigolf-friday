@@ -28,7 +28,7 @@
   } @else {
     <div class="flex flex-col gap-2 overflow-auto py-4">
       @if (event(); as event) {
-        <p-card>
+        <p-card data-testid="player-event-info">
           <div class="xs:grid-cols-2 xs:gap-2 grid grid-cols-1 gap-0">
             <div class="rounded-md">
               <p class="xs:text-right m-0 text-left font-semibold">
@@ -55,6 +55,7 @@
             </div>
             <div class="xs:pl-0 rounded-md pl-4">
               <p-button
+                data-testid="player-event-external"
                 icon="i-[mdi--facebook] text-xl"
                 (onClick)="openExternalUri()"
                 [label]="translations.shared_open()"
@@ -82,6 +83,7 @@
             <div class="flex flex-col gap-2">
               @for (timeslot of timeslots(); track timeslot.id) {
                 <div
+                  data-testid="player-timeslot"
                   class="flex flex-col rounded-xl p-2"
                   [ngClass]="$index % 2 === 0 ? 'bg-surface-b' : 'bg-surface-c'"
                 >
@@ -100,6 +102,7 @@
                     </div>
                     <div class="">
                       <p-inputSwitch
+                        data-testid="timeslot-register"
                         class="flex"
                         [disabled]="
                           !canRegister() ||
@@ -128,6 +131,7 @@
                         {{ translations.playerEvents_fallbackTimeslotDescription() }}
                       </p-overlayPanel>
                       <p-dropdown
+                        data-testid="timeslot-fallback"
                         class="w-30"
                         appendTo="body"
                         [disabled]="!canRegister() || isChanginRegistration()"
@@ -188,7 +192,7 @@
           }
 
           @for (game of games(); track game.timeslot.id) {
-            <p-card>
+            <p-card data-testid="player-game">
               <h3 class="m-0 pb-8">
                 <span class="i-[mdi--clock-time-four-outline]"></span>
                 <span>
@@ -281,7 +285,7 @@
               class="flex flex-row items-center gap-4 rounded-r-xl py-1 pl-1"
               [ngClass]="$index % 2 === 1 ? 'bg-surface-c' : ''"
             >
-              <div class="overflow-auto">
+              <div data-testid="player-registration-name" class="overflow-auto">
                 {{ eventRegistration.userAlias }}
               </div>
             </div>

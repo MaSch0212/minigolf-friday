@@ -1,10 +1,11 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col gap-4 overflow-auto pt-4">
-  <h1 class="m-0">{{ translations.nav_settings() }}</h1>
+  <h1 data-testid="settings-title" class="m-0">{{ translations.nav_settings() }}</h1>
 
   <p-card [header]="translations.settings_general_title()">
     <div class="flex flex-col gap-4">
       <p-floatLabel>
         <p-dropdown
+          data-testid="settings-language"
           [options]="languageOptions()"
           [ngModel]="currentLanguageOption()"
           (ngModelChange)="changeLanguage($event)"
@@ -22,6 +23,7 @@
 
       <p-floatLabel>
         <p-dropdown
+          data-testid="settings-theme"
           [options]="themeOptions()"
           [ngModel]="currentThemeOption()"
           (ngModelChange)="changeTheme($event)"
@@ -81,6 +83,7 @@
               </div>
               <div class="relative -my-4">
                 <p-inputSwitch
+                  data-testid="settings-push"
                   class="flex"
                   [disabled]="
                     !settings.enableNotifications ||
@@ -108,6 +111,7 @@
               </div>
               <div class="relative -my-4 p-0">
                 <p-button
+                  data-testid="settings-test-send"
                   class="items-center"
                   [label]="translations.shared_send()"
                   icon="i-[mdi--send]"
@@ -128,6 +132,7 @@
                 </div>
                 <div class="relative -my-4">
                   <p-inputSwitch
+                    data-testid="settings-notify-publish"
                     class="flex"
                     [disabled]="isUpdating()"
                     [ngModel]="settings.notifyOnEventPublish"
@@ -146,6 +151,7 @@
                 </div>
                 <div class="relative -my-4">
                   <p-inputSwitch
+                    data-testid="settings-notify-start"
                     class="flex"
                     [disabled]="isUpdating()"
                     [ngModel]="settings.notifyOnEventStart"
@@ -164,6 +170,7 @@
                 </div>
                 <div class="relative -my-4">
                   <p-inputSwitch
+                    data-testid="settings-notify-updated"
                     class="flex"
                     [disabled]="isUpdating()"
                     [ngModel]="settings.notifyOnEventUpdated"

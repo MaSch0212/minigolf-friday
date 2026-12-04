@@ -10,5 +10,7 @@ export { PngHarness as Harness } from './primeng/harness';
 export { PngIconHarness as IconHarness } from './primeng/icon';
 export { PngInputHarness as InputHarness } from './primeng/input';
 export { PngListBoxHarness as ListBoxHarness } from './primeng/list-box';
+export { PngSelectHarness as SelectHarness } from './primeng/select';
 export { PngSpinnerHarness as SpinnerHarness } from './primeng/spinner';
+export { PngSwitchHarness as SwitchHarness } from './primeng/switch';
 export { PngToastHostHarness as ToastHostHarness } from './primeng/toast';
