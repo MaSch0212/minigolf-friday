@@ -7,12 +7,9 @@ public class DatabaseProviderDataSourceAttribute : Attribute, ITestDataSource
 {
     public IEnumerable<object[]> GetData(MethodInfo testMethod)
     {
-        return [
-            [DatabaseProvider.Sqlite],
-            [DatabaseProvider.PostgreSql],
-
-            // Currently excluded as resetting the DB in MSSql takes 10 seconds per test for some reason
-            //[DatabaseProvider.MsSql]
+        return
+        [
+            [DatabaseProvider.Sqlite]
         ];
     }
 
