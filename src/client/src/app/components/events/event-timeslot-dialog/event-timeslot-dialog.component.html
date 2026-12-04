@@ -1,4 +1,5 @@
 <p-dialog
+  data-testid="timeslot-dialog"
   [visible]="visible()"
   (visibleChange)="visible.set($event)"
   [modal]="true"
@@ -27,6 +28,7 @@
 
     <span class="p-float-label required">
       <p-calendar
+        data-testid="timeslot-time"
         formControlName="time"
         appendTo="body"
         [timeOnly]="true"
@@ -39,6 +41,7 @@
 
     <span class="p-float-label">
       <p-dropdown
+        data-testid="timeslot-map"
         formControlName="mapId"
         [options]="maps()"
         optionValue="id"
@@ -54,7 +57,7 @@
     </span>
 
     <div class="flex flex-row items-center gap-4 sm:col-span-2">
-      <p-inputSwitch formControlName="isFallbackAllowed" />
+      <p-inputSwitch data-testid="timeslot-fallback-allowed" formControlName="isFallbackAllowed" />
       <span>{{ translations.events_timeslot_isFallbackAllowed() }}</span>
     </div>
   </div>
@@ -66,6 +69,6 @@
       [label]="translations.shared_cancel()"
       (onClick)="visible.set(false)"
     />
-    <p-button [disabled]="isBusy()" [label]="translations.shared_save()" (onClick)="submit()" />
+    <p-button data-testid="timeslot-save" [disabled]="isBusy()" [label]="translations.shared_save()" (onClick)="submit()" />
   </ng-template>
 </p-dialog>

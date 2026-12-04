@@ -20,6 +20,7 @@
     }
     @if (events().length > 0 || !hasFailed()) {
       <p-button
+        data-testid="events-add"
         class="self-end"
         [label]="translations.shared_add()"
         icon="i-[mdi--plus]"
@@ -31,6 +32,7 @@
         <div class="rounded-lg border-[1px] border-solid border-surface-d bg-surface-a">
           @for (event of events(); track event.id; let index = $index) {
             <a
+              data-testid="events-row"
               class="block min-w-0 truncate border-0 border-solid border-surface-d px-4 py-2 leading-8 text-text-color no-underline hover:bg-surface-c"
               [class.border-t-[1px]]="index > 0"
               [routerLink]="[event.id]"

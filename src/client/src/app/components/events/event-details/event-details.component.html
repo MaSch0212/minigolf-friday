@@ -22,7 +22,7 @@
     </p-messages>
   } @else {
     @if (event(); as event) {
-      <p-card>
+      <p-card data-testid="event-info">
         <div class="flex flex-col items-center gap-4">
           <div class="grid grid-cols-[auto,1fr] gap-x-4 gap-y-2">
             <span>
@@ -41,6 +41,7 @@
           @if (canStart()) {
             <div class="flex flex-col gap-2">
               <p-button
+                data-testid="event-start"
                 class="self-center"
                 icon="i-[mdi--play]"
                 [label]="translations.events_start()"
@@ -61,6 +62,7 @@
           }
           @if (canCommit()) {
             <p-button
+              data-testid="event-commit"
               class="self-center"
               icon="i-[mdi--play]"
               [label]="translations.events_commit()"
@@ -75,6 +77,7 @@
         <h2 class="ml-4 grow">{{ translations.events_facebookLink() }}</h2>
         <p-inputGroup class="w-auto">
           <button
+            data-testid="event-link-edit"
             type="button"
             pButton
             [label]="
@@ -86,6 +89,7 @@
             (click)="modifyExternalUriDialog.open(externalUri())"
           ></button>
           <button
+            data-testid="event-link-open"
             type="button"
             pButton
             [outlined]="true"
@@ -109,6 +113,7 @@
         </span>
         @if (!event.startedAt && event.staged) {
           <p-button
+            data-testid="timeslot-add"
             [label]="translations.shared_add()"
             icon="i-[mdi--plus]"
             (onClick)="createTimeslotDialog.open()"
@@ -119,11 +124,13 @@
       <div class="rounded-lg border-[1px] border-solid border-surface-d bg-surface-a">
         @for (timeslot of timeslots(); track timeslot.id; let index = $index) {
           <div
+            data-testid="event-timeslot"
             class="flex min-w-0 flex-row items-center truncate border-0 border-solid border-surface-d px-4 py-2 leading-8 text-text-color no-underline hover:bg-surface-c"
             [class.border-t-[1px]]="index > 0"
             pRipple
           >
             <a
+              data-testid="event-timeslot-link"
               class="min-w-0 grow gap-4 text-text-color no-underline"
               [routerLink]="['timeslots', timeslot.id]"
             >
@@ -151,6 +158,7 @@
               </div>
             </a>
             <p-button
+              data-testid="timeslot-edit"
               class="-mr-2"
               icon="i-[mdi--pencil]"
               [text]="true"
@@ -175,6 +183,7 @@
           <p-inputGroup class="w-auto">
             @if (!event.startedAt) {
               <button
+                data-testid="groups-build"
                 pButton
                 icon="i-[mdi--shuffle]"
                 [label]="
@@ -188,6 +197,7 @@
             }
             @if (hasInstances()) {
               <button
+                data-testid="groups-edit"
                 pButton
                 icon="i-[mdi--pencil]"
                 [outlined]="true"
@@ -219,6 +229,7 @@
               </h3>
               @for (instance of timeslot.instances; track $index) {
                 <div
+                  data-testid="event-group"
                   class="flex flex-col gap-2 rounded p-2"
                   [ngClass]="$index % 2 === 0 ? 'bg-surface-a' : 'bg-surface-b'"
                 >
@@ -249,6 +260,7 @@
 
       @if (!event.startedAt) {
         <p-button
+          data-testid="event-delete"
           class="mt-8 self-center"
           severity="danger"
           [text]="true"

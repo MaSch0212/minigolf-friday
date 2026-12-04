@@ -1,0 +1,100 @@
+import { stubLookups } from '../fixtures/admin';
+import { aTimeslot, anEvent } from '../fixtures/data';
+import { expect, test } from '../fixtures/test';
+import { EventDetailsPage } from '../pages/event-details.page';
+import { EventTimeslotPage } from '../pages/event-timeslot.page';
+
+const event = anEvent({ staged: true, timeslots: [aTimeslot({ playerIds: ['bob'] })] });
+
+test.beforeEach(async ({ api, signIn }) => {
+  await signIn();
+  stubLookups(api);
+  api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event }));
+});
+
+test('opens a timeslot from the event', async ({ page }) => {
+  const details = new EventDetailsPage(page);
+  await details.goto('friday');
+
+  await details.openTimeslot('18:00');
+
+  await expect(page).toHaveURL('/manage/events/friday/timeslots/slot18');
+  await expect(new EventTimeslotPage(page).registeredPlayers).toHaveText(['Bob']);
+});
+
+test('manages a preconfigured group', async ({ page, api }) => {
+  api.eventAdministration.stubCreatePreconfiguration(respondWith =>
+    respondWith(201, { preconfiguration: { id: 'group', playerIds: [] } })
+  );
+  api.eventAdministration.stubAddPlayersToPreconfiguration(respondWith => respondWith(200));
+  api.eventAdministration.stubRemovePlayersFromPreconfiguration(respondWith => respondWith(200));
+  api.eventAdministration.stubDeletePreconfiguration(respondWith => respondWith(200));
+  const timeslot = new EventTimeslotPage(page);
+  await timeslot.goto('friday', 'slot18');
+
+  await timeslot.addPreconfiguration.click();
+  const group = timeslot.preconfigurations.getPanelByIndex(0);
+  await group.expectHeaderText('0 Player(s)');
+  await group.toggle();
+  await timeslot.preconfiguredPlayerSelect.open();
+  await timeslot.preconfiguredPlayerSelect.clickItemByText('Bob');
+  await expect(timeslot.preconfiguredPlayers).toHaveText(['Bob']);
+  await timeslot.removePreconfiguredPlayer.click();
+  await group.expectHeaderText('0 Player(s)');
+  await timeslot.deletePreconfiguration.click();
+  await timeslot.confirm.accept();
+
+  await expect(timeslot.preconfigurations.panels).toHaveCount(0);
+  const stubs = api.eventAdministration;
+  expect(stubs.createPreconfigurationRequests.map(x => x.params)).toEqual([
+    { timeslotId: 'slot18' },
+  ]);
+  expect(stubs.addPlayersToPreconfigurationRequests.map(x => x.body)).toEqual([
+    { playerIds: ['bob'] },
+  ]);
+  expect(stubs.removePlayersFromPreconfigurationRequests.map(x => x.body)).toEqual([
+    { playerIds: ['bob'] },
+  ]);
+  expect(stubs.deletePreconfigurationRequests.map(x => x.params)).toEqual([
+    { preconfigurationId: 'group' },
+  ]);
+});
+
+test('adds and removes a registered player', async ({ page, api, realtime }) => {
+  api.events.stubPatchPlayerEventRegistrations(respondWith => respondWith(200));
+  const timeslot = new EventTimeslotPage(page);
+  await timeslot.goto('friday', 'slot18');
+  const change = { eventId: 'friday', eventTimeslotId: 'slot18', userId: 'carol' };
+
+  await timeslot.addRegisteredPlayer.click();
+  await timeslot.registeredPlayerOptions.clickItemByText('Carol');
+  await timeslot.toasts.getToastByIndex().expectContent('Player has been added');
+  await realtime.send('playerEventTimeslotRegistrationChanged', { ...change, isRegistered: true });
+  await expect(timeslot.registeredPlayers).toHaveText(['Bob', 'Carol']);
+
+  await timeslot.removeRegisteredPlayer('Carol').click();
+  await timeslot.confirm.accept();
+  await realtime.send('playerEventTimeslotRegistrationChanged', { ...change, isRegistered: false });
+  await expect(timeslot.registeredPlayers).toHaveText(['Bob']);
+
+  await expect
+    .poll(() => api.events.patchPlayerEventRegistrationsRequests.map(x => x.body))
+    .toEqual([
+      { userId: 'carol', timeslotId: 'slot18', isRegistered: true },
+      { userId: 'carol', timeslotId: 'slot18', isRegistered: false },
+    ]);
+});
+
+test('deletes a timeslot after confirmation', async ({ page, api }) => {
+  api.eventAdministration.stubDeleteEventTimeslot(respondWith => respondWith(200));
+  const timeslot = new EventTimeslotPage(page);
+  await timeslot.goto('friday', 'slot18');
+
+  await timeslot.delete.click();
+  await timeslot.confirm.accept();
+
+  await expect(page).toHaveURL('/manage/events/friday');
+  expect(api.eventAdministration.deleteEventTimeslotRequests.map(x => x.params)).toEqual([
+    { timeslotId: 'slot18' },
+  ]);
+});

@@ -12,13 +12,14 @@
   }
 
   <span class="p-float-label required">
-    <p-calendar formControlName="date" appendTo="body" [touchUI]="hasTouchScreen"></p-calendar>
+    <p-calendar data-testid="event-date" formControlName="date" appendTo="body" [touchUI]="hasTouchScreen"></p-calendar>
     <label>{{ translations.events_date() }}</label>
     <small [formControlErrors]="form.controls.date.errors"></small>
   </span>
 
   <span class="p-float-label required">
     <p-calendar
+      data-testid="event-deadline"
       formControlName="registrationDeadline"
       [showTime]="true"
       [showSeconds]="false"

@@ -2,7 +2,12 @@
  * The controls page objects are built from. Their names and APIs follow
  * `@awdlab/jig-playwright`, so that moving to jig means changing these exports.
  */
+export {
+  PngAccordionHarness as AccordionHarness,
+  PngAccordionPanelHarness as AccordionPanelHarness,
+} from './primeng/accordion';
 export { PngButtonHarness as ButtonHarness } from './primeng/button';
+export { PngCalendarHarness as CalendarHarness } from './primeng/calendar';
 export { PngCheckboxHarness as CheckboxHarness } from './primeng/checkbox';
 export { PngConfirmDialogHarness as ConfirmDialogHarness } from './primeng/confirm-dialog';
 export { PngDialogHarness as DialogHarness } from './primeng/dialog';

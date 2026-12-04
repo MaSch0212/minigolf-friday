@@ -11,6 +11,7 @@
     @if (event(); as event) {
       @if (timeslot(); as timeslot) {
         <p-button
+          data-testid="timeslot-detail-edit"
           [label]="translations.shared_edit()"
           icon="i-[mdi--pencil]"
           (onClick)="editTimeslotDialog.open()"
@@ -90,6 +91,7 @@
             </h2>
             @if (!event.startedAt) {
               <p-button
+                data-testid="preconfig-add"
                 [label]="translations.shared_add()"
                 icon="i-[mdi--plus]"
                 [disabled]="isAddPreconfigBusy()"
@@ -105,7 +107,7 @@
               {{ translations.events_timeslot_noPreconfigurations() }}
             </div>
           } @else {
-            <p-accordion>
+            <p-accordion data-testid="preconfig-list">
               @for (preconfig of timeslot.preconfigurations; track preconfig.id) {
                 <p-accordionTab contentStyleClass="p-0">
                   <ng-template pTemplate="header">
@@ -114,6 +116,7 @@
                         translations.events_playerAmount({ amount: preconfig.playerIds.length })
                       }}</span>
                       <p-button
+                        data-testid="preconfig-delete"
                         class="-my-2"
                         [pTooltip]="translations.shared_delete()"
                         [text]="true"
@@ -128,6 +131,7 @@
 
                   @for (playerId of preconfig.playerIds; track playerId; let index = $index) {
                     <div
+                      data-testid="preconfig-player"
                       class="flex min-w-0 flex-row items-center border-0 border-b-[1px] border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
                     >
                       <span class="truncate">
@@ -140,6 +144,7 @@
                       </span>
                       <div class="grow"></div>
                       <p-button
+                        data-testid="preconfig-player-remove"
                         class="mr-3"
                         [pTooltip]="translations.shared_delete()"
                         [text]="true"
@@ -158,6 +163,7 @@
                   }
                   <div class="relative w-full p-2">
                     <p-dropdown
+                      data-testid="preconfig-player-select"
                       #preconfigPlayerDropdown
                       class="grow"
                       styleClass="flex"
@@ -197,6 +203,7 @@
             </span>
             @if (!event.startedAt) {
               <p-button
+                data-testid="registered-add"
                 [label]="translations.shared_add()"
                 icon="i-[mdi--plus]"
                 [disabled]="isAddPreconfigBusy()"
@@ -205,6 +212,7 @@
               <p-overlayPanel #addPlayerPanel class="hidden" styleClass="p-0">
                 <ng-template pTemplate="content" styleClass="p-0">
                   <p-listbox
+                    data-testid="registered-options"
                     styleClass="border-none"
                     [options]="availablePlayers()"
                     optionLabel="alias"
@@ -224,6 +232,7 @@
           <div class="rounded-lg border-[1px] border-solid border-surface-d bg-surface-a">
             @for (player of players(); track player.id; let index = $index) {
               <div
+                data-testid="registered-player"
                 class="flex min-w-0 flex-row items-center gap-2 border-0 border-solid border-surface-d p-2 pl-4"
                 [class.border-t-[1px]]="index > 0"
               >
@@ -236,6 +245,7 @@
                   }
                 </div>
                 <p-button
+                  data-testid="registered-remove"
                   icon="i-[mdi--delete]"
                   [rounded]="true"
                   [text]="true"
@@ -255,6 +265,7 @@
 
         @if (!event.startedAt) {
           <p-button
+            data-testid="timeslot-delete"
             class="mt-8 self-center"
             severity="danger"
             [text]="true"

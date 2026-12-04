@@ -1,4 +1,5 @@
 <p-dialog
+  data-testid="event-dialog"
   [visible]="visible()"
   (visibleChange)="visible.set($event)"
   [modal]="true"
@@ -14,6 +15,7 @@
       (onClick)="visible.set(false)"
     />
     <p-button
+      data-testid="event-save"
       [disabled]="isBusy()"
       [label]="translations.shared_save()"
       (onClick)="form.submit()"

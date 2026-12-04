@@ -1,4 +1,5 @@
 <p-dialog
+  data-testid="link-dialog"
   [visible]="visible()"
   (visibleChange)="visible.set($event)"
   [modal]="true"
@@ -6,6 +7,7 @@
 >
   <p-inputGroup>
     <input
+      data-testid="link-input"
       #inputElement
       class="w-full max-w-[350px]"
       type="text"
@@ -19,6 +21,6 @@
 
   <ng-template pTemplate="footer">
     <p-button [text]="true" [label]="translations.shared_cancel()" (onClick)="visible.set(false)" />
-    <p-button [label]="translations.shared_save()" (onClick)="updateExternalUri()" />
+    <p-button data-testid="link-save" [label]="translations.shared_save()" (onClick)="updateExternalUri()" />
   </ng-template>
 </p-dialog>
