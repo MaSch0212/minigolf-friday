@@ -39,7 +39,7 @@
   </section>
 
   @if (isLoading()) {
-    <jig-spinner class="m-8 self-center" />
+    <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
     <jig-message color="error">
       <span class="i-[mdi--close-circle-outline] mr-2"></span>
@@ -185,8 +185,7 @@
                   {{ translations.settings_notifications_notify_timeslotStart() }}
                 </div>
                 <div class="relative">
-                  <p-dropdown
-                    appendTo="body"
+                  <jig-select
                     [options]="notifyTimeslotStartOptions()"
                     [disabled]="isUpdating()"
                     [ngModel]="
@@ -194,10 +193,10 @@
                         ? settings.secondsToNotifyBeforeTimeslotStart
                         : null
                     "
-                    (onChange)="
+                    (ngModelChange)="
                       updateUserSettings({
-                        notifyOnTimeslotStart: $event.value !== null,
-                        secondsToNotifyBeforeTimeslotStart: $event.value ?? 600,
+                        notifyOnTimeslotStart: $event !== null,
+                        secondsToNotifyBeforeTimeslotStart: $event ?? 600,
                       })
                     "
                     [resetNgModel]="resetNgModel"

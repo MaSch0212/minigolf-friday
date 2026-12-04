@@ -1,35 +1,34 @@
 @if (isLoading()) {
-  <p-progressSpinner class="m-8"></p-progressSpinner>
+  <jig-spinner class="m-8" [size]="100" />
 } @else if (hasFailed()) {
-  <p-messages severity="error">
-    <ng-template pTemplate>
-      <span class="i-[mdi--close-circle-outline] mr-2"></span>
-      <span>{{ translations.users_error_load() }} {{ translations.shared_tryAgainLater() }}</span>
-    </ng-template>
-  </p-messages>
+  <jig-message color="error">
+    <span class="i-[mdi--close-circle-outline] mr-2"></span>
+    <span>{{ translations.users_error_load() }} {{ translations.shared_tryAgainLater() }}</span>
+  </jig-message>
 } @else {
   <div class="flex h-full w-full max-w-[40rem] flex-col gap-1 pt-4">
     <div class="flex flex-row items-center gap-2">
       <div class="min-w-0 grow">
-        <span class="p-input-icon-left">
-          <i class="i-[mdi--magnify]"></i>
+        <jig-input-field class="w-full max-w-[350px]">
+          <span class="i-[mdi--magnify]"></span>
           <input
+            jigInput
             data-testid="users-filter"
-            class="w-full max-w-[350px]"
             type="text"
-            pInputText
             autocomplete="off"
-            [ngModel]="filter()"
-            (ngModelChange)="filter.set($event)"
+            [value]="filter()"
+            (valueChange)="filter.set($event ?? '')"
           />
-        </span>
+        </jig-input-field>
       </div>
-      <p-button
+      <button
+        jigButton
         data-testid="users-add"
-        icon="i-[mdi--plus]"
-        label="{{ translations.shared_add() }}"
-        (onClick)="dialog.create(filter()); filter.set('')"
-      />
+        type="button"
+        (click)="dialog.create(filter()); filter.set('')"
+      >
+        <span class="i-[mdi--plus]"></span> {{ translations.shared_add() }}
+      </button>
     </div>
     <div class="grow overflow-auto pb-4 pt-3">
       <div class="rounded-lg border-[1px] border-solid border-surface-d bg-surface-a">
@@ -41,32 +40,38 @@
           >
             <app-user-item [user]="user" class="min-w-0 grow" />
             @if (user.hasPushSubscription) {
-              <p-button
+              <button
+                jigButton
+                kind="text"
+                class="app-icon-button"
                 data-testid="user-push"
-                icon="i-[mdi--bell]"
-                [rounded]="true"
-                [text]="true"
-                size="small"
-                (onClick)="pushDialog.open(user)"
-              />
+                type="button"
+                (click)="pushDialog.open(user)"
+              >
+                <span class="i-[mdi--bell]"></span>
+              </button>
             }
-            <p-button
+            <button
+              jigButton
+              kind="text"
+              class="app-icon-button"
               data-testid="user-edit"
-              icon="i-[mdi--pencil]"
-              [rounded]="true"
-              [text]="true"
-              size="small"
-              (onClick)="dialog.edit(user)"
-            />
-            <p-button
+              type="button"
+              (click)="dialog.edit(user)"
+            >
+              <span class="i-[mdi--pencil]"></span>
+            </button>
+            <button
+              jigButton
+              kind="text"
+              color="error"
+              class="app-icon-button"
               data-testid="user-delete"
-              icon="i-[mdi--delete]"
-              [rounded]="true"
-              [text]="true"
-              size="small"
-              severity="danger"
-              (onClick)="deleteUser(user)"
-            />
+              type="button"
+              (click)="deleteUser(user)"
+            >
+              <span class="i-[mdi--delete]"></span>
+            </button>
           </div>
         }
         <div class="flex min-w-0 flex-row justify-between rounded-b-lg bg-surface-100 p-3 pl-4">

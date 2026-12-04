@@ -169,6 +169,34 @@
     border-radius: 9999px;
   }
 
+  .app-nav-item {
+    font-weight: normal;
+  }
+
+  a[jigButton] {
+    text-decoration: none;
+  }
+
+  button.app-icon-button.app-icon-button-lg,
+  a.app-icon-button.app-icon-button-lg {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.5rem;
+  }
+
+  a.app-icon-button {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    padding: 0;
+    border-radius: 9999px;
+  }
+
+  // accordion panels bring their own rows, so jig's content padding goes.
+  .app-flush-accordion jig-defer {
+    padding: 0;
+  }
+
   .app-card-title {
     margin-bottom: 0.5rem;
     font-size: 1.5rem;

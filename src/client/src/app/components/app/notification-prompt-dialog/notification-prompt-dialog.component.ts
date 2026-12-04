@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
 
 import { setHasConfiguredPush } from '../../../services/storage';
 import { TranslateService } from '../../../services/translate.service';
@@ -8,7 +8,7 @@ import { WebPushService } from '../../../services/web-push.service';
 
 @Component({
   selector: 'app-notification-prompt-dialog',
-  imports: [ButtonModule, DialogModule],
+  imports: [JigButton, JigDialog],
   templateUrl: './notification-prompt-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

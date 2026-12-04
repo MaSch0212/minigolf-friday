@@ -1,0 +1,10 @@
+.app-fly-in-top {
+  animation: fly-in-top 300ms ease-out;
+}
+
+@keyframes fly-in-top {
+  from {
+    transform: translateY(-200%);
+    opacity: 0;
+  }
+}

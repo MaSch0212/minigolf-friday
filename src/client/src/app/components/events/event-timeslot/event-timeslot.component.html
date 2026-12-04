@@ -1,58 +1,53 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col gap-4 overflow-auto py-4">
   <div class="flex flex-row">
-    <p-button
-      [label]="translations.shared_back()"
-      [pTooltip]="translations.events_backToEvents()"
-      [text]="true"
-      icon="i-[mdi--arrow-left]"
-      (onClick)="navigateBack()"
-    />
+    <button
+      jigButton
+      kind="text"
+      type="button"
+      [jigTooltip]="translations.events_backToEvents()"
+      (click)="navigateBack()"
+    >
+      <span class="i-[mdi--arrow-left]"></span> {{ translations.shared_back() }}
+    </button>
     <div class="grow"></div>
     @if (event(); as event) {
       @if (timeslot(); as timeslot) {
-        <p-button
+        <button
+          jigButton
           data-testid="timeslot-detail-edit"
-          [label]="translations.shared_edit()"
-          icon="i-[mdi--pencil]"
-          (onClick)="editTimeslotDialog.open()"
-        />
+          type="button"
+          (click)="editTimeslotDialog.open()"
+        >
+          <span class="i-[mdi--pencil]"></span> {{ translations.shared_edit() }}
+        </button>
         <app-event-timeslot-dialog #editTimeslotDialog [event]="event" [timeslot]="timeslot" />
       }
     }
   </div>
 
   @if (isBusy()) {
-    <p-progressSpinner class="m-8 self-center" />
+    <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
-    <p-messages severity="error">
-      <ng-template pTemplate>
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
-        <span
-          >{{ translations.events_error_loadOne() }} {{ translations.shared_tryAgainLater() }}</span
-        >
-      </ng-template>
-    </p-messages>
+    <jig-message color="error">
+      <span class="i-[mdi--close-circle-outline] mr-2"></span>
+      <span
+        >{{ translations.events_error_loadOne() }} {{ translations.shared_tryAgainLater() }}</span
+      >
+    </jig-message>
   } @else {
     @if (hasUsersFailed()) {
-      <p-messages severity="error">
-        <ng-template pTemplate>
-          <span class="i-[mdi--close-circle-outline] mr-2"></span>
-          <span
-            >{{ translations.users_error_load() }} {{ translations.shared_tryAgainLater() }}</span
-          >
-          <p-button
-            pTooltip="retry"
-            [text]="true"
-            icon="i-[mdi--reload]"
-            (onClick)="reloadUsers()"
-          />
-        </ng-template>
-      </p-messages>
+      <jig-message color="error">
+        <span class="i-[mdi--close-circle-outline] mr-2"></span>
+        <span>{{ translations.users_error_load() }} {{ translations.shared_tryAgainLater() }}</span>
+        <button jigButton kind="text" type="button" jigTooltip="retry" (click)="reloadUsers()">
+          <span class="i-[mdi--reload]"></span>
+        </button>
+      </jig-message>
     }
 
     @if (event(); as event) {
       @if (timeslot(); as timeslot) {
-        <p-card>
+        <section class="app-card">
           <div class="flex flex-col items-center">
             <div class="grid grid-cols-[auto,1fr] gap-x-4 gap-y-2">
               <span>
@@ -80,23 +75,25 @@
               }
             </div>
           </div>
-        </p-card>
+        </section>
 
         @if (isUsersBusy()) {
-          <p-progressSpinner class="m-4 self-center" styleClass="h-16 w-16" strokeWidth="4" />
+          <jig-spinner class="m-4 self-center" [size]="64" />
         } @else if (!hasUsersFailed()) {
           <div class="mt-4 flex flex-row flex-wrap items-center justify-end gap-2">
             <h2 class="grow">
               {{ translations.events_timeslot_preconfiguredGroups() }}
             </h2>
             @if (!event.startedAt) {
-              <p-button
+              <button
+                jigButton
                 data-testid="preconfig-add"
-                [label]="translations.shared_add()"
-                icon="i-[mdi--plus]"
+                type="button"
                 [disabled]="isAddPreconfigBusy()"
-                (onClick)="addPreconfig()"
-              />
+                (click)="addPreconfig()"
+              >
+                <span class="i-[mdi--plus]"></span> {{ translations.shared_add() }}
+              </button>
             }
           </div>
 
@@ -107,89 +104,82 @@
               {{ translations.events_timeslot_noPreconfigurations() }}
             </div>
           } @else {
-            <p-accordion data-testid="preconfig-list">
+            <jig-accordion class="app-flush-accordion" data-testid="preconfig-list">
               @for (preconfig of timeslot.preconfigurations; track preconfig.id) {
-                <p-accordionTab contentStyleClass="p-0">
-                  <ng-template pTemplate="header">
-                    <span class="flex w-full flex-row items-center gap-2">
-                      <span class="min-w-0 grow truncate">{{
+                <jig-accordion-panel>
+                  <ng-template #header>
+                    <span class="flex min-w-0 grow flex-row items-center gap-2 py-2 pl-4">
+                      <span class="min-w-0 grow truncate text-left font-semibold">{{
                         translations.events_playerAmount({ amount: preconfig.playerIds.length })
                       }}</span>
-                      <p-button
+                      <button
+                        jigButton
+                        kind="text"
+                        color="error"
+                        class="app-icon-button"
                         data-testid="preconfig-delete"
-                        class="-my-2"
-                        [pTooltip]="translations.shared_delete()"
-                        [text]="true"
-                        [rounded]="true"
-                        [severity]="'danger'"
-                        size="small"
-                        icon="i-[mdi--delete]"
-                        (onClick)="$event.stopImmediatePropagation(); removePreconfig(preconfig)"
-                      />
+                        type="button"
+                        [jigTooltip]="translations.shared_delete()"
+                        (click)="$event.stopPropagation(); removePreconfig(preconfig)"
+                      >
+                        <span class="i-[mdi--delete]"></span>
+                      </button>
                     </span>
                   </ng-template>
 
-                  @for (playerId of preconfig.playerIds; track playerId; let index = $index) {
-                    <div
-                      data-testid="preconfig-player"
-                      class="flex min-w-0 flex-row items-center border-0 border-b-[1px] border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
-                    >
-                      <span class="truncate">
-                        @if (allUsers()[playerId]; as user) {
-                          {{ user.alias }}
-                        } @else {
-                          &lt;{{ translations.events_timeslot_unknownPlayer() }}&gt;
-                          <span class="opacity-50">({{ playerId }})</span>
-                        }
-                      </span>
-                      <div class="grow"></div>
-                      <p-button
-                        data-testid="preconfig-player-remove"
-                        class="mr-3"
-                        [pTooltip]="translations.shared_delete()"
-                        [text]="true"
-                        [rounded]="true"
-                        [severity]="'danger'"
-                        size="small"
-                        icon="i-[mdi--delete]"
-                        (onClick)="removePlayerFromPreconfig(preconfig.id, playerId)"
-                      />
-                    </div>
-                  }
-                  @if (preconfig.playerIds.length === 0) {
-                    <div class="px-4 py-2 text-center leading-8">
-                      {{ translations.events_timeslot_preconfigNoPlayers() }}
-                    </div>
-                  }
-                  <div class="relative w-full p-2">
-                    <p-dropdown
-                      data-testid="preconfig-player-select"
-                      #preconfigPlayerDropdown
-                      class="grow"
-                      styleClass="flex"
-                      [ngModel]="null"
-                      [disabled]="isAddPlayerToPreconfigBusy()"
-                      [options]="preconfigPlayerOptions()"
-                      optionLabel="alias"
-                      [filter]="true"
-                      [autofocusFilter]="false"
-                      filterBy="alias"
-                      [resetFilterOnHide]="true"
-                      (onChange)="
-                        addPlayerToPreconfig(preconfig.id, $event.value.id);
-                        preconfigPlayerDropdown.writeValue(null)
-                      "
-                    />
-                    @if (isAddPlayerToPreconfigBusy()) {
-                      <p-progressSpinner
-                        styleClass="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2"
-                        strokeWidth="6"
-                      />
+                  <ng-template #content>
+                    @for (playerId of preconfig.playerIds; track playerId) {
+                      <div
+                        data-testid="preconfig-player"
+                        class="flex min-w-0 flex-row items-center border-0 border-b-[1px] border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
+                      >
+                        <span class="truncate">
+                          @if (allUsers()[playerId]; as user) {
+                            {{ user.alias }}
+                          } @else {
+                            &lt;{{ translations.events_timeslot_unknownPlayer() }}&gt;
+                            <span class="opacity-50">({{ playerId }})</span>
+                          }
+                        </span>
+                        <div class="grow"></div>
+                        <button
+                          jigButton
+                          kind="text"
+                          color="error"
+                          class="app-icon-button mr-3"
+                          data-testid="preconfig-player-remove"
+                          type="button"
+                          [jigTooltip]="translations.shared_delete()"
+                          (click)="removePlayerFromPreconfig(preconfig.id, playerId)"
+                        >
+                          <span class="i-[mdi--delete]"></span>
+                        </button>
+                      </div>
                     }
-                  </div>
-                </p-accordionTab>
+                    @if (preconfig.playerIds.length === 0) {
+                      <div class="px-4 py-2 text-center leading-8">
+                        {{ translations.events_timeslot_preconfigNoPlayers() }}
+                      </div>
+                    }
+                    <div class="relative w-full p-2">
+                      <jig-input-field class="w-full">
+                        <jig-select
+                          #playerSelect
+                          data-testid="preconfig-player-select"
+                          [disabled]="isAddPlayerToPreconfigBusy()"
+                          [filter]="true"
+                          [options]="preconfigPlayerItems()"
+                          (valueChange)="pickPreconfigPlayer(preconfig.id, $event, playerSelect)"
+                        />
+                      </jig-input-field>
+                      @if (isAddPlayerToPreconfigBusy()) {
+                        <jig-spinner class="absolute-center" [size]="32" />
+                      }
+                    </div>
+                  </ng-template>
+                </jig-accordion-panel>
               }
-            </p-accordion>
+            </jig-accordion>
           }
 
           <div class="mt-4 flex flex-row flex-wrap items-center justify-end gap-2">
@@ -202,30 +192,22 @@
               <span class="i-[mdi--account]"></span>{{ timeslot.playerIds.length }}
             </span>
             @if (!event.startedAt) {
-              <p-button
+              <button
+                jigButton
                 data-testid="registered-add"
-                [label]="translations.shared_add()"
-                icon="i-[mdi--plus]"
+                type="button"
                 [disabled]="isAddPreconfigBusy()"
-                (onClick)="addPlayerPanel.show($event)"
+                (click)="addPlayerPicker.open($event.currentTarget)"
+              >
+                <span class="i-[mdi--plus]"></span>
+                {{ translations.shared_add() }}
+              </button>
+              <app-user-picker
+                #addPlayerPicker
+                testId="registered-options"
+                [users]="availablePlayers()"
+                (picked)="addPlayer($event.id)"
               />
-              <p-overlayPanel #addPlayerPanel class="hidden" styleClass="p-0">
-                <ng-template pTemplate="content" styleClass="p-0">
-                  <p-listbox
-                    data-testid="registered-options"
-                    styleClass="border-none"
-                    [options]="availablePlayers()"
-                    optionLabel="alias"
-                    optionValue="id"
-                    [filter]="true"
-                    (onChange)="addPlayer($event.value); addPlayerPanel.hide()"
-                  >
-                    <ng-template let-user pTemplate="listItem">
-                      <app-user-item [user]="user" />
-                    </ng-template>
-                  </p-listbox>
-                </ng-template>
-              </p-overlayPanel>
             }
           </div>
 
@@ -244,15 +226,17 @@
                     <span class="opacity-50">({{ player.id }})</span>
                   }
                 </div>
-                <p-button
+                <button
+                  jigButton
+                  kind="text"
+                  color="error"
+                  class="app-icon-button"
                   data-testid="registered-remove"
-                  icon="i-[mdi--delete]"
-                  [rounded]="true"
-                  [text]="true"
-                  size="small"
-                  severity="danger"
-                  (onClick)="removeUser(player)"
-                />
+                  type="button"
+                  (click)="removeUser(player)"
+                >
+                  <span class="i-[mdi--delete]"></span>
+                </button>
               </div>
             }
             @if (timeslot.playerIds.length === 0) {
@@ -264,15 +248,17 @@
         }
 
         @if (!event.startedAt) {
-          <p-button
-            data-testid="timeslot-delete"
+          <button
+            jigButton
+            kind="text"
+            color="error"
             class="mt-8 self-center"
-            severity="danger"
-            [text]="true"
-            [label]="translations.events_deleteTimeslot()"
-            icon="i-[mdi--delete]"
-            (onClick)="deleteTimeslot()"
-          />
+            data-testid="timeslot-delete"
+            type="button"
+            (click)="deleteTimeslot()"
+          >
+            <span class="i-[mdi--delete]"></span> {{ translations.events_deleteTimeslot() }}
+          </button>
         }
       }
     }
@@ -282,11 +268,10 @@
         <h1 class="m-0 text-center">
           {{ event() ? translations.events_timeslot_notFound() : translations.events_notFound() }}
         </h1>
-        <p-button
-          [label]="event() ? translations.events_backToEvent() : translations.events_backToEvents()"
-          icon="i-[mdi--arrow-left]"
-          (onClick)="navigateBack()"
-        />
+        <button jigButton type="button" (click)="navigateBack()">
+          <span class="i-[mdi--arrow-left]"></span>
+          {{ event() ? translations.events_backToEvent() : translations.events_backToEvents() }}
+        </button>
       </div>
     }
   }

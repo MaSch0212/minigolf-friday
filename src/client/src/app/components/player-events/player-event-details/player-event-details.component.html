@@ -1,34 +1,32 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col">
   <div class="absolute right-4 z-50 mt-4 rounded-2xl bg-primary opacity-75">
-    @if (hasFailed() || isBusy() || event()) {
-      @if (user()?.roles?.includes('admin') && event()) {
-        <p-button
-          [pTooltip]="translations.shared_edit()"
-          [text]="true"
-          [rounded]="true"
-          icon="i-[mdi--pencil] bg-primary-text"
-          [routerLink]="['/manage', 'events', $safeNavigationMigration(event()?.id)]"
-        />
-      }
+    @if (user()?.roles?.includes('admin') && event(); as event) {
+      <a
+        jigButton
+        kind="text"
+        class="app-icon-button"
+        [jigTooltip]="translations.shared_edit()"
+        [routerLink]="['/manage', 'events', event.id]"
+      >
+        <span class="i-[mdi--pencil] bg-primary-text"></span>
+      </a>
     }
   </div>
 
   @if (isBusy()) {
-    <p-progressSpinner class="m-8 self-center" />
+    <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
-    <p-messages severity="error">
-      <ng-template pTemplate>
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
-        <span
-          >{{ translations.playerEvents_error_loadOne() }}
-          {{ translations.shared_tryAgainLater() }}</span
-        >
-      </ng-template>
-    </p-messages>
+    <jig-message color="error">
+      <span class="i-[mdi--close-circle-outline] mr-2"></span>
+      <span
+        >{{ translations.playerEvents_error_loadOne() }}
+        {{ translations.shared_tryAgainLater() }}</span
+      >
+    </jig-message>
   } @else {
     <div class="flex flex-col gap-2 overflow-auto py-4">
       @if (event(); as event) {
-        <p-card data-testid="player-event-info">
+        <section class="app-card" data-testid="player-event-info">
           <div class="grid grid-cols-1 gap-0 xs:grid-cols-2 xs:gap-2">
             <div class="rounded-md">
               <p class="m-0 text-left font-semibold xs:text-right">
@@ -54,23 +52,24 @@
               <p class="m-0 text-left font-semibold xs:text-right">Facebook Event:</p>
             </div>
             <div class="rounded-md pl-4 xs:pl-0">
-              <p-button
+              <button
+                jigButton
                 data-testid="player-event-external"
-                icon="i-[mdi--facebook] text-xl"
-                (onClick)="openExternalUri()"
-                [label]="translations.shared_open()"
-              ></p-button>
+                type="button"
+                (click)="openExternalUri()"
+              >
+                <span class="i-[mdi--facebook] text-xl"></span>
+                {{ translations.shared_open() }}
+              </button>
             </div>
           </div>
-        </p-card>
+        </section>
 
         @if (!canRegister() && !event.isStarted) {
-          <p-messages severity="info">
-            <ng-template pTemplate>
-              <span class="i-[mdi--info-circle-outline] mr-2"></span>
-              <span>{{ translations.playerEvents_registrationClosed() }}</span>
-            </ng-template>
-          </p-messages>
+          <jig-message color="info">
+            <span class="i-[mdi--info-circle-outline] mr-2"></span>
+            <span>{{ translations.playerEvents_registrationClosed() }}</span>
+          </jig-message>
         }
 
         @if (canRegister() || !event.isStarted) {
@@ -79,7 +78,7 @@
               <h2 class="ml-4">{{ translations.playerEvents_registrations() }}</h2>
             </div>
           </div>
-          <p-card>
+          <section class="app-card">
             <div class="flex flex-col gap-2">
               @for (timeslot of timeslots(); track timeslot.id) {
                 <div
@@ -101,7 +100,7 @@
                       </app-fading-message>
                     </div>
                     <div class="">
-                      <p-inputSwitch
+                      <jig-switch
                         data-testid="timeslot-register"
                         class="flex"
                         [disabled]="
@@ -110,7 +109,7 @@
                           !canRegisterForTimeslot(timeslot)
                         "
                         [ngModel]="timeslot.isRegistered"
-                        (ngModelChange)="setTimeslotRegistration(timeslot, $event)"
+                        (ngModelChange)="setTimeslotRegistration(timeslot, !!$event)"
                         [resetNgModel]="resetNgModel"
                       />
                     </div>
@@ -119,41 +118,52 @@
                     <div class="flex flex-row flex-wrap items-center justify-end pt-2">
                       <div class="grow"></div>
                       <span>{{ translations.playerEvents_fallbackTimeslot() }}</span>
-                      <p-button
-                        [pTooltip]="translations.shared_why()"
-                        icon="i-[mdi--help-circle-outline]"
-                        styleClass="h-8 w-8 p-2"
-                        [text]="true"
-                        [rounded]="true"
-                        (onClick)="fallbackInfo.toggle($event)"
-                      />
-                      <p-overlayPanel #fallbackInfo styleClass="max-w-96">
-                        {{ translations.playerEvents_fallbackTimeslotDescription() }}
-                      </p-overlayPanel>
-                      <p-dropdown
-                        data-testid="timeslot-fallback"
-                        class="w-30"
-                        appendTo="body"
-                        [disabled]="!canRegister() || isChanginRegistration()"
-                        [ngModel]="timeslot.chosenFallbackTimeslotId"
-                        (onChange)="setFallbackTimeslot(timeslot, $event.value)"
-                        [resetNgModel]="resetNgModel"
-                        [options]="timeslotsWithoutFallback()"
-                        [optionValue]="'id'"
-                        [placeholder]="translations.playerEvents_noFallbackTimeslot()"
-                        [showClear]="true"
+                      <button
+                        #why
+                        jigButton
+                        kind="text"
+                        class="app-icon-button"
+                        type="button"
+                        [jigTooltip]="translations.shared_why()"
+                        (click)="fallbackInfo.toggle()"
                       >
-                        <ng-template pTemplate="selectedItem" let-item>
-                          <ng-container
-                            *ngTemplateOutlet="timeslotTemplate; context: { $implicit: item }"
-                          ></ng-container>
-                        </ng-template>
-                        <ng-template pTemplate="item" let-item>
-                          <ng-container
-                            *ngTemplateOutlet="timeslotTemplate; context: { $implicit: item }"
-                          ></ng-container>
-                        </ng-template>
-                      </p-dropdown>
+                        <span class="i-[mdi--help-circle-outline]"></span>
+                      </button>
+                      <jig-popover #fallbackInfo [anchor]="why">
+                        <div class="max-w-96 p-4">
+                          {{ translations.playerEvents_fallbackTimeslotDescription() }}
+                        </div>
+                      </jig-popover>
+                      <jig-input-field class="min-w-40" [showClearButton]="true">
+                        <jig-select
+                          data-testid="timeslot-fallback"
+                          [disabled]="!canRegister() || isChanginRegistration()"
+                          [ngModel]="timeslot.chosenFallbackTimeslotId"
+                          (ngModelChange)="setFallbackTimeslot(timeslot, $event ?? null)"
+                          [resetNgModel]="resetNgModel"
+                          [options]="fallbackItems()"
+                          [placeholder]="translations.playerEvents_noFallbackTimeslot()"
+                        >
+                          <ng-template #selectedItem let-item>
+                            @if (item) {
+                              <ng-container
+                                *ngTemplateOutlet="
+                                  timeslotTemplate;
+                                  context: { $implicit: item.data }
+                                "
+                              ></ng-container>
+                            }
+                          </ng-template>
+                          <ng-template #item let-item>
+                            <ng-container
+                              *ngTemplateOutlet="
+                                timeslotTemplate;
+                                context: { $implicit: item.data }
+                              "
+                            ></ng-container>
+                          </ng-template>
+                        </jig-select>
+                      </jig-input-field>
                     </div>
                     @if (!timeslot.chosenFallbackTimeslotId) {
                       <small class="pt-2 text-right text-yellow-400">
@@ -164,7 +174,7 @@
                 </div>
               }
             </div>
-          </p-card>
+          </section>
         }
         @if (event.isStarted) {
           <div class="mt-4 flex flex-row flex-wrap items-center gap-2">
@@ -174,25 +184,21 @@
           </div>
 
           @if (games().length === 0) {
-            <p-messages severity="info">
-              <ng-template pTemplate>
-                <span class="i-[mdi--info-circle-outline] mr-2"></span>
-                <div class="flex flex-col gap-1">
-                  <span class="font-semibold">{{
-                    translations.playerEvents_noGames_general()
-                  }}</span>
-                  <span>{{
-                    hasRegisteredTimeslot()
-                      ? translations.playerEvents_noGames_registered()
-                      : translations.playerEvents_noGames_notRegistered()
-                  }}</span>
-                </div>
-              </ng-template>
-            </p-messages>
+            <jig-message color="info">
+              <span class="i-[mdi--info-circle-outline] mr-2"></span>
+              <div class="flex flex-col gap-1">
+                <span class="font-semibold">{{ translations.playerEvents_noGames_general() }}</span>
+                <span>{{
+                  hasRegisteredTimeslot()
+                    ? translations.playerEvents_noGames_registered()
+                    : translations.playerEvents_noGames_notRegistered()
+                }}</span>
+              </div>
+            </jig-message>
           }
 
           @for (game of games(); track game.timeslot.id) {
-            <p-card data-testid="player-game">
+            <section class="app-card" data-testid="player-game">
               <h3 class="m-0 pb-8">
                 <span class="i-[mdi--clock-time-four-outline]"></span>
                 <span>
@@ -218,18 +224,17 @@
                 </span>
                 <span>{{ game.instance.playerAmount }}</span>
               </div>
-            </p-card>
+            </section>
           }
         }
       } @else {
         <div class="mt-16 flex flex-col items-center gap-8">
           <span class="i-[mdi--close-octagon] text-[8rem] text-red-500"></span>
           <h1 class="m-0 text-center">{{ translations.playerEvents_notFound() }}</h1>
-          <p-button
-            [label]="translations.playerEvents_backToEvents()"
-            icon="i-[mdi--arrow-left]"
-            [routerLink]="['..']"
-          />
+          <a jigButton class="self-center" [routerLink]="['..']"
+            ><span class="i-[mdi--arrow-left]"></span>
+            {{ translations.playerEvents_backToEvents() }}</a
+          >
         </div>
       }
 
@@ -243,7 +248,7 @@
           <span class="i-[mdi--account]"></span> {{ eventRegistrations().length }}
         </span>
       </div>
-      <p-card>
+      <section class="app-card">
         <div
           class="grid overflow-x-auto"
           [style]="{ gridTemplateColumns: 'repeat(' + timeslots().length + ', auto) 1fr' }"
@@ -291,7 +296,7 @@
             </div>
           }
         </div>
-      </p-card>
+      </section>
     </div>
   }
 </div>

@@ -1,20 +1,16 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { JigAccordion, JigAccordionPanel } from '@awdlab/jig/accordion';
+import { JigButton } from '@awdlab/jig/button';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSelect } from '@awdlab/jig/select';
+import { JigSpinner } from '@awdlab/jig/spinner';
+import { JigTooltip } from '@awdlab/jig/tooltip';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { AccordionModule } from 'primeng/accordion';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { DropdownModule } from 'primeng/dropdown';
-import { ListboxModule } from 'primeng/listbox';
-import { MessagesModule } from 'primeng/messages';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { TooltipModule } from 'primeng/tooltip';
 import { map } from 'rxjs';
 
 import { isActionBusy, hasActionFailed } from '../../../+state/action-state';
@@ -39,11 +35,13 @@ import {
 } from '../../../+state/users';
 import { EventsService } from '../../../api/services';
 import { EventInstancePreconfiguration, User } from '../../../models/parsed-models';
+import { ConfirmService } from '../../../services/confirm.service';
+import { ToastService } from '../../../services/toast.service';
 import { TranslateService } from '../../../services/translate.service';
 import { ifTruthy, isNullish, notNullish } from '../../../utils/common.utils';
 import { dateWithTime, timeToString } from '../../../utils/date.utils';
 import { errorToastEffect, selectSignal } from '../../../utils/ngrx.utils';
-import { UserItemComponent } from '../../users/user-item/user-item.component';
+import { UserPickerComponent } from '../../+common/user-picker.component';
 import { EventTimeslotDialogComponent } from '../event-timeslot-dialog/event-timeslot-dialog.component';
 
 function asString(value: unknown): string | null {
@@ -54,19 +52,17 @@ type EventPlayer = Partial<User> & { id: string };
 @Component({
   selector: 'app-event-timeslot',
   imports: [
-    AccordionModule,
-    ButtonModule,
-    CardModule,
     CommonModule,
-    DropdownModule,
     EventTimeslotDialogComponent,
-    FormsModule,
-    ListboxModule,
-    MessagesModule,
-    OverlayPanelModule,
-    ProgressSpinnerModule,
-    TooltipModule,
-    UserItemComponent,
+    JigAccordion,
+    JigAccordionPanel,
+    JigButton,
+    JigInputField,
+    JigMessage,
+    JigSelect,
+    JigSpinner,
+    JigTooltip,
+    UserPickerComponent,
   ],
   templateUrl: './event-timeslot.component.html',
   styleUrl: './event-timeslot.component.scss',
@@ -77,9 +73,9 @@ export class EventTimeslotComponent {
   private readonly _router = inject(Router);
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly _translateService = inject(TranslateService);
-  private readonly _confirmationService = inject(ConfirmationService);
+  private readonly _confirmService = inject(ConfirmService);
   private readonly _eventService = inject(EventsService);
-  private readonly _messageService = inject(MessageService);
+  private readonly _toastService = inject(ToastService);
 
   protected readonly translations = this._translateService.translations;
   protected readonly locale = this._translateService.language;
@@ -123,6 +119,9 @@ export class EventTimeslotComponent {
           .sort((a, b) => (a?.alias ?? '').localeCompare(b?.alias ?? '')),
       []
     )
+  );
+  protected readonly preconfigPlayerItems = computed(() =>
+    this.preconfigPlayerOptions().map(x => ({ label: x.alias ?? '', value: x.id }))
   );
   protected readonly availablePlayers = computed(() =>
     Object.values(this.allUsers())
@@ -193,13 +192,13 @@ export class EventTimeslotComponent {
       body: { userId: userId, timeslotId: timeslotId, isRegistered: true },
     });
     if (response.ok) {
-      this._messageService.add({
+      this._toastService.show({
         severity: 'success',
         summary: this.translations.events_timeslot_playerAdded(),
         life: 2000,
       });
     } else {
-      this._messageService.add({
+      this._toastService.show({
         severity: 'error',
         summary: this.translations.events_timeslot_error_playerAdded(),
         life: 2000,
@@ -213,34 +212,33 @@ export class EventTimeslotComponent {
 
     if (isNullish(eventId) || isNullish(timeslotId)) return;
 
-    this._confirmationService.confirm({
+    const accepted = await this._confirmService.confirm({
       header: this.translations.events_timeslot_playerRemoveDialog_header(user),
       message: this.translations.events_timeslot_playerRemoveDialog_message(),
       acceptLabel: this.translations.shared_delete(),
-      acceptButtonStyleClass: 'p-button-danger',
-      acceptIcon: 'p-button-icon-left i-[mdi--delete]',
+      danger: true,
+      acceptIcon: 'i-[mdi--delete]',
       rejectLabel: this.translations.shared_cancel(),
-      rejectButtonStyleClass: 'p-button-text',
-      accept: async () => {
-        const response = await this._eventService.patchPlayerEventRegistrations({
-          eventId,
-          body: { userId: user.id, timeslotId: timeslotId, isRegistered: false },
-        });
-        if (response.ok) {
-          this._messageService.add({
-            severity: 'success',
-            summary: this.translations.events_timeslot_playerRemoveDialog_playerRemoved(),
-            life: 2000,
-          });
-        } else {
-          this._messageService.add({
-            severity: 'error',
-            summary: this.translations.events_timeslot_playerRemoveDialog_error_playerRemoved(),
-            life: 2000,
-          });
-        }
-      },
     });
+    if (!accepted) return;
+
+    const response = await this._eventService.patchPlayerEventRegistrations({
+      eventId,
+      body: { userId: user.id, timeslotId: timeslotId, isRegistered: false },
+    });
+    if (response.ok) {
+      this._toastService.show({
+        severity: 'success',
+        summary: this.translations.events_timeslot_playerRemoveDialog_playerRemoved(),
+        life: 2000,
+      });
+    } else {
+      this._toastService.show({
+        severity: 'error',
+        summary: this.translations.events_timeslot_playerRemoveDialog_error_playerRemoved(),
+        life: 2000,
+      });
+    }
   }
 
   protected addPreconfig() {
@@ -251,24 +249,24 @@ export class EventTimeslotComponent {
     this._store.dispatch(addEventPreconfigAction({ eventId, timeslotId }));
   }
 
-  protected removePreconfig(preconfig: EventInstancePreconfiguration) {
+  protected async removePreconfig(preconfig: EventInstancePreconfiguration) {
     const eventId = this.eventId();
     const timeslotId = this.timeslotId();
     if (isNullish(eventId) || isNullish(timeslotId)) return;
 
-    this._confirmationService.confirm({
+    const accepted = await this._confirmService.confirm({
       header: this.translations.events_deletePreconfigDialog_title(),
       message: this.translations.events_deletePreconfigDialog_text(preconfig),
       acceptLabel: this.translations.shared_delete(),
-      acceptButtonStyleClass: 'p-button-danger',
-      acceptIcon: 'p-button-icon-left i-[mdi--delete]',
+      danger: true,
+      acceptIcon: 'i-[mdi--delete]',
       rejectLabel: this.translations.shared_cancel(),
-      rejectButtonStyleClass: 'p-button-text',
-      accept: () =>
-        this._store.dispatch(
-          removeEventPreconfigAction({ eventId, timeslotId, preconfigId: preconfig.id })
-        ),
     });
+    if (!accepted) return;
+
+    this._store.dispatch(
+      removeEventPreconfigAction({ eventId, timeslotId, preconfigId: preconfig.id })
+    );
   }
 
   protected addPlayerToPreconfig(preconfigId: string, userId: string) {
@@ -286,6 +284,16 @@ export class EventTimeslotComponent {
     );
   }
 
+  protected pickPreconfigPlayer(
+    preconfigId: string,
+    userId: string | null,
+    select: { value: { set(value: null): void } }
+  ) {
+    if (userId === null) return;
+    this.addPlayerToPreconfig(preconfigId, userId);
+    select.value.set(null);
+  }
+
   protected removePlayerFromPreconfig(preconfigId: string, userId: string) {
     const eventId = this.eventId();
     const timeslotId = this.timeslotId();
@@ -301,24 +309,23 @@ export class EventTimeslotComponent {
     );
   }
 
-  protected deleteTimeslot() {
+  protected async deleteTimeslot() {
     const eventId = this.eventId();
     const timeslot = this.timeslot();
     if (isNullish(eventId) || isNullish(timeslot)) return;
 
-    this._confirmationService.confirm({
+    const accepted = await this._confirmService.confirm({
       header: this.translations.events_deleteTimeslotDialog_title(),
       message: this.translations.events_deleteTimeslotDialog_text({
         time: timeToString(timeslot.time, 'minutes'),
       }),
       acceptLabel: this.translations.shared_delete(),
-      acceptButtonStyleClass: 'p-button-danger',
-      acceptIcon: 'p-button-icon-left i-[mdi--delete]',
+      danger: true,
+      acceptIcon: 'i-[mdi--delete]',
       rejectLabel: this.translations.shared_cancel(),
-      rejectButtonStyleClass: 'p-button-text',
-      accept: () => {
-        this._store.dispatch(removeEventTimeslotAction({ eventId, timeslotId: timeslot.id }));
-      },
     });
+    if (!accepted) return;
+
+    this._store.dispatch(removeEventTimeslotAction({ eventId, timeslotId: timeslot.id }));
   }
 }

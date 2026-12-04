@@ -16,7 +16,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { distinctUntilChanged, map, startWith } from 'rxjs';
 
 import { ErrorTextDirective } from '../../directives/error-text.directive';
-import { OnEnterDirective } from '../../directives/on-enter.directive';
 import { AuthService, SignInResult } from '../../services/auth.service';
 import { Logger } from '../../services/logger.service';
 import { TranslateService } from '../../services/translate.service';
@@ -25,7 +24,6 @@ import { TranslateService } from '../../services/translate.service';
   selector: 'app-login',
   imports: [
     ErrorTextDirective,
-    OnEnterDirective,
     ReactiveFormsModule,
     JigButton,
     JigInput,

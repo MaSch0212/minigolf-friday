@@ -1,31 +1,28 @@
 @if (events().length === 0 && isBusy()) {
-  <p-progressSpinner class="m-8" />
+  <jig-spinner class="m-8" [size]="100" />
 } @else {
   <div class="flex h-full w-full max-w-[40rem] flex-col gap-1 pt-4">
     @if (hasFailed()) {
-      <p-messages severity="error">
-        <ng-template pTemplate>
-          <span class="i-[mdi--close-circle-outline] mr-2"></span>
-          <span
-            >{{ translations.events_error_load() }} {{ translations.shared_tryAgainLater() }}</span
-          >
-          <p-button
-            pTooltip="retry"
-            [text]="true"
-            icon="i-[mdi--reload]"
-            (onClick)="loadNextPage()"
-          />
-        </ng-template>
-      </p-messages>
+      <jig-message color="error">
+        <span class="i-[mdi--close-circle-outline] mr-2"></span>
+        <span
+          >{{ translations.events_error_load() }} {{ translations.shared_tryAgainLater() }}</span
+        >
+        <button jigButton kind="text" type="button" jigTooltip="retry" (click)="loadNextPage()">
+          <span class="i-[mdi--reload]"></span>
+        </button>
+      </jig-message>
     }
     @if (events().length > 0 || !hasFailed()) {
-      <p-button
-        data-testid="events-add"
+      <button
+        jigButton
         class="self-end"
-        [label]="translations.shared_add()"
-        icon="i-[mdi--plus]"
-        (onClick)="createDialog.open()"
-      ></p-button>
+        data-testid="events-add"
+        type="button"
+        (click)="createDialog.open()"
+      >
+        <span class="i-[mdi--plus]"></span> {{ translations.shared_add() }}
+      </button>
     }
     @if (events().length > 0) {
       <div class="flex grow flex-col overflow-auto pb-4 pt-3">
@@ -36,7 +33,6 @@
               class="block min-w-0 truncate border-0 border-solid border-surface-d px-4 py-2 leading-8 text-text-color no-underline hover:bg-surface-c"
               [class.border-t-[1px]]="index > 0"
               [routerLink]="[event.id]"
-              pRipple
             >
               {{ event.date | date: 'fullDate' : undefined : locale() }}
               @if (event.staged) {
@@ -49,7 +45,7 @@
           }
         </div>
         @if (isBusy()) {
-          <p-progressSpinner class="m-4 self-center" styleClass="h-16 w-16" strokeWidth="4" />
+          <jig-spinner class="m-4 self-center" [size]="64" />
         }
       </div>
     }

@@ -1,16 +1,13 @@
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { JigButton } from '@awdlab/jig/button';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSpinner } from '@awdlab/jig/spinner';
+import { JigTooltip } from '@awdlab/jig/tooltip';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { MenuModule } from 'primeng/menu';
-import { MessagesModule } from 'primeng/messages';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { RippleModule } from 'primeng/ripple';
-import { TooltipModule } from 'primeng/tooltip';
 
 import { CreateEventDialogComponent } from './create-event-dialog/create-event-dialog.component';
 import { hasActionFailed, isActionBusy } from '../../+state/action-state';
@@ -27,27 +24,23 @@ import { selectSignal } from '../../utils/ngrx.utils';
 @Component({
   selector: 'app-events',
   imports: [
-    ButtonModule,
     CommonModule,
     CreateEventDialogComponent,
-    MenuModule,
-    MessagesModule,
-    ProgressSpinnerModule,
-    RippleModule,
     RouterLink,
-    TooltipModule,
+    JigButton,
+    JigMessage,
+    JigSpinner,
+    JigTooltip,
   ],
   templateUrl: './events.component.html',
   styleUrl: './events.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [DatePipe],
 })
 export class EventsComponent {
   private readonly _store = inject(Store);
   private readonly _router = inject(Router);
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly _translateService = inject(TranslateService);
-  private readonly _datePipe = inject(DatePipe);
 
   protected readonly translations = this._translateService.translations;
   protected readonly locale = this._translateService.language;
@@ -56,16 +49,6 @@ export class EventsComponent {
   protected readonly isBusy = computed(() => isActionBusy(this.actionState()));
   protected readonly hasFailed = computed(() => hasActionFailed(this.actionState()));
   protected readonly events = this._store.selectSignal(eventSelectors.selectAll);
-  protected readonly menuItems = computed(() =>
-    this.events().map(
-      event =>
-        <MenuItem>{
-          label: this._datePipe.transform(event.date, 'fullDate', undefined, this.locale()),
-          id: event.id,
-          routerLink: [event.id],
-        }
-    )
-  );
 
   constructor() {
     keepEventsLoaded();

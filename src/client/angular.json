@@ -79,6 +79,7 @@
             "scripts": [],
             "externalDependencies": ["http", "https", "url", "util", "net"],
             "allowedCommonJsDependencies": [
+              "@iconify/icons-tabler",
               "copy-to-clipboard",
               "tough-cookie",
               "node-fetch",

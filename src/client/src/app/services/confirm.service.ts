@@ -1,13 +1,17 @@
 import { Injectable, signal } from '@angular/core';
 
 export type ConfirmOptions = {
-  header: string;
+  header?: string;
   message: string;
   acceptLabel: string;
-  rejectLabel: string;
+  /** Without it the dialog only offers to accept. */
+  rejectLabel?: string;
+  /** CSS classes of an icon shown next to the message. */
+  icon?: string;
   /** CSS classes of an icon shown on the accept button. */
   acceptIcon?: string;
   danger?: boolean;
+  success?: boolean;
 };
 
 /** Asks a yes/no question in the dialog rendered by `app-confirm-dialog`. */

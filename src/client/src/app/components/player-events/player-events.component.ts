@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { JigButton } from '@awdlab/jig/button';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSpinner } from '@awdlab/jig/spinner';
+import { JigTooltip } from '@awdlab/jig/tooltip';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { MessagesModule } from 'primeng/messages';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { TooltipModule } from 'primeng/tooltip';
+import { Router, RouterLink } from '@angular/router';
 import { map, timer } from 'rxjs';
 
 import { hasActionFailed, isActionBusy } from '../../+state/action-state';
@@ -21,20 +21,14 @@ const dayMillis = 24 * 60 * 60 * 1000;
 
 @Component({
   selector: 'app-player-events',
-  imports: [
-    ButtonModule,
-    CommonModule,
-    MessagesModule,
-    ProgressSpinnerModule,
-    RouterLink,
-    TooltipModule,
-  ],
+  imports: [CommonModule, RouterLink, JigButton, JigMessage, JigSpinner, JigTooltip],
   templateUrl: './player-events.component.html',
   styleUrl: './player-events.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlayerEventsComponent {
   private readonly _translateService = inject(TranslateService);
+  private readonly _router = inject(Router);
 
   protected readonly translations = this._translateService.translations;
   protected readonly locale = this._translateService.language;
@@ -60,6 +54,10 @@ export class PlayerEventsComponent {
 
   constructor() {
     keepPlayerEventsLoaded();
+  }
+
+  protected editEvent(eventId: string) {
+    this._router.navigate(['/manage', 'events', eventId]);
   }
 
   protected getRegisteredTimeslotsCount(event: PlayerEvent) {

@@ -8,24 +8,37 @@
   (openChange)="onOpenChange($event)"
 >
   <ng-template #content>
-    <p class="m-0 whitespace-pre-line">{{ confirmService.options()?.message }}</p>
+    <div class="flex items-center gap-4">
+      @if (confirmService.options()?.icon; as icon) {
+        <span class="shrink-0 text-3xl" [class]="icon"></span>
+      }
+      <p class="m-0 whitespace-pre-line">{{ confirmService.options()?.message }}</p>
+    </div>
   </ng-template>
   <ng-template #footer>
     <div class="flex flex-row flex-wrap-reverse items-center justify-end gap-2">
-      <button
-        jigButton
-        kind="text"
-        type="button"
-        data-testid="confirm-reject"
-        (click)="confirmService.respond(false)"
-      >
-        {{ confirmService.options()?.rejectLabel }}
-      </button>
+      @if (confirmService.options()?.rejectLabel; as rejectLabel) {
+        <button
+          jigButton
+          kind="text"
+          type="button"
+          data-testid="confirm-reject"
+          (click)="confirmService.respond(false)"
+        >
+          {{ rejectLabel }}
+        </button>
+      }
       <button
         jigButton
         type="button"
         data-testid="confirm-accept"
-        [color]="confirmService.options()?.danger ? 'error' : 'primary'"
+        [color]="
+          confirmService.options()?.danger
+            ? 'error'
+            : confirmService.options()?.success
+              ? 'success'
+              : 'primary'
+        "
         (click)="confirmService.respond(true)"
       >
         @if (confirmService.options()?.acceptIcon; as icon) {
