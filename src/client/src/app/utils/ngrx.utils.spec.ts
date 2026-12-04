@@ -1,23 +1,23 @@
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { createReducer, provideState, provideStore } from '@ngrx/store';
-import { MessageService } from 'primeng/api';
 
 import { errorToastEffect, selectSignal } from './ngrx.utils';
 import { ActionState, errorActionState, initialActionState } from '../+state/action-state';
+import { ToastService } from '../services/toast.service';
 import { TranslateService } from '../services/translate.service';
 
 describe('ngrx utils', () => {
-  const add = jest.fn();
+  const show = jest.fn();
 
   beforeEach(() => {
-    add.mockClear();
+    show.mockClear();
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
         provideStore(),
         provideState('test', createReducer({ value: 'stored' })),
-        { provide: MessageService, useValue: { add } },
+        { provide: ToastService, useValue: { show } },
         {
           provide: TranslateService,
           useValue: { translations: { shared_tryAgainLater: () => 'Try again later.' } },
@@ -41,7 +41,7 @@ describe('ngrx utils', () => {
     actionState.set(errorActionState(new Error()));
     TestBed.flushEffects();
 
-    expect(add).toHaveBeenCalledWith(
+    expect(show).toHaveBeenCalledWith(
       expect.objectContaining({
         severity: 'error',
         summary: 'Saving failed',

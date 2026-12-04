@@ -31,6 +31,10 @@
     "@angular/pwa": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@angular/service-worker": "^22.3.0",
+    "@awdlab/jig": "0.0.14",
+    "@awdlab/jig-themes": "0.0.11",
+    "@floating-ui/dom": "^1.8.0",
+    "@iconify/icons-tabler": "^1.2.95",
     "@microsoft/signalr": "^8.0.7",
     "@ngneers/easy-ngrx-distinct-selector": "^22.0.0",
     "@ngneers/signal-translate": "^22.0.1",
@@ -53,6 +57,7 @@
     "@angular-eslint/eslint-plugin": "^18.1.0",
     "@angular-eslint/eslint-plugin-template": "^18.1.0",
     "@angular-eslint/template-parser": "^18.1.0",
+    "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@goast/core": "^0.3.1",
@@ -85,8 +90,7 @@
     "prettier-plugin-tailwindcss": "^0.6.5",
     "run-script-os": "^1.1.6",
     "tailwindcss": "^3.4.6",
-    "typescript": "~6.0.3",
-    "@angular/build": "^22.3.0"
+    "typescript": "~6.0.3"
   },
   "engines": {
     "node": ">=26"

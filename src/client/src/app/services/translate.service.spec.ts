@@ -1,5 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { I18n } from '@awdlab/jig/i18n';
 
 import { TranslateService } from './translate.service';
 import { settle } from '../../testing/state';
@@ -28,6 +29,23 @@ describe('TranslateService', () => {
 
     expect(service.translations.settings_general_title()).toBe(general);
     expect(localStorage.getItem('minigolf-friday-manager-lang')).toBe(language);
+  });
+
+  it('switches jig and the date format with the app language', async () => {
+    const service = TestBed.inject(TranslateService);
+    const i18n = TestBed.inject(I18n);
+
+    service.setLanguage('de');
+    await until(() => i18n.language() === 'de');
+
+    expect(i18n.language()).toBe('de');
+    expect(service.dateFormat()).toBe('dd.MM.yyyy');
+
+    service.setLanguage('en');
+    await until(() => i18n.language() === 'en');
+
+    expect(i18n.language()).toBe('en');
+    expect(service.dateFormat()).toBe('MM/dd/yyyy');
   });
 
   it('names the languages', () => {

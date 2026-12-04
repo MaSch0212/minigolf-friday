@@ -209,6 +209,18 @@ importers:
       '@angular/service-worker':
         specifier: ^22.3.0
         version: 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@awdlab/jig':
+        specifier: 0.0.14
+        version: 0.0.14(059cda4ca2a612ca8c6f13e2fd0d2199)
+      '@awdlab/jig-themes':
+        specifier: 0.0.11
+        version: 0.0.11
+      '@floating-ui/dom':
+        specifier: ^1.8.0
+        version: 1.8.0
+      '@iconify/icons-tabler':
+        specifier: ^1.2.95
+        version: 1.2.95
       '@microsoft/signalr':
         specifier: ^8.0.7
         version: 8.0.29(encoding@0.1.14)
@@ -595,6 +607,30 @@ packages:
     peerDependencies:
       '@angular/core': 22.3.0
       rxjs: ^6.5.3 || ^7.4.0
+
+  '@awdlab/jig-custom-types@0.0.3':
+    resolution: {integrity: sha512-qBn/VDnmKSwauuRQU5avMdWEyCqHdMoqcTDKTPJta4geATSvS/13hbZr4g+O1bXU+g8uic7KPP+22YrmamXivA==}
+
+  '@awdlab/jig-themes@0.0.11':
+    resolution: {integrity: sha512-4V/+dRqdffKzd66ylllByDbKKRNlmSkihcKhhN9nl7ykv/QX5dSu4QUvsjFCuL7KVXKSOFXNNfpqjD2UpMNztg==}
+
+  '@awdlab/jig@0.0.14':
+    resolution: {integrity: sha512-DAdJI2lqt0If/epkJQmVuECu/bCXX79us1Q19lPiBmG1LbLrCBjNpMgRUt50/8TdEloBGaFU6rjFurq4d5jNnA==}
+    peerDependencies:
+      '@angular/common': ^22.2.3
+      '@angular/compiler': ^22.2.3
+      '@angular/core': ^22.2.3
+      '@angular/forms': ^22.2.3
+      '@angular/platform-browser': ^22.2.3
+      '@angular/router': ^22.2.3
+      '@awdlab/jig-themes': ^0.0.11
+      '@floating-ui/dom': ^1.8.0
+      '@iconify/icons-tabler': ^1.0.0
+      '@ngneers/signal-translate': ^22.0.0
+      rxjs: ~7.8.0
+    peerDependenciesMeta:
+      '@iconify/icons-tabler':
+        optional: true
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -1010,6 +1046,15 @@ packages:
     resolution: {integrity: sha512-d9zaMRSTIKDLhctzH12MtXvJKSSUhaHcjV+2Z+GK+EEY7XKpP5yR4x+N3TAcHTcu963nIr+TMcCb4DBCYX1z6Q==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
+  '@floating-ui/core@1.8.0':
+    resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
+
+  '@floating-ui/dom@1.8.0':
+    resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
+
+  '@floating-ui/utils@0.2.12':
+    resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
   '@goast/core@0.3.8':
     resolution: {integrity: sha512-jGGZlgRqC40xM51/tHezcbDGwyNWO9ZEf+XxTuOin+5Cnruhuq4/dCGOaOXVCNZj8E3Hedr0LtIXWW1FRp/mRQ==}
 
@@ -1037,6 +1082,9 @@ packages:
 
   '@iconify-json/mdi@1.2.3':
     resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
+
+  '@iconify/icons-tabler@1.2.95':
+    resolution: {integrity: sha512-m4O1iTXJZasEZJudWHDAhrGnVEsTHmX8G3pk4Ag8IjPwLh77y5a0ek+zU+8xEd0+9APUV7SubK+GVd/WepMbbA==}
 
   '@iconify/tailwind@1.2.0':
     resolution: {integrity: sha512-KgpIHWOTcRYw1XcoUqyNSrmYyfLLqZYu3AmP8zdfLk0F5TqRO8YerhlvlQmGfn7rJXgPeZN569xPAJnJ53zZxA==}
@@ -5568,6 +5616,34 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.9.1
 
+  '@awdlab/jig-custom-types@0.0.3':
+    dependencies:
+      '@iconify/types': 2.0.0
+      tslib: 2.9.1
+
+  '@awdlab/jig-themes@0.0.11':
+    dependencies:
+      '@awdlab/jig-custom-types': 0.0.3
+      tslib: 2.9.1
+
+  '@awdlab/jig@0.0.14(059cda4ca2a612ca8c6f13e2fd0d2199)':
+    dependencies:
+      '@angular/common': 22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/compiler': 22.3.0
+      '@angular/core': 22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/forms': 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@22.3.0(@angular/animations@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/platform-browser': 22.3.0(@angular/animations@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))
+      '@angular/router': 22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@22.3.0(@angular/animations@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@awdlab/jig-custom-types': 0.0.3
+      '@awdlab/jig-themes': 0.0.11
+      '@floating-ui/dom': 1.8.0
+      '@iconify/types': 2.0.0
+      '@ngneers/signal-translate': 22.0.1(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)(zone.js@0.15.1))
+      rxjs: 7.8.2
+      tslib: 2.9.1
+    optionalDependencies:
+      '@iconify/icons-tabler': 1.2.95
+
   '@babel/code-frame@7.29.7':
     dependencies:
       '@babel/helper-validator-identifier': 7.29.7
@@ -5968,6 +6044,17 @@ snapshots:
 
   '@eslint/js@8.57.1': {}
 
+  '@floating-ui/core@1.8.0':
+    dependencies:
+      '@floating-ui/utils': 0.2.12
+
+  '@floating-ui/dom@1.8.0':
+    dependencies:
+      '@floating-ui/core': 1.8.0
+      '@floating-ui/utils': 0.2.12
+
+  '@floating-ui/utils@0.2.12': {}
+
   '@goast/core@0.3.8(encoding@0.1.14)':
     dependencies:
       fs-extra: 11.4.1
@@ -6007,6 +6094,10 @@ snapshots:
       '@iconify/types': 2.0.0
 
   '@iconify-json/mdi@1.2.3':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify/icons-tabler@1.2.95':
     dependencies:
       '@iconify/types': 2.0.0
 

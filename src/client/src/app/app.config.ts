@@ -14,6 +14,9 @@ import {
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { provideJigControls } from '@awdlab/jig/api/ng';
+import { withDefaultIcons } from '@awdlab/jig/default-icons';
+import { withToasts } from '@awdlab/jig/toast';
 import { provideRouterStore, routerReducer } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
@@ -32,11 +35,22 @@ import { AuthService } from './services/auth.service';
 import { ThemeService } from './services/theme.service';
 import { UpdateService } from './services/update.service';
 import { WebPushService } from './services/web-push.service';
+import { appTheme } from './theme';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideRouter(routes),
+    provideJigControls(
+      {
+        theme: { preset: appTheme },
+        defaults: { inputField: { showRequiredMarker: true } },
+        // The translate service owns <html lang>.
+        syncDocumentLang: false,
+      },
+      withDefaultIcons(),
+      withToasts()
+    ),
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideApi({ rootUrl: '' }),
     provideStore({

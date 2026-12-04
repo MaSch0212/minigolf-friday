@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
-import { ConfirmationService, MessageService, PrimeNGConfig } from 'primeng/api';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { ToastModule } from 'primeng/toast';
 
+import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { FooterComponent } from './footer/footer.component';
 import { MenuComponent } from './menu/menu.component';
 import { NotificationPromptDialogComponent } from './notification-prompt-dialog/notification-prompt-dialog.component';
@@ -15,14 +13,12 @@ import { WebPushService } from '../../services/web-push.service';
 @Component({
   selector: 'app-root',
   imports: [
-    ConfirmDialogModule,
+    ConfirmDialogComponent,
     FooterComponent,
     MenuComponent,
     NotificationPromptDialogComponent,
     RouterOutlet,
-    ToastModule,
   ],
-  providers: [ConfirmationService, MessageService],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,9 +35,6 @@ export class AppComponent {
   protected version = environment.version;
 
   constructor() {
-    const primengConfig = inject(PrimeNGConfig);
-    primengConfig.ripple = true;
-
     this._webPushService.onPromptNotification
       .pipe(takeUntilDestroyed())
       .subscribe(() => this._notificationPromptDialog().open());
