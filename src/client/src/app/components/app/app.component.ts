@@ -1,40 +1,38 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
-import { ConfirmationService, MessageService, PrimeNGConfig } from 'primeng/api';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { ToastModule } from 'primeng/toast';
+import { ChangeDetectionStrategy, Component, inject, viewChild } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { RouterOutlet } from "@angular/router";
+import { ConfirmationService, MessageService, PrimeNGConfig } from "primeng/api";
+import { ConfirmDialogModule } from "primeng/confirmdialog";
+import { ToastModule } from "primeng/toast";
 
-import { FooterComponent } from './footer/footer.component';
-import { MenuComponent } from './menu/menu.component';
-import { NotificationPromptDialogComponent } from './notification-prompt-dialog/notification-prompt-dialog.component';
-import { environment } from '../../environments/environment';
-import { AuthService } from '../../services/auth.service';
-import { WebPushService } from '../../services/web-push.service';
+import { FooterComponent } from "./footer/footer.component";
+import { MenuComponent } from "./menu/menu.component";
+import { NotificationPromptDialogComponent } from "./notification-prompt-dialog/notification-prompt-dialog.component";
+import { environment } from "../../environments/environment";
+import { AuthService } from "../../services/auth.service";
+import { WebPushService } from "../../services/web-push.service";
 
 @Component({
-    selector: 'app-root',
-    imports: [
-        CommonModule,
-        ConfirmDialogModule,
-        FooterComponent,
-        MenuComponent,
-        NotificationPromptDialogComponent,
-        RouterOutlet,
-        ToastModule,
-    ],
-    providers: [ConfirmationService, MessageService],
-    templateUrl: './app.component.html',
-    styleUrl: './app.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: "app-root",
+  imports: [
+    ConfirmDialogModule,
+    FooterComponent,
+    MenuComponent,
+    NotificationPromptDialogComponent,
+    RouterOutlet,
+    ToastModule,
+  ],
+  providers: [ConfirmationService, MessageService],
+  templateUrl: "./app.component.html",
+  styleUrl: "./app.component.scss",
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
   private readonly _authService = inject(AuthService);
   private readonly _webPushService = inject(WebPushService);
 
   private readonly _notificationPromptDialog = viewChild.required(
-    NotificationPromptDialogComponent
+    NotificationPromptDialogComponent,
   );
 
   protected isLoggedIn = this._authService.isAuthorized;

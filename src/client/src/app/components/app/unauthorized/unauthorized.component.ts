@@ -1,10 +1,9 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 
 @Component({
-    selector: 'app-unauthorized',
-    imports: [CommonModule],
-    templateUrl: './unauthorized.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: "app-unauthorized",
+  imports: [],
+  templateUrl: "./unauthorized.component.html",
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UnauthorizedComponent {}

@@ -1,29 +1,27 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { AutoFocusModule } from 'primeng/autofocus';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
+import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
+import { AutoFocusModule } from "primeng/autofocus";
+import { ButtonModule } from "primeng/button";
+import { DialogModule } from "primeng/dialog";
+import { InputTextModule } from "primeng/inputtext";
+import { InputTextareaModule } from "primeng/inputtextarea";
 
-import { NotificationsService } from '../../../api/services';
-import { User } from '../../../models/parsed-models';
-import { TranslateService } from '../../../services/translate.service';
+import { NotificationsService } from "../../../api/services";
+import { User } from "../../../models/parsed-models";
+import { TranslateService } from "../../../services/translate.service";
 
 @Component({
-    selector: 'app-user-push-dialog',
-    imports: [
-        AutoFocusModule,
-        ButtonModule,
-        CommonModule,
-        DialogModule,
-        InputTextModule,
-        InputTextareaModule,
-        ReactiveFormsModule,
-    ],
-    templateUrl: './user-push-dialog.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: "app-user-push-dialog",
+  imports: [
+    AutoFocusModule,
+    ButtonModule,
+    DialogModule,
+    InputTextModule,
+    InputTextareaModule,
+    ReactiveFormsModule,
+  ],
+  templateUrl: "./user-push-dialog.component.html",
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserPushDialogComponent {
   protected readonly translations = inject(TranslateService).translations;
@@ -36,8 +34,8 @@ export class UserPushDialogComponent {
   protected readonly isLoading = signal(false);
   protected readonly user = signal<User | undefined>(undefined);
   protected readonly form = this._formBuilder.group({
-    title: this._formBuilder.control(''),
-    body: this._formBuilder.control(''),
+    title: this._formBuilder.control(""),
+    body: this._formBuilder.control(""),
   });
 
   public open(user: User): void {

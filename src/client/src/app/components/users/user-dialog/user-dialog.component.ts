@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,26 +6,26 @@ import {
   inject,
   signal,
   viewChild,
-} from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Actions, ofType } from '@ngrx/effects';
-import { Store } from '@ngrx/store';
-import copyToClipboard from 'copy-to-clipboard';
-import { Draft } from 'immer';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { DialogModule } from 'primeng/dialog';
-import { FloatLabelModule } from 'primeng/floatlabel';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { ListboxModule } from 'primeng/listbox';
-import { MessagesModule } from 'primeng/messages';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
+} from "@angular/core";
+import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
+import { Actions, ofType } from "@ngrx/effects";
+import { Store } from "@ngrx/store";
+import copyToClipboard from "copy-to-clipboard";
+import { Draft } from "immer";
+import { MessageService } from "primeng/api";
+import { ButtonModule } from "primeng/button";
+import { CheckboxModule } from "primeng/checkbox";
+import { DialogModule } from "primeng/dialog";
+import { FloatLabelModule } from "primeng/floatlabel";
+import { IconFieldModule } from "primeng/iconfield";
+import { InputIconModule } from "primeng/inputicon";
+import { InputTextModule } from "primeng/inputtext";
+import { ListboxModule } from "primeng/listbox";
+import { MessagesModule } from "primeng/messages";
+import { OverlayPanelModule } from "primeng/overlaypanel";
 
-import { hasActionFailed, isActionBusy } from '../../../+state/action-state';
+import { hasActionFailed, isActionBusy } from "../../../+state/action-state";
 import {
   addUserAction,
   loadUserLoginTokenAction,
@@ -34,35 +33,34 @@ import {
   selectUsersActionState,
   updateUserAction,
   userSelectors,
-} from '../../../+state/users';
-import { User } from '../../../models/parsed-models';
-import { TranslateService } from '../../../services/translate.service';
-import { areArraysEqual } from '../../../utils/array.utils';
-import { notNullish } from '../../../utils/common.utils';
-import { selectSignal } from '../../../utils/ngrx.utils';
-import { UserItemComponent } from '../user-item/user-item.component';
-import { UserWelcomeDialogComponent } from '../user-welcome-dialog/user-welcome-dialog.component';
+} from "../../../+state/users";
+import { User } from "../../../models/parsed-models";
+import { TranslateService } from "../../../services/translate.service";
+import { areArraysEqual } from "../../../utils/array.utils";
+import { notNullish } from "../../../utils/common.utils";
+import { selectSignal } from "../../../utils/ngrx.utils";
+import { UserItemComponent } from "../user-item/user-item.component";
+import { UserWelcomeDialogComponent } from "../user-welcome-dialog/user-welcome-dialog.component";
 
 @Component({
-    selector: 'app-user-dialog',
-    imports: [
-        ButtonModule,
-        CheckboxModule,
-        CommonModule,
-        DialogModule,
-        FloatLabelModule,
-        IconFieldModule,
-        InputIconModule,
-        InputTextModule,
-        ListboxModule,
-        MessagesModule,
-        OverlayPanelModule,
-        ReactiveFormsModule,
-        UserItemComponent,
-        UserWelcomeDialogComponent,
-    ],
-    templateUrl: './user-dialog.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: "app-user-dialog",
+  imports: [
+    ButtonModule,
+    CheckboxModule,
+    DialogModule,
+    FloatLabelModule,
+    IconFieldModule,
+    InputIconModule,
+    InputTextModule,
+    ListboxModule,
+    MessagesModule,
+    OverlayPanelModule,
+    ReactiveFormsModule,
+    UserItemComponent,
+    UserWelcomeDialogComponent,
+  ],
+  templateUrl: "./user-dialog.component.html",
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserDialogComponent {
   private readonly _formBuilder = inject(FormBuilder);
@@ -75,7 +73,7 @@ export class UserDialogComponent {
 
   protected readonly form = this._formBuilder.group({
     id: new FormControl<string | null>(null),
-    alias: new FormControl<string>('', { nonNullable: true, validators: [Validators.required] }),
+    alias: new FormControl<string>("", { nonNullable: true, validators: [Validators.required] }),
     isPlayer: new FormControl<boolean>(true, { nonNullable: true }),
     isAdmin: new FormControl<boolean>(false, { nonNullable: true }),
     isDeveloper: new FormControl<boolean>(false, { nonNullable: true }),
@@ -89,16 +87,16 @@ export class UserDialogComponent {
   protected readonly visible = signal(false);
 
   private readonly _actionState = selectSignal(
-    computed(() => selectUsersActionState(this.userToUpdate() ? 'update' : 'add'))
+    computed(() => selectUsersActionState(this.userToUpdate() ? "update" : "add")),
   );
   protected readonly isLoading = computed(() => isActionBusy(this._actionState()));
   protected readonly hasFailed = computed(() => hasActionFailed(this._actionState()));
 
-  private readonly _tokenActionState = selectSignal(selectUsersActionState('loadLoginToken'));
+  private readonly _tokenActionState = selectSignal(selectUsersActionState("loadLoginToken"));
   protected readonly isTokenLoading = computed(() => isActionBusy(this._tokenActionState()));
   protected readonly tokenVisible = signal(false);
   protected readonly loginToken = selectSignal(
-    computed(() => selectUserLoginToken(this.userToUpdate()?.id))
+    computed(() => selectUserLoginToken(this.userToUpdate()?.id)),
   );
 
   protected readonly formValue = toSignal(this.form.valueChanges, {
@@ -115,8 +113,8 @@ export class UserDialogComponent {
   protected readonly preferUsers = computed(() => this.getUsersByIds(this.prefer()));
   protected readonly unassignedUsers = computed(() =>
     Object.values(this._allUsers()).filter(
-      (x): x is User => !!x && !this.avoid().includes(x.id) && !this.prefer().includes(x.id)
-    )
+      (x): x is User => !!x && !this.avoid().includes(x.id) && !this.prefer().includes(x.id),
+    ),
   );
 
   protected trackByUserId = (_: number, user: User) => user.id;
@@ -141,7 +139,7 @@ export class UserDialogComponent {
           this.tokenVisible.set(false);
         }
       },
-      { allowSignalWrites: true }
+      { allowSignalWrites: true },
     );
 
     effect(
@@ -152,7 +150,7 @@ export class UserDialogComponent {
           this.form.enable();
         }
       },
-      { allowSignalWrites: true }
+      { allowSignalWrites: true },
     );
   }
 
@@ -162,16 +160,16 @@ export class UserDialogComponent {
       user
         ? {
             id: user.id ?? null,
-            alias: user.alias ?? '',
-            isPlayer: user.roles.includes('player') ?? false,
-            isAdmin: user.roles.includes('admin') ?? false,
-            isDeveloper: user.roles.includes('developer') ?? false,
+            alias: user.alias ?? "",
+            isPlayer: user.roles.includes("player") ?? false,
+            isAdmin: user.roles.includes("admin") ?? false,
+            isDeveloper: user.roles.includes("developer") ?? false,
             preferences: {
               avoid: user.playerPreferences.avoid ?? [],
               prefer: user.playerPreferences.prefer ?? [],
             },
           }
-        : undefined
+        : undefined,
     );
     this.visible.set(true);
   }
@@ -188,7 +186,7 @@ export class UserDialogComponent {
 
   protected onRemoveAvoid(user: User) {
     this.form.controls.preferences.controls.avoid.setValue(
-      this.avoid().filter(id => id !== user.id)
+      this.avoid().filter((id) => id !== user.id),
     );
   }
 
@@ -198,7 +196,7 @@ export class UserDialogComponent {
 
   protected onRemovePrefer(user: User) {
     this.form.controls.preferences.controls.prefer.setValue(
-      this.prefer().filter(id => id !== user.id)
+      this.prefer().filter((id) => id !== user.id),
     );
   }
 
@@ -218,7 +216,7 @@ export class UserDialogComponent {
     if (token) {
       copyToClipboard(token, { message: this.translations.shared_copyToClipboard() });
       this._messageService.add({
-        severity: 'success',
+        severity: "success",
         summary: this.translations.users_dialog_loginTokenCopied(),
         life: 2000,
       });
@@ -228,11 +226,11 @@ export class UserDialogComponent {
   protected submit() {
     if (
       Object.values(this._allUsers()).some(
-        x => x?.id !== this.userToUpdate()?.id && x?.alias === this.form.value.alias
+        (x) => x?.id !== this.userToUpdate()?.id && x?.alias === this.form.value.alias,
       )
     ) {
       this._messageService.add({
-        severity: 'error',
+        severity: "error",
         summary: this.translations.users_dialog_error_exists({
           user: this.form.value.alias,
         }),
@@ -246,8 +244,8 @@ export class UserDialogComponent {
       return;
     }
 
-    const user: Draft<Omit<User, 'id' | 'loginToken'>> = {
-      alias: this.form.value.alias ?? '',
+    const user: Draft<Omit<User, "id" | "loginToken">> = {
+      alias: this.form.value.alias ?? "",
       roles: [],
       playerPreferences: {
         avoid: this.form.value.preferences?.avoid ?? [],
@@ -256,13 +254,13 @@ export class UserDialogComponent {
     };
 
     if (this.form.value.isPlayer) {
-      user.roles.push('player');
+      user.roles.push("player");
     }
     if (this.form.value.isAdmin) {
-      user.roles.push('admin');
+      user.roles.push("admin");
     }
     if (this.form.value.isDeveloper) {
-      user.roles.push('developer');
+      user.roles.push("developer");
     }
 
     const userToUpdate = this.userToUpdate();
@@ -271,7 +269,7 @@ export class UserDialogComponent {
         updateUserAction({
           id: userToUpdate.id,
           ...user,
-        })
+        }),
       );
     } else {
       this._store.dispatch(addUserAction(user));
@@ -294,6 +292,6 @@ export class UserDialogComponent {
   }
 
   private getUsersByIds(ids: string[]) {
-    return ids.map(id => this._allUsers()[id]).filter(notNullish);
+    return ids.map((id) => this._allUsers()[id]).filter(notNullish);
   }
 }

@@ -1,47 +1,45 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
-import { Actions, ofType } from '@ngrx/effects';
-import { Store } from '@ngrx/store';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessagesModule } from 'primeng/messages';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { FormsModule } from "@angular/forms";
+import { Actions, ofType } from "@ngrx/effects";
+import { Store } from "@ngrx/store";
+import { ConfirmationService, MessageService } from "primeng/api";
+import { ButtonModule } from "primeng/button";
+import { InputTextModule } from "primeng/inputtext";
+import { MessagesModule } from "primeng/messages";
+import { ProgressSpinnerModule } from "primeng/progressspinner";
 
-import { MapDialogComponent } from './map-dialog/map-dialog.component';
-import { MapItemComponent } from './map-item/map-item.component';
-import { hasActionFailed, isActionBusy } from '../../+state/action-state';
-import { mapSelectors, removeMapAction, selectMapsActionState } from '../../+state/maps';
-import { keepMapsLoaded } from '../../+state/maps/maps.utils';
-import { MinigolfMap } from '../../models/parsed-models';
-import { TranslateService } from '../../services/translate.service';
-import { notNullish } from '../../utils/common.utils';
-import { selectSignal } from '../../utils/ngrx.utils';
+import { MapDialogComponent } from "./map-dialog/map-dialog.component";
+import { MapItemComponent } from "./map-item/map-item.component";
+import { hasActionFailed, isActionBusy } from "../../+state/action-state";
+import { mapSelectors, removeMapAction, selectMapsActionState } from "../../+state/maps";
+import { keepMapsLoaded } from "../../+state/maps/maps.utils";
+import { MinigolfMap } from "../../models/parsed-models";
+import { TranslateService } from "../../services/translate.service";
+import { notNullish } from "../../utils/common.utils";
+import { selectSignal } from "../../utils/ngrx.utils";
 
 function mapMatchesFilter(
   map: MinigolfMap | undefined,
-  lowerCaseFilter: string
+  lowerCaseFilter: string,
 ): map is MinigolfMap {
   return !!(map && map.name.toLowerCase().includes(lowerCaseFilter));
 }
 
 @Component({
-    selector: 'app-maps',
-    imports: [
-        ButtonModule,
-        CommonModule,
-        FormsModule,
-        InputTextModule,
-        MapDialogComponent,
-        MapItemComponent,
-        MessagesModule,
-        ProgressSpinnerModule,
-    ],
-    templateUrl: './maps.component.html',
-    styleUrl: './maps.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: "app-maps",
+  imports: [
+    ButtonModule,
+    FormsModule,
+    InputTextModule,
+    MapDialogComponent,
+    MapItemComponent,
+    MessagesModule,
+    ProgressSpinnerModule,
+  ],
+  templateUrl: "./maps.component.html",
+  styleUrl: "./maps.component.scss",
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MapsComponent {
   private readonly _store = inject(Store);
@@ -49,10 +47,10 @@ export class MapsComponent {
   private readonly _confirmationService = inject(ConfirmationService);
   private readonly _messageService = inject(MessageService);
 
-  private readonly _actionState = selectSignal(selectMapsActionState('load'));
+  private readonly _actionState = selectSignal(selectMapsActionState("load"));
 
   protected readonly translations = inject(TranslateService).translations;
-  protected readonly filter = signal('');
+  protected readonly filter = signal("");
   protected readonly maps = computed(() => this.filterMaps(this._allMaps(), this.filter()));
   protected readonly isLoading = computed(() => isActionBusy(this._actionState()));
   protected readonly hasFailed = computed(() => hasActionFailed(this._actionState()));
@@ -65,8 +63,8 @@ export class MapsComponent {
       .pipe(ofType(removeMapAction.error), takeUntilDestroyed())
       .subscribe(({ props: { mapId } }) =>
         this.onMapDeletionFailed(
-          this.maps().find(({ id }) => id === mapId) ?? { id: mapId, name: '' }
-        )
+          this.maps().find(({ id }) => id === mapId) ?? { id: mapId, name: "" },
+        ),
       );
   }
 
@@ -75,10 +73,10 @@ export class MapsComponent {
       header: this.translations.maps_deleteDialog_title(),
       message: this.translations.maps_deleteDialog_text(map),
       acceptLabel: this.translations.shared_delete(),
-      acceptButtonStyleClass: 'p-button-danger',
-      acceptIcon: 'p-button-icon-left i-[mdi--delete]',
+      acceptButtonStyleClass: "p-button-danger",
+      acceptIcon: "p-button-icon-left i-[mdi--delete]",
       rejectLabel: this.translations.shared_cancel(),
-      rejectButtonStyleClass: 'p-button-text',
+      rejectButtonStyleClass: "p-button-text",
       accept: () => this._store.dispatch(removeMapAction({ mapId: map.id })),
     });
   }
@@ -93,7 +91,7 @@ export class MapsComponent {
 
   private onMapDeletionFailed(map: MinigolfMap) {
     this._messageService.add({
-      severity: 'error',
+      severity: "error",
       summary: this.translations.maps_error_delete(),
       detail: this.translations.shared_tryAgainLater(map),
       life: 2000,
