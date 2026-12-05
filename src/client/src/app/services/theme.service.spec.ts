@@ -12,8 +12,8 @@ describe('ThemeService', () => {
     link = document.createElement('link');
     link.id = 'app-theme';
     document.head.appendChild(link);
-    window.matchMedia = () =>
-      ({ matches: false, addListener() {}, removeListener() {} }) as unknown as MediaQueryList;
+    // Stubbed, not assigned: spec files share a window, and what stays on it reaches the next one.
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addListener() {}, removeListener() {} }));
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
@@ -29,7 +29,10 @@ describe('ThemeService', () => {
       ],
     });
   });
-  afterEach(() => link.remove());
+  afterEach(() => {
+    link.remove();
+    vi.unstubAllGlobals();
+  });
 
   it('follows the system theme by default', () => {
     const service = TestBed.inject(ThemeService);
