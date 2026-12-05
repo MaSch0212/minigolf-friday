@@ -20,7 +20,7 @@
         data-testid="admin-menu-toggle"
         type="button"
         [attr.aria-label]="translations.nav_menu()"
-        (click)="navMenu.toggle()"
+        (click)="navMenu.open.set(!navMenu.open())"
       >
         <span class="i-[mdi--menu]"></span>
       </button>

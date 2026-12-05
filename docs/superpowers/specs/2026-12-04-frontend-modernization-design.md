@@ -158,6 +158,7 @@ Found with jig 0.0.14 / jig-themes 0.0.11 / jig-playwright 0.0.9, each with the 
 
 | Gap | Workaround |
 |---|---|
+| `toggle()` of a popover `jig-menu` never opens it | the menu button sets the menu's `open` model |
 | Calendar keeps the previous date while its input is only partly filled | `app-date-field` sets the control to `null`; it reads the calendar's private mask |
 | A day picked in the calendar carries the current seconds | the event form drops seconds from the deadline |
 | No calendar popup on touch devices; its icon does nothing there | `app-date-field` opens the calendar in a dialog and hides the icon |
