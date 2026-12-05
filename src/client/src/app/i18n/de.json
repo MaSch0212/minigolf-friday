@@ -81,6 +81,7 @@
     "groups": "Gruppen",
     "buildGroups": "Gruppen bilden",
     "editGroups": "Gruppen bearbeiten",
+    "groupsNotEditableByBuiltInAdmin": "Der eingebaute Admin kann keine Gruppen bearbeiten. Melde dich mit einem Benutzer an, der die Administrator-Rolle hat.",
     "rebuildGroups": "Gruppen neu bilden",
     "commit": "Event freigeben",
     "staged": "vorbereitet",

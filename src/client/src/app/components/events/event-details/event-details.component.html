@@ -215,7 +215,7 @@
                 data-testid="groups-edit"
                 type="button"
                 [jigTooltip]="translations.events_editGroups()"
-                [disabled]="isBuildBusy()"
+                [disabled]="isBuildBusy() || isBuiltInAdmin()"
                 (click)="instancesDialog.open(event)"
               >
                 <span class="i-[mdi--pencil]"></span>
@@ -223,6 +223,12 @@
             }
           </jig-button-group>
         </div>
+        @if (hasInstances() && isBuiltInAdmin()) {
+          <jig-message color="info" data-testid="groups-built-in-admin">
+            <span class="mr-2 i-[mdi--information-outline]"></span>
+            <span>{{ translations.events_groupsNotEditableByBuiltInAdmin() }}</span>
+          </jig-message>
+        }
         @if (event.userIdEditingInstances) {
           <div
             class="self-end rounded-full bg-primary px-2 text-center font-bold text-primary-text"

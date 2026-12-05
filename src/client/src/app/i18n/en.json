@@ -81,6 +81,7 @@
     "groups": "Groups",
     "buildGroups": "Build groups",
     "editGroups": "Edit groups",
+    "groupsNotEditableByBuiltInAdmin": "The built-in admin cannot edit groups. Sign in with a user that has the administrator role.",
     "rebuildGroups": "Rebuild groups",
     "commit": "commit event",
     "staged": "staged",

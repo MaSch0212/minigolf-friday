@@ -25,6 +25,7 @@ import { keepEventLoaded } from '../../../+state/events/events.utils';
 import { mapSelectors } from '../../../+state/maps';
 import { keepMapsLoaded } from '../../../+state/maps/maps.utils';
 import { keepUsersLoaded, userSelectors } from '../../../+state/users';
+import { AuthService } from '../../../services/auth.service';
 import { ConfirmService } from '../../../services/confirm.service';
 import { TranslateService } from '../../../services/translate.service';
 import { ifTruthy } from '../../../utils/common.utils';
@@ -57,6 +58,7 @@ export class EventDetailsComponent {
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly _translateService = inject(TranslateService);
   private readonly _confirmService = inject(ConfirmService);
+  private readonly _authService = inject(AuthService);
 
   protected readonly translations = this._translateService.translations;
   protected readonly locale = this._translateService.language;
@@ -93,6 +95,9 @@ export class EventDetailsComponent {
         ?.timeslots.filter(x => x.instances.length > 0)
         .some(x => x.mapId === null || x.mapId === undefined)
   );
+
+  // The built-in admin is no user, so the server cannot store it as the editor of the groups.
+  protected readonly isBuiltInAdmin = computed(() => this._authService.user()?.id === 'admin');
 
   protected readonly canBuildInstances = computed(() =>
     ifTruthy(this.event(), event => event.registrationDeadline.getTime() < this.now(), false)

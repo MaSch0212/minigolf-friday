@@ -13,6 +13,7 @@ export class EventDetailsPage {
   public readonly info: Locator;
   public readonly timeslots: Locator;
   public readonly groups: Locator;
+  public readonly builtInAdminHint: Locator;
   public readonly commit: ButtonHarness;
   public readonly start: ButtonHarness;
   public readonly addTimeslot: ButtonHarness;
@@ -31,6 +32,7 @@ export class EventDetailsPage {
     this.info = page.getByTestId('event-info');
     this.timeslots = page.getByTestId('event-timeslot');
     this.groups = page.getByTestId('event-group');
+    this.builtInAdminHint = page.getByTestId('groups-built-in-admin');
     this.commit = button('event-commit');
     this.start = button('event-start');
     this.addTimeslot = button('timeslot-add');
