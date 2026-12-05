@@ -1,5 +1,6 @@
 import { stubLookups } from '../fixtures/admin';
 import { aTimeslot, anEvent } from '../fixtures/data';
+import { ISLAND_HEIGHT, simulateTopCutout } from '../fixtures/safe-area';
 import { expect, test } from '../fixtures/test';
 import { EventDetailsPage } from '../pages/event-details.page';
 import { EventTimeslotPage } from '../pages/event-timeslot.page';
@@ -12,7 +13,12 @@ test.beforeEach(async ({ api, signIn }) => {
   api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event }));
 });
 
-test('opens a timeslot, changes its players and deletes it', async ({ page, api, realtime }) => {
+test('opens a timeslot, changes its players and deletes it', async ({
+  page,
+  api,
+  realtime,
+  browserName,
+}) => {
   api.events.stubPatchPlayerEventRegistrations(respondWith => respondWith(200));
   api.eventAdministration.stubDeleteEventTimeslot(respondWith => respondWith(200));
   const details = new EventDetailsPage(page);
@@ -27,11 +33,16 @@ test('opens a timeslot, changes its players and deletes it', async ({ page, api,
   });
 
   await test.step('adds and removes a registered player', async () => {
+    if (browserName === 'chromium') await simulateTopCutout(page);
     const change = { eventId: 'friday', eventTimeslotId: 'slot18', userId: 'carol' };
 
     await timeslot.addRegisteredPlayer.click();
     await timeslot.registeredPlayerOptions.clickItemByText('Carol');
-    await timeslot.toasts.getToastByIndex().expectContent('Player has been added');
+    const toast = timeslot.toasts.getToastByIndex();
+    await toast.expectContent('Player has been added');
+    if (browserName === 'chromium') {
+      expect((await toast.locator.boundingBox())?.y).toBeGreaterThan(ISLAND_HEIGHT);
+    }
     await realtime.send('playerEventTimeslotRegistrationChanged', {
       ...change,
       isRegistered: true,

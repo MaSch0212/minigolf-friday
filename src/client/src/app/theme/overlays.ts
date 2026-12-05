@@ -37,6 +37,10 @@ export const appToast = createThemePart({
       ${c('host')} {
         border: 0;
         padding: 0;
+        /* The host is above the page, so the page's padding for notches does not reach it. */
+        top: calc(${v('size.padding.lg')} + env(safe-area-inset-top));
+        inset-inline-end: calc(${v('size.padding.lg')} + env(safe-area-inset-right));
+        margin-inline-start: calc(${v('size.padding.lg')} + env(safe-area-inset-left));
       }
 
       ${c('root')} {
