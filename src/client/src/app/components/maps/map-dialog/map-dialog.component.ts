@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,12 +8,12 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessagesModule } from 'primeng/messages';
 
 import { isActionBusy } from '../../../+state/action-state';
 import { addMapAction, selectMapsActionState, updateMapAction } from '../../../+state/maps';
@@ -24,15 +23,7 @@ import { selectSignal } from '../../../utils/ngrx.utils';
 
 @Component({
   selector: 'app-map-dialog',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CommonModule,
-    DialogModule,
-    InputTextModule,
-    MessagesModule,
-    ReactiveFormsModule,
-  ],
+  imports: [JigButton, JigDialog, JigInput, JigInputField, ReactiveFormsModule],
   templateUrl: './map-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -64,16 +55,13 @@ export class MapDialogComponent {
       .pipe(ofType(addMapAction.success, updateMapAction.success), takeUntilDestroyed())
       .subscribe(() => this.close());
 
-    effect(
-      () => {
-        if (this.isLoading()) {
-          this.form.disable();
-        } else {
-          this.form.enable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.isLoading()) {
+        this.form.disable();
+      } else {
+        this.form.enable();
+      }
+    });
   }
 
   public open(map?: MinigolfMap) {

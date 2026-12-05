@@ -1,75 +1,76 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col">
-  <div class="absolute right-4 z-50 mt-4 rounded-2xl bg-primary opacity-75">
-    @if (hasFailed() || isBusy() || event()) {
-      @if (user()?.roles?.includes('admin') && event()) {
-        <p-button
-          [pTooltip]="translations.shared_edit()"
-          [text]="true"
-          [rounded]="true"
-          icon="i-[mdi--pencil] bg-primary-text"
-          [routerLink]="['/manage', 'events', event()?.id]"
-        />
-      }
-    }
-  </div>
-
   @if (isBusy()) {
-    <p-progressSpinner class="m-8 self-center" />
+    <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
-    <p-messages severity="error">
-      <ng-template pTemplate>
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
-        <span
-          >{{ translations.playerEvents_error_loadOne() }}
-          {{ translations.shared_tryAgainLater() }}</span
-        >
-      </ng-template>
-    </p-messages>
+    <jig-message color="error">
+      <span class="mr-2 i-[mdi--close-circle-outline]"></span>
+      <span
+        >{{ translations.playerEvents_error_loadOne() }}
+        {{ translations.shared_tryAgainLater() }}</span
+      >
+    </jig-message>
   } @else {
     <div class="flex flex-col gap-2 overflow-auto py-4">
       @if (event(); as event) {
-        <p-card>
-          <div class="xs:grid-cols-2 xs:gap-2 grid grid-cols-1 gap-0">
+        <section class="app-card relative" data-testid="player-event-info">
+          @if (user()?.roles?.includes('admin')) {
+            <a
+              jigButton
+              kind="text"
+              class="app-icon-button absolute top-2 right-2"
+              data-testid="player-event-edit"
+              [attr.aria-label]="translations.shared_edit()"
+              [jigTooltip]="translations.shared_edit()"
+              [routerLink]="['/manage', 'events', event.id]"
+            >
+              <span class="text-lg i-[mdi--pencil]"></span>
+            </a>
+          }
+          <div class="grid grid-cols-1 gap-0 xs:grid-cols-2 xs:gap-2">
             <div class="rounded-md">
-              <p class="xs:text-right m-0 text-left font-semibold">
+              <p class="m-0 text-left font-semibold xs:text-right">
                 {{ translations.events_date() }}:
               </p>
             </div>
-            <div class="xs:pl-0 rounded-md pl-4">
+            <div class="rounded-md pl-4 xs:pl-0">
               <p class="m-0">
                 {{ event.date | date: 'mediumDate' : undefined : locale() }}
               </p>
             </div>
-            <div class="xs:pt-0 rounded-md pt-2">
-              <p class="xs:text-right m-0 text-left font-semibold">
+            <div class="rounded-md pt-2 xs:pt-0">
+              <p class="m-0 text-left font-semibold xs:text-right">
                 {{ translations.events_registrationDeadline() }}:
               </p>
             </div>
-            <div class="xs:pl-0 rounded-md pl-4">
+            <div class="rounded-md pl-4 xs:pl-0">
               <p class="m-0">
                 {{ event.registrationDeadline | date: 'medium' : undefined : locale() }}
               </p>
             </div>
-            <div class="xs:pt-0 rounded-md pt-2">
-              <p class="xs:text-right m-0 text-left font-semibold">Facebook Event:</p>
-            </div>
-            <div class="xs:pl-0 rounded-md pl-4">
-              <p-button
-                icon="i-[mdi--facebook] text-xl"
-                (onClick)="openExternalUri()"
-                [label]="translations.shared_open()"
-              ></p-button>
-            </div>
+            @if (event.externalUri) {
+              <div class="rounded-md pt-2 xs:self-center xs:pt-0">
+                <p class="m-0 text-left font-semibold xs:text-right">Facebook Event:</p>
+              </div>
+              <div class="rounded-md pl-4 xs:pl-0">
+                <button
+                  jigButton
+                  data-testid="player-event-external"
+                  type="button"
+                  (click)="openExternalUri()"
+                >
+                  <span class="text-xl i-[mdi--facebook]"></span>
+                  {{ translations.shared_open() }}
+                </button>
+              </div>
+            }
           </div>
-        </p-card>
+        </section>
 
         @if (!canRegister() && !event.isStarted) {
-          <p-messages severity="info">
-            <ng-template pTemplate>
-              <span class="i-[mdi--info-circle-outline] mr-2"></span>
-              <span>{{ translations.playerEvents_registrationClosed() }}</span>
-            </ng-template>
-          </p-messages>
+          <jig-message color="info">
+            <span class="mr-2 i-[mdi--info-circle-outline]"></span>
+            <span>{{ translations.playerEvents_registrationClosed() }}</span>
+          </jig-message>
         }
 
         @if (canRegister() || !event.isStarted) {
@@ -78,10 +79,11 @@
               <h2 class="ml-4">{{ translations.playerEvents_registrations() }}</h2>
             </div>
           </div>
-          <p-card>
+          <section class="app-card">
             <div class="flex flex-col gap-2">
               @for (timeslot of timeslots(); track timeslot.id) {
                 <div
+                  data-testid="player-timeslot"
                   class="flex flex-col rounded-xl p-2"
                   [ngClass]="$index % 2 === 0 ? 'bg-surface-b' : 'bg-surface-c'"
                 >
@@ -99,7 +101,8 @@
                       </app-fading-message>
                     </div>
                     <div class="">
-                      <p-inputSwitch
+                      <jig-switch
+                        data-testid="timeslot-register"
                         class="flex"
                         [disabled]="
                           !canRegister() ||
@@ -107,7 +110,7 @@
                           !canRegisterForTimeslot(timeslot)
                         "
                         [ngModel]="timeslot.isRegistered"
-                        (ngModelChange)="setTimeslotRegistration(timeslot, $event)"
+                        (ngModelChange)="setTimeslotRegistration(timeslot, !!$event)"
                         [resetNgModel]="resetNgModel"
                       />
                     </div>
@@ -116,40 +119,56 @@
                     <div class="flex flex-row flex-wrap items-center justify-end pt-2">
                       <div class="grow"></div>
                       <span>{{ translations.playerEvents_fallbackTimeslot() }}</span>
-                      <p-button
-                        [pTooltip]="translations.shared_why()"
-                        icon="i-[mdi--help-circle-outline]"
-                        styleClass="h-8 w-8 p-2"
-                        [text]="true"
-                        [rounded]="true"
-                        (onClick)="fallbackInfo.toggle($event)"
-                      />
-                      <p-overlayPanel #fallbackInfo styleClass="max-w-96">
-                        {{ translations.playerEvents_fallbackTimeslotDescription() }}
-                      </p-overlayPanel>
-                      <p-dropdown
-                        class="w-30"
-                        appendTo="body"
-                        [disabled]="!canRegister() || isChanginRegistration()"
-                        [ngModel]="timeslot.chosenFallbackTimeslotId"
-                        (onChange)="setFallbackTimeslot(timeslot, $event.value)"
-                        [resetNgModel]="resetNgModel"
-                        [options]="timeslotsWithoutFallback()"
-                        [optionValue]="'id'"
-                        [placeholder]="translations.playerEvents_noFallbackTimeslot()"
-                        [showClear]="true"
+                      <button
+                        #why
+                        jigButton
+                        kind="text"
+                        class="app-icon-button"
+                        type="button"
+                        [jigTooltip]="translations.shared_why()"
+                        (click)="fallbackInfo.toggle()"
                       >
-                        <ng-template pTemplate="selectedItem" let-item>
-                          <ng-container
-                            *ngTemplateOutlet="timeslotTemplate; context: { $implicit: item }"
-                          ></ng-container>
-                        </ng-template>
-                        <ng-template pTemplate="item" let-item>
-                          <ng-container
-                            *ngTemplateOutlet="timeslotTemplate; context: { $implicit: item }"
-                          ></ng-container>
-                        </ng-template>
-                      </p-dropdown>
+                        <span class="i-[mdi--help-circle-outline]"></span>
+                      </button>
+                      <jig-popover #fallbackInfo [anchor]="why">
+                        <div class="max-w-96 p-4">
+                          {{ translations.playerEvents_fallbackTimeslotDescription() }}
+                        </div>
+                      </jig-popover>
+                      <jig-input-field
+                        class="min-w-40"
+                        [showClearButton]="!!timeslot.chosenFallbackTimeslotId"
+                      >
+                        <jig-select
+                          appClearable
+                          data-testid="timeslot-fallback"
+                          [disabled]="!canRegister() || isChanginRegistration()"
+                          [ngModel]="timeslot.chosenFallbackTimeslotId"
+                          (ngModelChange)="setFallbackTimeslot(timeslot, $event ?? null)"
+                          [resetNgModel]="resetNgModel"
+                          [options]="fallbackItems()"
+                          [placeholder]="translations.playerEvents_noFallbackTimeslot()"
+                        >
+                          <ng-template #selectedItem let-item>
+                            @if (item) {
+                              <ng-container
+                                *ngTemplateOutlet="
+                                  timeslotTemplate;
+                                  context: { $implicit: item.data }
+                                "
+                              ></ng-container>
+                            }
+                          </ng-template>
+                          <ng-template #item let-item>
+                            <ng-container
+                              *ngTemplateOutlet="
+                                timeslotTemplate;
+                                context: { $implicit: item.data }
+                              "
+                            ></ng-container>
+                          </ng-template>
+                        </jig-select>
+                      </jig-input-field>
                     </div>
                     @if (!timeslot.chosenFallbackTimeslotId) {
                       <small class="pt-2 text-right text-yellow-400">
@@ -160,7 +179,7 @@
                 </div>
               }
             </div>
-          </p-card>
+          </section>
         }
         @if (event.isStarted) {
           <div class="mt-4 flex flex-row flex-wrap items-center gap-2">
@@ -170,25 +189,21 @@
           </div>
 
           @if (games().length === 0) {
-            <p-messages severity="info">
-              <ng-template pTemplate>
-                <span class="i-[mdi--info-circle-outline] mr-2"></span>
-                <div class="flex flex-col gap-1">
-                  <span class="font-semibold">{{
-                    translations.playerEvents_noGames_general()
-                  }}</span>
-                  <span>{{
-                    hasRegisteredTimeslot()
-                      ? translations.playerEvents_noGames_registered()
-                      : translations.playerEvents_noGames_notRegistered()
-                  }}</span>
-                </div>
-              </ng-template>
-            </p-messages>
+            <jig-message color="info">
+              <span class="mr-2 i-[mdi--info-circle-outline]"></span>
+              <div class="flex flex-col gap-1">
+                <span class="font-semibold">{{ translations.playerEvents_noGames_general() }}</span>
+                <span>{{
+                  hasRegisteredTimeslot()
+                    ? translations.playerEvents_noGames_registered()
+                    : translations.playerEvents_noGames_notRegistered()
+                }}</span>
+              </div>
+            </jig-message>
           }
 
           @for (game of games(); track game.timeslot.id) {
-            <p-card>
+            <section class="app-card" data-testid="player-game">
               <h3 class="m-0 pb-8">
                 <span class="i-[mdi--clock-time-four-outline]"></span>
                 <span>
@@ -197,35 +212,34 @@
                   }}
                 </span>
               </h3>
-              <div class="grid grid-cols-[auto,1fr] gap-x-8 gap-y-4">
+              <div class="grid grid-cols-[auto_1fr] gap-x-8 gap-y-4">
                 <span>
-                  <span class="i-[mdi--pound] mr-2"></span>
+                  <span class="mr-2 i-[mdi--pound]"></span>
                   <span>{{ translations.playerEvents_groupCode() }}:</span>
                 </span>
                 <span class="uppercase" translate="no">{{ game.instance.groupCode }}</span>
                 <span>
-                  <span class="i-[mdi--golf] mr-2"></span>
+                  <span class="mr-2 i-[mdi--golf]"></span>
                   <span>{{ translations.playerEvents_map() }}:</span>
                 </span>
                 <span translate="no">{{ game.instance.map.name }}</span>
                 <span>
-                  <span class="i-[mdi--account-multiple] mr-2"></span>
+                  <span class="mr-2 i-[mdi--account-multiple]"></span>
                   <span>{{ translations.playerEvents_playerAmount() }}:</span>
                 </span>
                 <span>{{ game.instance.playerAmount }}</span>
               </div>
-            </p-card>
+            </section>
           }
         }
       } @else {
         <div class="mt-16 flex flex-col items-center gap-8">
-          <span class="i-[mdi--close-octagon] text-[8rem] text-red-500"></span>
+          <span class="text-[8rem] text-red-500 i-[mdi--close-octagon]"></span>
           <h1 class="m-0 text-center">{{ translations.playerEvents_notFound() }}</h1>
-          <p-button
-            [label]="translations.playerEvents_backToEvents()"
-            icon="i-[mdi--arrow-left]"
-            [routerLink]="['..']"
-          />
+          <a jigButton class="self-center" [routerLink]="['..']"
+            ><span class="i-[mdi--arrow-left]"></span>
+            {{ translations.playerEvents_backToEvents() }}</a
+          >
         </div>
       }
 
@@ -239,7 +253,7 @@
           <span class="i-[mdi--account]"></span> {{ eventRegistrations().length }}
         </span>
       </div>
-      <p-card>
+      <section class="app-card">
         <div
           class="grid overflow-x-auto"
           [style]="{ gridTemplateColumns: 'repeat(' + timeslots().length + ', auto) 1fr' }"
@@ -281,13 +295,13 @@
               class="flex flex-row items-center gap-4 rounded-r-xl py-1 pl-1"
               [ngClass]="$index % 2 === 1 ? 'bg-surface-c' : ''"
             >
-              <div class="overflow-auto">
+              <div data-testid="player-registration-name" class="overflow-auto">
                 {{ eventRegistration.userAlias }}
               </div>
             </div>
           }
         </div>
-      </p-card>
+      </section>
     </div>
   }
 </div>

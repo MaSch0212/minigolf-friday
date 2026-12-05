@@ -75,11 +75,11 @@ public class CreatePreconfigurationEndpoint(
 
         var preconfig = new EventInstancePreconfigurationEntity()
         {
-            EventTimeSlot = databaseContext.EventTimeslotById(timeslotId)
+            EventTimeSlot = databaseContext.EventTimeslotById(timeslotId),
         };
         databaseContext.EventInstancePreconfigurations.Add(preconfig);
         await databaseContext.SaveChangesAsync(ct);
-        await SendAsync(new(eventMapper.Map(preconfig)), 201, ct);
+        await Send.ResponseAsync(new(eventMapper.Map(preconfig)), 201, ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventPreconfigurationChanged(

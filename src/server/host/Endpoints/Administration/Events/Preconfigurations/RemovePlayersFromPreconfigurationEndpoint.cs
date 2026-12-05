@@ -61,7 +61,7 @@ public class RemovePlayersFromPreconfigurationEndpoint(
             {
                 Started = x.EventTimeSlot.Event.StartedAt != null,
                 x.EventTimeSlot.EventId,
-                TimeslotId = x.EventTimeSlot.Id
+                TimeslotId = x.EventTimeSlot.Id,
             })
             .FirstOrDefaultAsync(ct);
 
@@ -92,7 +92,7 @@ public class RemovePlayersFromPreconfigurationEndpoint(
         foreach (var playerId in req.PlayerIds)
             entity.Players.Remove(databaseContext.UserById(idService.User.DecodeSingle(playerId)));
         await databaseContext.SaveChangesAsync(ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventPreconfigurationChanged(

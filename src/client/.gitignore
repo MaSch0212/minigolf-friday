@@ -11,3 +11,10 @@
 # OpenAPI
 openapi.yml
 /src/app/api
+
+# Playwright
+/playwright-report
+/test-results
+/playwright-report-smoke
+/test-results-smoke
+/smoke-logs

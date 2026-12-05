@@ -1,202 +1,219 @@
-<p-dialog
-  [header]="
+<jig-dialog
+  data-testid="user-dialog"
+  closeBy="escape"
+  [modal]="true"
+  [open]="visible()"
+  [size]="{ width: '40rem', maxWidth: '95vw' }"
+  [title]="
     userToUpdate()
       ? translations.users_dialog_editHeader(userToUpdate())
       : translations.users_dialog_addHeader()
   "
-  [visible]="visible()"
-  (visibleChange)="visible.set($event)"
-  [modal]="true"
-  [draggable]="false"
-  [resizable]="false"
+  (openChange)="visible.set($event)"
 >
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" [formGroup]="form">
+  <div class="sm:grid-cols-2 grid grid-cols-1 gap-6 pt-2" [formGroup]="form">
     @if (hasFailed()) {
-      <p-messages class="-mt-4 sm:col-span-2" severity="error">
-        <ng-template pTemplate>
-          <span class="i-[mdi--close-circle-outline] mr-2"></span>
-          <span
-            >{{ translations.users_dialog_error_save() }}
-            {{ translations.shared_tryAgainLater() }}</span
-          >
-        </ng-template>
-      </p-messages>
+      <jig-message class="sm:col-span-2 -mt-4" color="error">
+        <span class="mr-2 i-[mdi--close-circle-outline]"></span>
+        <span
+          >{{ translations.users_dialog_error_save() }}
+          {{ translations.shared_tryAgainLater() }}</span
+        >
+      </jig-message>
     }
 
-    <span class="p-float-label required sm:col-span-2">
-      <input pInputText [id]="id('alias')" type="text" formControlName="alias" autocomplete="off" />
-      <label [htmlFor]="id('alias')">{{ translations.users_dialog_alias() }}</label>
-    </span>
+    <jig-input-field
+      class="sm:col-span-2"
+      labelKind="floatOn"
+      [label]="translations.users_dialog_alias()"
+    >
+      <input
+        jigInput
+        data-testid="user-alias"
+        type="text"
+        formControlName="alias"
+        autocomplete="off"
+      />
+    </jig-input-field>
 
     @if (userToUpdate()) {
-      <div class="flex flex-row gap-2 sm:col-span-2">
-        <p-iconField class="p-float-label min-w-0 grow" [iconPosition]="'right'">
-          @if (isTokenLoading()) {
-            <p-inputIcon styleClass="i-[mdi--loading] animate-spin" />
-          } @else if (!tokenVisible()) {
-            <p-inputIcon
-              styleClass="i-[mdi--eye-outline] cursor-pointer"
-              (click)="loadLoginToken()"
-            ></p-inputIcon>
-          } @else {
-            <p-inputIcon
-              styleClass="i-[mdi--content-copy] cursor-pointer"
-              (click)="copyLoginToken(loginToken())"
-            ></p-inputIcon>
-          }
+      <div class="sm:col-span-2 flex flex-row gap-2">
+        <jig-input-field
+          class="min-w-0 grow"
+          labelKind="on"
+          [label]="translations.users_dialog_loginToken()"
+        >
           <input
-            pInputText
-            [id]="id('loginToken')"
+            jigInput
+            data-testid="user-token"
+            readonly
+            autocomplete="off"
             [type]="tokenVisible() ? 'text' : 'password'"
             [value]="loginToken() ?? 'abcdefghijklmnop'"
-            [readOnly]="true"
-            autocomplete="off"
           />
-          <label [htmlFor]="id('loginToken')">{{ translations.users_dialog_loginToken() }}</label>
-        </p-iconField>
-        <p-button
-          icon="i-[mdi--book-open-blank-variant-outline]"
-          (onClick)="openUserWelcomeDialog()"
-        />
+          @if (isTokenLoading()) {
+            <span class="animate-spin i-[mdi--loading]"></span>
+          } @else if (!tokenVisible()) {
+            <button
+              jigButton
+              jigButtonInline
+              kind="icon"
+              data-testid="user-token-show"
+              type="button"
+              (click)="loadLoginToken()"
+            >
+              <span class="i-[mdi--eye-outline]"></span>
+            </button>
+          } @else {
+            <button
+              jigButton
+              jigButtonInline
+              kind="icon"
+              data-testid="user-token-copy"
+              type="button"
+              (click)="copyLoginToken(loginToken())"
+            >
+              <span class="i-[mdi--content-copy]"></span>
+            </button>
+          }
+        </jig-input-field>
+        <button
+          jigButton
+          data-testid="user-welcome-open"
+          type="button"
+          (click)="openUserWelcomeDialog()"
+        >
+          <span class="i-[mdi--book-open-blank-variant-outline]"></span>
+        </button>
       </div>
     }
 
     <div class="sm:col-span-2">
       <h4 class="m-0 mb-2">{{ translations.users_dialog_roles_title() }}</h4>
       <div class="flex flex-row flex-wrap gap-x-4 gap-y-2">
-        <p-checkbox
-          formControlName="isPlayer"
-          [binary]="true"
-          [label]="translations.users_dialog_roles_player()"
-        />
-        <p-checkbox
-          formControlName="isAdmin"
-          [binary]="true"
-          [label]="translations.users_dialog_roles_admin()"
-        />
-        <p-checkbox
-          formControlName="isDeveloper"
-          [binary]="true"
-          [label]="translations.users_dialog_roles_developer()"
-        />
+        <label class="flex flex-row items-center gap-2">
+          <jig-checkbox data-testid="user-role-player" formControlName="isPlayer" />
+          <span>{{ translations.users_dialog_roles_player() }}</span>
+        </label>
+        <label class="flex flex-row items-center gap-2">
+          <jig-checkbox data-testid="user-role-admin" formControlName="isAdmin" />
+          <span>{{ translations.users_dialog_roles_admin() }}</span>
+        </label>
+        <label class="flex flex-row items-center gap-2">
+          <jig-checkbox data-testid="user-role-developer" formControlName="isDeveloper" />
+          <span>{{ translations.users_dialog_roles_developer() }}</span>
+        </label>
       </div>
     </div>
 
     <span class="flex flex-col gap-2">
       <div class="flex flex-row items-center gap-1">
-        <label class="grow" [htmlFor]="id('avoid')"
-          >👎 {{ translations.users_dialog_avoid() }}</label
-        >
-        <p-button
-          icon="i-[mdi--plus]"
-          [rounded]="true"
-          [text]="true"
+        <span class="grow">👎 {{ translations.users_dialog_avoid() }}</span>
+        <button
+          jigButton
+          kind="text"
+          class="app-icon-button"
+          data-testid="user-avoid-add"
+          type="button"
+          [attr.aria-label]="translations.users_dialog_avoid()"
           [disabled]="form.controls.preferences.controls.avoid.disabled"
-          size="small"
-          (onClick)="addAvoidPanel.show($event)"
-        />
+          (click)="avoidPicker.open($event.currentTarget)"
+        >
+          <span class="i-[mdi--plus]"></span>
+        </button>
       </div>
       @for (user of avoidUsers(); track user.id; let index = $index) {
         <div
-          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
+          data-testid="user-avoid-row"
+          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pr-2 pl-4 leading-8 hover:bg-surface-c"
           [class.border-b-[1px]]="index > 0"
         >
-          <app-user-item [user]="user" class="min-w-0 grow" />
-          <p-button
-            icon="i-[mdi--delete]"
-            [rounded]="true"
-            [text]="true"
+          <app-user-item class="min-w-0 grow" [user]="user" />
+          <button
+            jigButton
+            kind="text"
+            color="error"
+            class="app-icon-button"
+            data-testid="user-avoid-remove"
+            type="button"
             [disabled]="form.controls.preferences.controls.avoid.disabled"
-            size="small"
-            severity="danger"
-            (onClick)="onRemoveAvoid(user)"
-          />
+            (click)="onRemoveAvoid(user)"
+          >
+            <span class="i-[mdi--delete]"></span>
+          </button>
         </div>
       }
     </span>
 
-    <span class="flex flex-col gap-1 sm:gap-2">
+    <span class="sm:gap-2 flex flex-col gap-1">
       <div class="flex flex-row items-center gap-1">
-        <label class="grow" [htmlFor]="id('prefer')"
-          >👍 {{ translations.users_dialog_prefer() }}</label
-        >
-        <p-button
-          icon="i-[mdi--plus]"
-          [rounded]="true"
-          [text]="true"
+        <span class="grow">👍 {{ translations.users_dialog_prefer() }}</span>
+        <button
+          jigButton
+          kind="text"
+          class="app-icon-button"
+          data-testid="user-prefer-add"
+          type="button"
+          [attr.aria-label]="translations.users_dialog_prefer()"
           [disabled]="form.controls.preferences.controls.prefer.disabled"
-          size="small"
-          (onClick)="addPreferPanel.show($event)"
-        />
+          (click)="preferPicker.open($event.currentTarget)"
+        >
+          <span class="i-[mdi--plus]"></span>
+        </button>
       </div>
       @for (user of preferUsers(); track user.id; let index = $index) {
         <div
-          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pl-4 pr-2 leading-8 hover:bg-surface-c"
+          data-testid="user-prefer-row"
+          class="flex min-w-0 flex-row items-center border-0 border-solid border-surface-d py-2 pr-2 pl-4 leading-8 hover:bg-surface-c"
           [class.border-b-[1px]]="index > 0"
         >
-          <app-user-item [user]="user" class="min-w-0 grow" />
-          <p-button
-            icon="i-[mdi--delete]"
-            [rounded]="true"
-            [text]="true"
+          <app-user-item class="min-w-0 grow" [user]="user" />
+          <button
+            jigButton
+            kind="text"
+            color="error"
+            class="app-icon-button"
+            data-testid="user-prefer-remove"
+            type="button"
             [disabled]="form.controls.preferences.controls.avoid.disabled"
-            size="small"
-            severity="danger"
-            (onClick)="onRemovePrefer(user)"
-          />
+            (click)="onRemovePrefer(user)"
+          >
+            <span class="i-[mdi--delete]"></span>
+          </button>
         </div>
       }
     </span>
   </div>
-  <ng-template pTemplate="footer">
-    <p-button
-      [disabled]="isLoading()"
-      [text]="true"
-      label="{{ translations.shared_cancel() }}"
-      (onClick)="close()"
-    />
-    <p-button
-      [disabled]="isLoading()"
-      label="{{ translations.shared_save() }}"
-      (onClick)="submit()"
-    />
-  </ng-template>
-</p-dialog>
 
-<p-overlayPanel #addAvoidPanel styleClass="p-0">
-  <ng-template pTemplate="content">
-    <p-listbox
-      [autofocus]="true"
-      styleClass="border-none"
-      [options]="unassignedUsers()"
-      optionLabel="alias"
-      [filter]="true"
-      filterBy="alias"
-      (onChange)="onAddAvoid($event.value); addAvoidPanel.hide()"
-    >
-      <ng-template let-user pTemplate="listItem">
-        <app-user-item [user]="user" />
-      </ng-template>
-    </p-listbox>
-  </ng-template>
-</p-overlayPanel>
+  <app-user-picker
+    #avoidPicker
+    testId="user-avoid-options"
+    [users]="unassignedUsers()"
+    (picked)="onAddAvoid($event)"
+  />
+  <app-user-picker
+    #preferPicker
+    testId="user-prefer-options"
+    [users]="unassignedUsers()"
+    (picked)="onAddPrefer($event)"
+  />
 
-<p-overlayPanel #addPreferPanel styleClass="p-0">
-  <ng-template pTemplate="content">
-    <p-listbox
-      [autofocus]="true"
-      styleClass="border-none"
-      [options]="unassignedUsers()"
-      optionLabel="alias"
-      [filter]="true"
-      filterBy="alias"
-      (onChange)="onAddPrefer($event.value); addPreferPanel.hide()"
-    >
-      <ng-template let-user pTemplate="listItem">
-        <app-user-item [user]="user" />
-      </ng-template>
-    </p-listbox>
+  <ng-template #footer>
+    <div class="app-dialog-footer">
+      <button jigButton kind="text" type="button" [disabled]="isLoading()" (click)="close()">
+        {{ translations.shared_cancel() }}
+      </button>
+      <button
+        jigButton
+        data-testid="user-save"
+        type="button"
+        [disabled]="isLoading()"
+        (click)="submit()"
+      >
+        {{ translations.shared_save() }}
+      </button>
+    </div>
   </ng-template>
-</p-overlayPanel>
+</jig-dialog>
 
 <app-user-welcome-dialog />

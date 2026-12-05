@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Precon
 public class CreatePreconfigurationTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreatePreconfiguration_Success(DatabaseProvider databaseProvider)
+    public async Task CreatePreconfiguration_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event().WithTimeslot(map.Id).BuildAsync();
         var timeslot = @event.Timeslots.ElementAt(0);

@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Events;
 public class GetPlayerEventsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetPlayerEvents_Multiple_Success(DatabaseProvider databaseProvider)
+    public async Task GetPlayerEvents_Multiple_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var events = await sut.Event()
@@ -25,10 +24,9 @@ public class GetPlayerEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetPlayerEvents_Multiple_Not_Commited(DatabaseProvider databaseProvider)
+    public async Task GetPlayerEvents_Multiple_Not_Commited()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var events = await sut.Event()
@@ -42,6 +40,25 @@ public class GetPlayerEventsTests
 
         response.Continuation.Should().BeNull();
         response.Events.Should().BeEquivalentTo(ToPlayerEvents(playerEvents));
+    }
+
+    [TestMethod]
+    public async Task GetPlayerEvents_StagedEvents_DoNotShortenPages()
+    {
+        await using var sut = await Sut.CreateAsync();
+        var user = await sut.User().BuildAsync();
+        var committed = await sut.Event()
+            .AtDate(new DateTime(2030, 1, 1))
+            .WithCommitEvent()
+            .BuildAsync(3);
+        await sut.Event().AtDate(new DateTime(2030, 2, 1)).BuildAsync(2);
+
+        var first = await user.CallApi(x => x.GetPlayerEventsAsync(2, null));
+        var second = await user.CallApi(x => x.GetPlayerEventsAsync(2, first.Continuation));
+
+        first.Events.Select(x => x.Id).Should().Equal(committed[2].Id, committed[1].Id);
+        second.Events.Select(x => x.Id).Should().Equal(committed[0].Id);
+        second.Continuation.Should().BeNull();
     }
 
     private static IEnumerable<PlayerEvent> ToPlayerEvents(IEnumerable<Event> events)
@@ -58,10 +75,10 @@ public class GetPlayerEventsTests
                 {
                     Id = x.Id,
                     IsFallbackAllowed = x.IsFallbackAllowed,
-                    Time = x.Time
+                    Time = x.Time,
                 })
                 .ToArray(),
-            PlayerEventRegistrations = []
+            PlayerEventRegistrations = [],
         });
     }
 }

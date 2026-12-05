@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Timesl
 public class UpdateEventTimeslotTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateEventTimeslot_MapId_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateEventTimeslot_MapId_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var maps = await sut.MinigolfMap().BuildAsync(2);
         var @event = await sut.Event().WithTimeslot(maps[0].Id).BuildAsync();
 
@@ -21,10 +20,9 @@ public class UpdateEventTimeslotTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateEventTimeslot_All_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateEventTimeslot_All_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var maps = await sut.MinigolfMap().BuildAsync(2);
         var @event = await sut.Event().WithTimeslot(maps[0].Id).BuildAsync();
 

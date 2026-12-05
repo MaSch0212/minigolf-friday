@@ -1,85 +1,132 @@
 @if (isAdmin()) {
-  <p-menubar class="relative block p-2 pb-0" [model]="adminMenuItems()" [autoDisplay]="false">
-    <ng-template pTemplate="end">
-      <div class="flex flex-row gap-4">
-        <div class="flex flex-row flex-wrap items-baseline justify-end gap-x-4 text-end">
-          @if (title()) {
-            <span class="font-semibold">{{ title() }}</span>
-            <span class="ml-8 text-xs">{{ translations.title() }}</span>
-          } @else {
-            <span class="font-semibold">{{ translations.title() }}</span>
-          }
-        </div>
-        @if (!isServerConnected() && isLoggedIn()) {
-          @defer (on timer(1000)) {
-            <p-button
-              [icon]="'i-[mdi--wifi-off]'"
-              [rounded]="true"
-              [text]="true"
-              [severity]="'danger'"
-              class="-my-8 self-center"
-              styleClass="text-[1.5rem]"
-              (onClick)="offlinePanel.toggle($event)"
-            />
-            <p-overlayPanel #offlinePanel [dismissable]="true">
-              <span>{{ translations.nav_offline() }}</span>
-            </p-overlayPanel>
-          }
+  <div class="relative px-2 pt-2" data-testid="admin-menu">
+    <nav
+      class="flex flex-row items-center gap-2 rounded-md border-[1px] border-solid border-surface-d bg-surface-50 p-2"
+    >
+      <div class="hidden flex-row gap-1 min-[48rem]:flex">
+        @for (item of navItems(); track item.id) {
+          <a jigButton kind="text" color="surface" class="app-nav-item" [routerLink]="item.route">
+            <span class="opacity-70" [class]="item.iconClass"></span>
+            {{ item.label }}
+          </a>
         }
       </div>
-      <ng-container *ngTemplateOutlet="updateButtonTemplate"></ng-container>
-    </ng-template>
-  </p-menubar>
+      <button
+        #menuButton
+        jigButton
+        kind="text"
+        color="surface"
+        class="app-icon-button text-xl min-[48rem]:!hidden"
+        data-testid="admin-menu-toggle"
+        type="button"
+        [attr.aria-label]="translations.nav_menu()"
+        (click)="navMenu.open.set(!navMenu.open())"
+      >
+        <span class="i-[mdi--menu]"></span>
+      </button>
+      <jig-menu #navMenu [popover]="true" [anchor]="menuButton" [items]="navItems()">
+        <ng-template #item let-item>
+          <span class="flex items-center gap-2" data-testid="admin-menu-item">
+            <span class="opacity-70" [class]="$any(item).iconClass"></span>
+            <span>{{ item.label }}</span>
+          </span>
+        </ng-template>
+      </jig-menu>
+
+      <div class="grow"></div>
+      <div class="flex flex-row flex-wrap items-baseline justify-end gap-x-4 pr-2 text-end">
+        @if (title()) {
+          <span class="font-semibold">{{ title() }}</span>
+          <span class="ml-8 text-xs">{{ translations.title() }}</span>
+        } @else {
+          <span class="font-semibold">{{ translations.title() }}</span>
+        }
+      </div>
+      @if (!isServerConnected() && isLoggedIn()) {
+        @defer (on timer(1000)) {
+          <button
+            #offlineButton
+            jigButton
+            kind="text"
+            color="error"
+            class="app-icon-button -my-2 text-[1.5rem]"
+            type="button"
+            [attr.aria-label]="translations.nav_offline()"
+            (click)="offlinePanel.toggle()"
+          >
+            <span class="i-[mdi--wifi-off]"></span>
+          </button>
+          <jig-popover #offlinePanel [anchor]="offlineButton">
+            <div class="p-4">{{ translations.nav_offline() }}</div>
+          </jig-popover>
+        }
+      }
+    </nav>
+    <ng-container *ngTemplateOutlet="updateButtonTemplate"></ng-container>
+  </div>
 } @else if (isLoggedIn()) {
   <div class="relative flex flex-row gap-2">
-    <p-button
-      [icon]="'i-[mdi--home]'"
-      [pTooltip]="translations.nav_home()"
-      [rounded]="true"
-      [text]="true"
-      styleClass="h-14 w-14 p-4 text-[1.5rem]"
-      [routerLink]="'/home'"
-    />
+    <a
+      jigButton
+      kind="text"
+      class="app-icon-button app-icon-button-lg"
+      data-testid="nav-home"
+      [jigTooltip]="translations.nav_home()"
+      jigTooltipAutoAriaMode="label"
+      routerLink="/home"
+    >
+      <span class="i-[mdi--home]"></span>
+    </a>
     <div class="grow"></div>
-    @if (!isServerConnected() && isLoggedIn()) {
+    @if (!isServerConnected()) {
       @defer (on timer(1000)) {
-        <p-button
-          [icon]="'i-[mdi--wifi-off]'"
-          [rounded]="true"
-          [text]="true"
-          [severity]="'danger'"
-          styleClass="h-14 w-14 p-4 text-[1.5rem]"
-          (onClick)="offlinePanel.toggle($event)"
-        />
+        <button
+          #offlineButton
+          jigButton
+          kind="text"
+          color="error"
+          class="app-icon-button app-icon-button-lg"
+          type="button"
+          [attr.aria-label]="translations.nav_offline()"
+          (click)="offlinePanel.toggle()"
+        >
+          <span class="i-[mdi--wifi-off]"></span>
+        </button>
+        <jig-popover #offlinePanel [anchor]="offlineButton">
+          <div class="p-4">{{ translations.nav_offline() }}</div>
+        </jig-popover>
       }
-      <p-overlayPanel #offlinePanel [dismissable]="true">
-        <span>{{ translations.nav_offline() }}</span>
-      </p-overlayPanel>
     }
-    <p-button
-      [icon]="'i-[mdi--cog]'"
-      [pTooltip]="translations.nav_settings()"
-      [rounded]="true"
-      [text]="true"
-      styleClass="h-14 w-14 p-4 text-[1.5rem]"
-      [routerLink]="'/user-settings'"
-    />
+    <a
+      jigButton
+      kind="text"
+      class="app-icon-button app-icon-button-lg"
+      data-testid="nav-settings"
+      [jigTooltip]="translations.nav_settings()"
+      jigTooltipAutoAriaMode="label"
+      routerLink="/user-settings"
+    >
+      <span class="i-[mdi--cog]"></span>
+    </a>
     <ng-container *ngTemplateOutlet="updateButtonTemplate"></ng-container>
   </div>
 }
 
 <ng-template #updateButtonTemplate>
   @if (newVersionAvailable()) {
-    <div class="top-5 absolute-center">
-      <div [@flyInTopAnimation]>
-        <p-button
-          [icon]="'i-[mdi--cloud-download]'"
-          [label]="translations.shared_update()"
-          [severity]="'success'"
-          [size]="'large'"
-          [raised]="true"
-          (onClick)="updateApp()"
-        />
+    <div class="absolute-center top-5 z-50">
+      <div class="app-fly-in-top">
+        <button
+          jigButton
+          color="success"
+          class="text-lg whitespace-nowrap shadow-lg"
+          data-testid="update-app"
+          type="button"
+          (click)="updateApp()"
+        >
+          <span class="i-[mdi--cloud-download]"></span>
+          {{ translations.shared_update() }}
+        </button>
       </div>
     </div>
   }

@@ -24,7 +24,6 @@ export function keepPlayerEventLoaded(eventId: Signal<string>, options?: Optiona
 
   effect(() => store.dispatch(loadPlayerEventAction({ eventId: eventId(), reload: false })), {
     ...options,
-    allowSignalWrites: true,
   });
 
   store

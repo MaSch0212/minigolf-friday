@@ -3,17 +3,16 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { JigButton } from '@awdlab/jig/button';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigPopover } from '@awdlab/jig/popover';
+import { JigSelect } from '@awdlab/jig/select';
+import { JigSpinner } from '@awdlab/jig/spinner';
+import { JigSwitch } from '@awdlab/jig/switch';
+import { JigTooltip } from '@awdlab/jig/tooltip';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { DropdownModule } from 'primeng/dropdown';
-import { InputSwitchModule } from 'primeng/inputswitch';
-import { MessagesModule } from 'primeng/messages';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { TooltipModule } from 'primeng/tooltip';
 import { filter, map, Subject, timer } from 'rxjs';
 
 import { FadingMessageComponent } from '../../+common/fading-message.component';
@@ -25,13 +24,14 @@ import {
 } from '../../../+state/player-events';
 import { keepPlayerEventLoaded } from '../../../+state/player-events/player-events.utils';
 import { ApiEventTimeslotRegistration } from '../../../api/models';
+import { ClearableSelectDirective } from '../../../directives/clearable-select.directive';
 import { ResetNgModelDirective } from '../../../directives/reset-ng-model.directive';
 import { PlayerEventTimeslot } from '../../../models/parsed-models';
 import { AuthService } from '../../../services/auth.service';
 import { TranslateService } from '../../../services/translate.service';
 import { areArraysEqual } from '../../../utils/array.utils';
 import { ifTruthy } from '../../../utils/common.utils';
-import { compareTimes, getTimeDifference } from '../../../utils/date.utils';
+import { compareTimes, getTimeDifference, timeToString } from '../../../utils/date.utils';
 import { errorToastEffect, selectSignal } from '../../../utils/ngrx.utils';
 import { chainSignals } from '../../../utils/signal.utils';
 import { hasTouchScreen } from '../../../utils/user-agent.utils';
@@ -41,21 +41,21 @@ const gameDuration = 90 * 60 * 1000;
 
 @Component({
   selector: 'app-player-event-details',
-  standalone: true,
   imports: [
-    ButtonModule,
-    CardModule,
+    ClearableSelectDirective,
     CommonModule,
-    DropdownModule,
     FadingMessageComponent,
     FormsModule,
-    InputSwitchModule,
-    MessagesModule,
-    OverlayPanelModule,
-    ProgressSpinnerModule,
+    JigButton,
+    JigInputField,
+    JigMessage,
+    JigPopover,
+    JigSelect,
+    JigSpinner,
+    JigSwitch,
+    JigTooltip,
     ResetNgModelDirective,
     RouterLink,
-    TooltipModule,
   ],
   templateUrl: './player-event-details.component.html',
   styleUrl: './player-event-details.component.scss',
@@ -66,7 +66,6 @@ export class PlayerEventDetailsComponent {
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly _translateService = inject(TranslateService);
   private readonly _actions$ = inject(Actions);
-  private readonly _messageService = inject(MessageService);
 
   protected readonly translations = this._translateService.translations;
   protected readonly locale = this._translateService.language;
@@ -95,6 +94,13 @@ export class PlayerEventDetailsComponent {
   protected readonly externalUri = computed(() => this.event()?.externalUri);
   protected readonly timeslots = computed(() =>
     [...(this.event()?.timeslots ?? [])].sort((a, b) => compareTimes(a.time, b.time))
+  );
+  protected readonly fallbackItems = computed(() =>
+    this.timeslotsWithoutFallback().map(x => ({
+      label: timeToString(x.time, 'minutes'),
+      value: x.id,
+      data: x,
+    }))
   );
   protected readonly hasRegisteredTimeslot = computed(() =>
     this.timeslots().some(x => x.isRegistered)
@@ -149,14 +155,11 @@ export class PlayerEventDetailsComponent {
   constructor() {
     keepPlayerEventLoaded(this.eventId);
 
-    effect(
-      () => {
-        if (hasActionFailed(this.registerActionState())) {
-          this.resetNgModel.next();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (hasActionFailed(this.registerActionState())) {
+        this.resetNgModel.next();
+      }
+    });
 
     errorToastEffect(
       computed(() => this.translations.playerEvents_error_registration()),

@@ -90,7 +90,7 @@ public class PatchPlayerEventRegistrationsEndpoint(
             .ToArrayAsync(ct);
         var targetRegistration = new
         {
-            TimeslotId = idService.EventTimeslot.DecodeSingle(req.TimeslotId)
+            TimeslotId = idService.EventTimeslot.DecodeSingle(req.TimeslotId),
         };
         var timeslotToModify = registrations.FirstOrDefault(x =>
             x.EventTimeslotId == targetRegistration.TimeslotId
@@ -105,7 +105,7 @@ public class PatchPlayerEventRegistrationsEndpoint(
                         targetRegistration.TimeslotId
                     ),
                     Player = databaseContext.UserById(userId),
-                    FallbackEventTimeslot = null
+                    FallbackEventTimeslot = null,
                 }
             );
         }
@@ -117,7 +117,7 @@ public class PatchPlayerEventRegistrationsEndpoint(
             );
         }
         await databaseContext.SaveChangesAsync(ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.PlayerEventRegistrationChanged(

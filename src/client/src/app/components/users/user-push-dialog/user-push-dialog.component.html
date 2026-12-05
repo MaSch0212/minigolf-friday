@@ -1,53 +1,53 @@
-<p-dialog
-  [header]="translations.users_notificationDialog_dialogTitle()"
-  [visible]="visible()"
-  (visibleChange)="visible.set($event)"
+<jig-dialog
+  data-testid="push-dialog"
+  closeBy="escape"
   [modal]="true"
-  [draggable]="false"
-  [resizable]="false"
-  styleClass="min-w-[80vw]"
+  [open]="visible()"
+  [size]="{ minWidth: '80vw' }"
+  [title]="translations.users_notificationDialog_dialogTitle()"
+  (openChange)="visible.set($event)"
 >
-  <div class="flex flex-col gap-4" [formGroup]="form">
+  <div class="flex flex-col gap-4 pt-2" [formGroup]="form">
     <div>
       {{ translations.users_notificationDialog_sendTo(user()) }}
     </div>
 
-    <span class="p-float-label">
+    <jig-input-field labelKind="on" [label]="translations.users_notificationDialog_title()">
       <input
-        pInputText
-        [id]="id('title')"
+        jigInput
+        data-testid="push-title"
         type="text"
         formControlName="title"
         autocomplete="off"
-        pAutoFocus
-        [autofocus]="true"
+        autofocus
         [placeholder]="translations.users_notificationDialog_titleDefault()"
       />
-      <label [htmlFor]="id('title')">{{ translations.users_notificationDialog_title() }}</label>
-    </span>
+    </jig-input-field>
 
-    <span class="p-float-label">
+    <jig-input-field labelKind="on" [label]="translations.users_notificationDialog_body()">
       <textarea
-        pInputTextarea
-        [id]="id('body')"
+        jigInput
+        data-testid="push-body"
         formControlName="body"
         autocomplete="off"
         [placeholder]="translations.users_notificationDialog_bodyDefault()"
       ></textarea>
-      <label [htmlFor]="id('body')">{{ translations.users_notificationDialog_body() }}</label>
-    </span>
+    </jig-input-field>
   </div>
-  <ng-template pTemplate="footer">
-    <p-button
-      [disabled]="isLoading()"
-      [text]="true"
-      label="{{ translations.shared_cancel() }}"
-      (onClick)="close()"
-    />
-    <p-button
-      [disabled]="isLoading()"
-      label="{{ translations.shared_send() }}"
-      (onClick)="submit()"
-    />
+  <ng-template #footer>
+    <div class="app-dialog-footer">
+      <button jigButton kind="text" type="button" [disabled]="isLoading()" (click)="close()">
+        {{ translations.shared_cancel() }}
+      </button>
+      <button
+        jigButton
+        data-testid="push-send"
+        type="button"
+        [disabled]="isLoading()"
+        (click)="submit()"
+      >
+        {{ translations.shared_send() }}
+      </button>
+    </div>
   </ng-template>
-</p-dialog>
+</jig-dialog>

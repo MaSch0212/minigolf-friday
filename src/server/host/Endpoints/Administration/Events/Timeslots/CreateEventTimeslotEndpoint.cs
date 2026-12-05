@@ -101,7 +101,7 @@ public class CreateEventTimeslotEndpoint(
         };
         databaseContext.EventTimeslots.Add(timeslot);
         await databaseContext.SaveChangesAsync(ct);
-        await SendAsync(new(eventMapper.Map(timeslot)), 201, ct);
+        await Send.ResponseAsync(new(eventMapper.Map(timeslot)), 201, ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventTimeslotChanged(

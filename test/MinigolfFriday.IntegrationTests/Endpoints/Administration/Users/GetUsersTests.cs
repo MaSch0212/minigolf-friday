@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Users;
 public class GetUsersTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetUsers_Single_Success(DatabaseProvider databaseProvider)
+    public async Task GetUsers_Single_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var (user, _) = await sut.User().BuildAsync();
 
         var response = await sut.AppClient.GetUsersAsync();
@@ -16,10 +15,9 @@ public class GetUsersTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task Getusers_Multiple_Success(DatabaseProvider databaseProvider)
+    public async Task Getusers_Multiple_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var users = await sut.User().BuildAsync(3);
         var userWithPrefs = await sut.User()
             .WithAvoidedPlayers(users[0].User.Id)
@@ -30,9 +28,8 @@ public class GetUsersTests
 
         response
             .Users.Should()
-            .BeEquivalentTo(
-                [.. users.Select(x => x.User), userWithPrefs.User],
-                o => o.WithoutStrictOrdering()
+            .BeEquivalentTo([.. users.Select(x => x.User), userWithPrefs.User], o =>
+                o.WithoutStrictOrdering()
             );
     }
 }

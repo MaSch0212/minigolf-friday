@@ -1,15 +1,22 @@
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptorsFromDi,
+  withXhr,
+} from '@angular/common/http';
 import {
   ApplicationConfig,
-  provideExperimentalZonelessChangeDetection,
+  provideZonelessChangeDetection,
   isDevMode,
-  APP_INITIALIZER,
+  provideAppInitializer,
   inject,
   Injector,
 } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { provideJigControls } from '@awdlab/jig/api/ng';
+import { withDefaultIcons } from '@awdlab/jig/default-icons';
+import { withToasts } from '@awdlab/jig/toast';
 import { provideRouterStore, routerReducer } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
@@ -28,13 +35,25 @@ import { AuthService } from './services/auth.service';
 import { ThemeService } from './services/theme.service';
 import { UpdateService } from './services/update.service';
 import { WebPushService } from './services/web-push.service';
+import { appTheme } from './theme';
+import { animationsDisabled } from './utils/automation.utils';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideExperimentalZonelessChangeDetection(),
+    provideZonelessChangeDetection(),
     provideRouter(routes),
-    provideAnimations(),
-    provideHttpClient(withInterceptorsFromDi()),
+    provideJigControls(
+      {
+        theme: { preset: appTheme },
+        disableAnimations: animationsDisabled(),
+        defaults: { inputField: { showRequiredMarker: true } },
+        // The translate service owns <html lang>.
+        syncDocumentLang: false,
+      },
+      withDefaultIcons(),
+      withToasts()
+    ),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideApi({ rootUrl: '' }),
     provideStore({
       router: routerReducer,
@@ -61,19 +80,13 @@ export const appConfig: ApplicationConfig = {
       multi: true,
       useClass: AuthInterceptor,
     },
-    {
-      provide: APP_INITIALIZER,
-      multi: true,
-      useFactory: () => {
-        inject(UpdateService);
-        inject(ThemeService);
-        const authService = inject(AuthService);
-        const injector = inject(Injector);
-        return async () => {
-          await authService.init();
-          injector.get(WebPushService);
-        };
-      },
-    },
+    provideAppInitializer(async () => {
+      inject(UpdateService);
+      inject(ThemeService);
+      const authService = inject(AuthService);
+      const injector = inject(Injector);
+      await authService.init();
+      injector.get(WebPushService);
+    }),
   ],
 };

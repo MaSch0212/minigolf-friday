@@ -1,15 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ViewChild,
   computed,
   effect,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
 
 import { isActionBusy } from '../../../+state/action-state';
 import { addEventAction, selectEventsActionState } from '../../../+state/events';
@@ -18,8 +18,7 @@ import { EventFormComponent } from '../event-form/event-form.component';
 
 @Component({
   selector: 'app-create-event-dialog',
-  standalone: true,
-  imports: [ButtonModule, DialogModule, EventFormComponent],
+  imports: [EventFormComponent, JigButton, JigDialog],
   templateUrl: './create-event-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -32,22 +31,19 @@ export class CreateEventDialogComponent {
   protected readonly isBusy = computed(() => isActionBusy(this.actionState()));
   protected readonly visible = signal(false);
 
-  @ViewChild('form')
-  protected readonly form!: EventFormComponent;
+  // Effects run before the view exists the first time, so the form can still be missing.
+  private readonly _form = viewChild<EventFormComponent>('form');
 
   constructor() {
-    effect(
-      () => {
-        if (this.actionState().state === 'success') {
-          this.visible.set(false);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.actionState().state === 'success') {
+        this.visible.set(false);
+      }
+    });
 
     effect(() => {
       if (!this.visible()) {
-        this.form.reset();
+        this._form()?.reset();
       }
     });
   }

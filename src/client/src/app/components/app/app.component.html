@@ -6,7 +6,7 @@
 
 <main class="relative min-h-0 grow px-2">
   <router-outlet />
-  <div class="pointer-events-none absolute bottom-0 right-4 text-xs opacity-25">{{ version }}</div>
+  <div class="pointer-events-none absolute right-4 bottom-0 text-xs opacity-25">{{ version }}</div>
 </main>
 
 <footer>
@@ -14,7 +14,4 @@
 </footer>
 
 <app-notification-prompt-dialog />
-
-<!-- Overlay registrations -->
-<p-toast />
-<p-confirmDialog />
+<app-confirm-dialog />

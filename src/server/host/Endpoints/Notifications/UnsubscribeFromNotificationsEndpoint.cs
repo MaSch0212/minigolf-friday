@@ -52,7 +52,7 @@ public class UnsubscribeFromNotificationsEndpoint(
         await databaseContext
             .UserPushSubscriptions.Where(x => x.Endpoint == req.Endpoint)
             .ExecuteDeleteAsync(ct);
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.UserChanged(
                 idService.User.Encode(userId),

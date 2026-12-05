@@ -4,17 +4,16 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Timesl
 public class CreateEventTimeslotTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateEventTimeslot_Success(DatabaseProvider databaseProvider)
+    public async Task CreateEventTimeslot_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event().BuildAsync();
 
         var request = new CreateEventTimeslotRequest
         {
             Time = new TimeSpan(1, 2, 3),
-            MapId = map.Id
+            MapId = map.Id,
         };
         var timeslot = (await sut.AppClient.CreateEventTimeslotAsync(@event.Id, request)).Timeslot;
 
@@ -29,10 +28,9 @@ public class CreateEventTimeslotTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateEventTimeslot_WithFallback_Success(DatabaseProvider databaseProvider)
+    public async Task CreateEventTimeslot_WithFallback_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event().BuildAsync();
 
@@ -40,7 +38,7 @@ public class CreateEventTimeslotTests
         {
             Time = new TimeSpan(1, 2, 3),
             MapId = map.Id,
-            IsFallbackAllowed = true
+            IsFallbackAllowed = true,
         };
         var timeslot = (await sut.AppClient.CreateEventTimeslotAsync(@event.Id, request)).Timeslot;
 

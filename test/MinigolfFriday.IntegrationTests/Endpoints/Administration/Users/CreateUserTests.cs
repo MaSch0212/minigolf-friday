@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Users;
 public class CreateUserTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateUser_Success(DatabaseProvider databaseProvider)
+    public async Task CreateUser_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
 
         var request = new CreateUserRequest() { Alias = "MyUser", Roles = [Role.Player] };
         var createResponse = await sut.AppClient.CreateUserAsync(request);
@@ -21,17 +20,16 @@ public class CreateUserTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateUser_WithPreferences_Success(DatabaseProvider databaseProvider)
+    public async Task CreateUser_WithPreferences_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var users = await sut.User().BuildAsync(2);
 
         var request = new CreateUserRequest()
         {
             Alias = "MyUser",
             Roles = [Role.Player],
-            PlayerPreferences = new() { Avoid = [users[0].User.Id], Prefer = [users[1].User.Id] }
+            PlayerPreferences = new() { Avoid = [users[0].User.Id], Prefer = [users[1].User.Id] },
         };
         var createResponse = await sut.AppClient.CreateUserAsync(request);
 
@@ -44,10 +42,9 @@ public class CreateUserTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateUser_NoToken_Unauthorized(DatabaseProvider databaseProvider)
+    public async Task CreateUser_NoToken_Unauthorized()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         sut.AppClient.Token = null;
 
         var request = new CreateUserRequest() { Alias = "MyUser", Roles = [Role.Player] };
@@ -57,10 +54,9 @@ public class CreateUserTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateUser_NoAdmin_Forbidden(DatabaseProvider databaseProvider)
+    public async Task CreateUser_NoAdmin_Forbidden()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
 
         var request = new CreateUserRequest() { Alias = "MyUser", Roles = [Role.Player] };

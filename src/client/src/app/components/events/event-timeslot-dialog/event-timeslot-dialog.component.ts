@@ -10,13 +10,15 @@ import {
   untracked,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
+import { transformToJigItems } from '@awdlab/jig/api';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMaskInput } from '@awdlab/jig/mask-input';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSelect } from '@awdlab/jig/select';
+import { JigSwitch } from '@awdlab/jig/switch';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { CalendarModule } from 'primeng/calendar';
-import { DialogModule } from 'primeng/dialog';
-import { DropdownModule } from 'primeng/dropdown';
-import { InputSwitchModule } from 'primeng/inputswitch';
-import { MessagesModule } from 'primeng/messages';
 
 import { hasActionFailed, isActionBusy } from '../../../+state/action-state';
 import {
@@ -26,30 +28,25 @@ import {
 } from '../../../+state/events';
 import { mapSelectors } from '../../../+state/maps';
 import { keepMapsLoaded } from '../../../+state/maps/maps.utils';
+import { ClearableSelectDirective } from '../../../directives/clearable-select.directive';
 import { ErrorTextDirective } from '../../../directives/error-text.directive';
 import { Event, EventTimeslot } from '../../../models/parsed-models';
 import { TranslateService } from '../../../services/translate.service';
-import {
-  compareTimes,
-  dateWithTime,
-  getTimeFromDate,
-  roundToNextHour,
-  timeToString,
-} from '../../../utils/date.utils';
+import { compareTimes, getTimeFromDate, parseTime, timeToString } from '../../../utils/date.utils';
 import { selectSignal } from '../../../utils/ngrx.utils';
-import { hasTouchScreen } from '../../../utils/user-agent.utils';
 
 @Component({
   selector: 'app-event-timeslot-dialog',
-  standalone: true,
   imports: [
-    ButtonModule,
-    CalendarModule,
-    DialogModule,
-    DropdownModule,
+    ClearableSelectDirective,
     ErrorTextDirective,
-    InputSwitchModule,
-    MessagesModule,
+    JigButton,
+    JigDialog,
+    JigInputField,
+    JigMaskInput,
+    JigMessage,
+    JigSelect,
+    JigSwitch,
     ReactiveFormsModule,
   ],
   templateUrl: './event-timeslot-dialog.component.html',
@@ -62,24 +59,28 @@ export class EventTimeslotDialogComponent {
   private readonly _injector = inject(Injector);
 
   public readonly event = input.required<Event>();
+  /** The timeslot `open` edits when it is not given one; without any, a new one is created. */
   public readonly timeslot = input<EventTimeslot | null>(null);
 
   protected readonly translations = inject(TranslateService).translations;
-  protected readonly hasTouchScreen = hasTouchScreen;
 
+  protected readonly editedTimeslot = signal<EventTimeslot | null>(null);
   protected readonly actionState = selectSignal(
-    computed(() => selectEventsActionState(this.timeslot() ? 'updateTimeslot' : 'addTimeslot'))
+    computed(() =>
+      selectEventsActionState(this.editedTimeslot() ? 'updateTimeslot' : 'addTimeslot')
+    )
   );
   protected readonly hasFailed = computed(() => hasActionFailed(this.actionState()));
   protected readonly isBusy = computed(() => isActionBusy(this.actionState()));
   protected readonly visible = signal(false);
   protected readonly maps = this._store.selectSignal(mapSelectors.selectAll);
-  protected readonly roundedRegistrationDeadline = computed(() =>
-    roundToNextHour(this.event().registrationDeadline)
+  protected readonly mapItems = computed(() =>
+    transformToJigItems(this.maps(), { label: 'name', value: 'id' })
   );
 
   protected readonly form = this._formBuilder.group({
-    time: this._formBuilder.control<Date | null>(null, [
+    /** `HH:mm` */
+    time: this._formBuilder.control<string | null>(null, [
       Validators.required,
       this.getTimeValidator(),
     ]),
@@ -88,48 +89,40 @@ export class EventTimeslotDialogComponent {
   });
 
   constructor() {
-    effect(
-      () => {
-        if (this.actionState().state === 'success') {
-          this.visible.set(false);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.actionState().state === 'success') {
+        this.visible.set(false);
+      }
+    });
 
-    effect(
-      () => {
-        if (!this.visible()) {
-          this.form.reset();
-          this.form.controls.mapId.markAsPristine();
-          this.form.controls.time.enable();
-        }
+    effect(() => {
+      if (!this.visible()) {
+        this.form.reset();
+        this.form.controls.mapId.markAsPristine();
+        this.form.controls.time.enable();
+      }
 
-        const timeslot = untracked(() => this.timeslot());
-        if (this.visible() && timeslot) {
-          untracked(() =>
-            this.form.setValue({
-              time: dateWithTime(new Date(), timeslot.time),
-              mapId: timeslot.mapId ?? null,
-              isFallbackAllowed: timeslot.isFallbackAllowed,
-            })
-          );
-          this.form.controls.time.disable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+      const timeslot = untracked(() => this.editedTimeslot());
+      if (this.visible() && timeslot) {
+        untracked(() =>
+          this.form.setValue({
+            time: timeToString(timeslot.time, 'minutes'),
+            mapId: timeslot.mapId ?? null,
+            isFallbackAllowed: timeslot.isFallbackAllowed,
+          })
+        );
+        this.form.controls.time.disable();
+      }
+    });
 
-    effect(
-      () => {
-        this.event();
-        this.form.controls.time.updateValueAndValidity();
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      this.event();
+      this.form.controls.time.updateValueAndValidity();
+    });
   }
 
-  public open() {
+  public open(timeslot: EventTimeslot | null = this.timeslot()) {
+    this.editedTimeslot.set(timeslot);
     keepMapsLoaded({ injector: this._injector, enabled: this.visible });
 
     this.visible.set(true);
@@ -147,7 +140,7 @@ export class EventTimeslotDialogComponent {
     }
 
     const { time, mapId, isFallbackAllowed } = this.form.value;
-    const timeslot = this.timeslot();
+    const timeslot = this.editedTimeslot();
 
     if (timeslot) {
       this._store.dispatch(
@@ -161,11 +154,12 @@ export class EventTimeslotDialogComponent {
         })
       );
     } else {
-      if (!time) return;
+      const parsedTime = time ? parseTime(time) : null;
+      if (!parsedTime) return;
       this._store.dispatch(
         addEventTimeslotAction({
           eventId: event.id,
-          time: getTimeFromDate(time),
+          time: parsedTime,
           mapId: mapId ?? null,
           isFallbackAllowed: !!isFallbackAllowed,
         })
@@ -182,14 +176,14 @@ export class EventTimeslotDialogComponent {
         return null;
       }
 
-      if (!(control.value instanceof Date)) return null;
-      const time = getTimeFromDate(control.value);
+      const time = control.value ? parseTime(control.value) : null;
+      if (!time) return null;
 
       if (
         event.timeslots.some(
           t =>
             timeToString(t.time, 'minutes') === timeToString(time, 'minutes') &&
-            t.id !== this.timeslot()?.id
+            t.id !== this.editedTimeslot()?.id
         )
       ) {
         return { duplicateTimeslot: true };
