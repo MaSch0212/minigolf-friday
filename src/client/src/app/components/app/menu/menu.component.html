@@ -19,7 +19,7 @@
         class="app-icon-button text-xl min-[48rem]:!hidden"
         data-testid="admin-menu-toggle"
         type="button"
-        aria-label="Menu"
+        [attr.aria-label]="translations.nav_menu()"
         (click)="navMenu.toggle()"
       >
         <span class="i-[mdi--menu]"></span>

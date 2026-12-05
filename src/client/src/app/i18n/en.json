@@ -17,6 +17,7 @@
     "enableNotificationsDescription": "Do you want to receive notifications? You can later change this setting and can disable notifications at any time."
   },
   "nav": {
+    "menu": "Menu",
     "home": "Home",
     "events": "Events",
     "event": "Event",

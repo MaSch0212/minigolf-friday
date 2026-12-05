@@ -17,6 +17,7 @@
     "enableNotificationsDescription": "Möchten Sie Benachrichtigungen erhalten? Sie können diese Einstellung später ändern und die Benachrichtigungen jederzeit deaktivieren."
   },
   "nav": {
+    "menu": "Menü",
     "home": "Startseite",
     "events": "Veranstaltungen",
     "event": "Veranstaltung",
