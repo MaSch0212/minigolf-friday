@@ -100,10 +100,16 @@ The browser for the end-to-end tests is installed once by running
 | Client unit tests (Vitest)                    | `src/client` | `pnpm test`             |
 | End-to-end tests against the production build | `src/client` | `pnpm e2e`              |
 | End-to-end tests against `ng serve`           | `src/client` | `pnpm e2e:serve`        |
+| Smoke test against the Docker image           | `src/client` | `pnpm e2e:smoke`        |
 
 The end-to-end tests run against a stubbed backend (`src/client/e2e`). Tests that need the
 service worker are skipped on `ng serve`. Specs and page objects use the control harnesses in
-`e2e/controls`; only `e2e/controls/primeng` knows about PrimeNG.
+`e2e/controls`; only that folder knows about the UI library.
+
+The smoke test (`src/client/e2e/smoke`) stubs nothing: it starts the image built by `pnpm build`
+with an empty database on port 4320 and plays through an event with 38 players, from creating the
+maps to starting the event. It takes about three minutes, most of them waiting for the
+registration deadline. CI runs it before the image is published.
 
 Tests whose name starts with `[known bug]` are expected to fail (`test.fail` or `it.failing`),
 so they show as passed while the bug exists. They start failing once it is fixed; remove the

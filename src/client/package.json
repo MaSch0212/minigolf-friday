@@ -17,7 +17,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "e2e": "playwright test",
-    "e2e:serve": "playwright test -c playwright.serve.config.ts"
+    "e2e:serve": "playwright test -c playwright.serve.config.ts",
+    "e2e:smoke": "playwright test -c playwright.smoke.config.mts"
   },
   "private": true,
   "packageManager": "pnpm@12.24.0",

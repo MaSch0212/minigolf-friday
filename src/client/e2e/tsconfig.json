@@ -4,8 +4,14 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "rootDir": "..",
     "types": ["node"]
   },
-  "include": ["./**/*.ts", "../playwright.config.ts", "../playwright.serve.config.ts"]
+  "include": [
+    "./**/*.ts",
+    "../playwright.config.ts",
+    "../playwright.serve.config.ts",
+    "../playwright.smoke.config.mts"
+  ]
 }
