@@ -98,12 +98,7 @@ export class EventInstancesDialogComponent {
                 instance =>
                   [
                     instance.id,
-                    [
-                      ...(this.instances()
-                        .find(({ timeslot }) => timeslot.id === timeslot.id)
-                        ?.instances.filter(i => i.id !== instance.id) ?? []),
-                      this._removeItem,
-                    ],
+                    [...instances.filter(i => i.id !== instance.id), this._removeItem],
                   ] as [string, EventInstance[]]
               )
             ),

@@ -1,10 +1,7 @@
-import { Page } from '@playwright/test';
-
 import { stubLookups } from '../fixtures/admin';
 import { aTimeslot, anEvent } from '../fixtures/data';
 import { expect, test } from '../fixtures/test';
 import { EventDetailsPage } from '../pages/event-details.page';
-import { ApiStubs } from '../../src/app/api/stubs';
 
 const players = ['alice', 'bob', 'carol'];
 const groups = [
@@ -89,7 +86,7 @@ test('moves, removes and adds players of groups', async ({ page, api }) => {
     .toEqual([{ isEditing: true }, { isEditing: false }]);
 });
 
-async function openMoveOptionsOfSecondTimeslot(page: Page, api: ApiStubs) {
+test('offers the groups of the same timeslot when moving a player', async ({ page, api }) => {
   const twoSlots = closed([
     aTimeslot({ playerIds: players, instances: groups }),
     aTimeslot({
@@ -109,27 +106,7 @@ async function openMoveOptionsOfSecondTimeslot(page: Page, api: ApiStubs) {
   await details.editGroups.click();
   await details.groupsDialog.group('ghi').editPlayer('Alice').click();
 
-  return details.groupsDialog.moveOptions.item;
-}
-
-// Known bug, not fixed here: the move options are always built from the first timeslot. The
-// first test pins what happens today, so that the expected failure cannot hide other breakage.
-test('offers the groups of the first timeslot when moving a player of the second', async ({
-  page,
-  api,
-}) => {
-  const options = await openMoveOptionsOfSecondTimeslot(page, api);
-
-  await expect(options).toHaveText(['abc', 'def', 'Remove'], { ignoreCase: true });
-});
-
-test('[known bug] offers the groups of the same timeslot when moving a player', async ({
-  page,
-  api,
-}) => {
-  test.fail(true, 'Known bug: move options are always built from the first timeslot.');
-
-  const options = await openMoveOptionsOfSecondTimeslot(page, api);
-
-  await expect(options).toHaveText(['jkl', 'Remove'], { ignoreCase: true });
+  await expect(details.groupsDialog.moveOptions.item).toHaveText(['jkl', 'Remove'], {
+    ignoreCase: true,
+  });
 });
