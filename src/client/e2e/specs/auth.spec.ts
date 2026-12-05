@@ -49,22 +49,9 @@ test('signs in with the password, stays signed in and signs out', async ({ page,
   });
 });
 
-// Pins what happens today, so that the expected failure below cannot hide other breakage.
-test('lands on the events page after signing in from a deep link', async ({ page }) => {
+test('returns to the requested page after signing in', async ({ page }) => {
   await page.goto('/manage/maps');
-  await expect(page).toHaveURL('/login');
-
-  await new LoginPage(page).signIn('secret');
-
-  await expect(page).toHaveURL('/events');
-});
-
-test('[known bug] returns to the requested page after signing in', async ({ page }) => {
-  // Known bug, not fixed here: when signed out, the anonymous `/.well-known` request goes
-  // through the auth interceptor, which signs out and navigates to `/login` without the
-  // `returnUrl`. Signing in then lands on the events page.
-  test.fail(true, 'Known bug: a signed out visitor loses the returnUrl.');
-  await page.goto('/manage/maps');
+  await expect(page).toHaveURL('/login?returnUrl=%2Fmanage%2Fmaps');
 
   await new LoginPage(page).signIn('secret');
 

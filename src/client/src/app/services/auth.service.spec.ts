@@ -95,6 +95,16 @@ describe('AuthService', () => {
     expect(api.getToken).toHaveBeenCalledTimes(2);
   });
 
+  it('leaves a visitor who is not signed in where they are', async () => {
+    const { service, router, api } = setup();
+    await service.init();
+
+    await service.ensureTokenNotExpired();
+
+    expect(api.getToken).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
   it('signs out, running registered actions first', async () => {
     const { service, router } = setup();
     await service.signIn('secret');
