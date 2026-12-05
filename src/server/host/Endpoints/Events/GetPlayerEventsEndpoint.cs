@@ -71,10 +71,12 @@ public class GetPlayerEventsEndpoint(
         if (continuation != null)
             query = query.Where(x => x.Date < continuation);
 
+        // Staged events are left out before the page is cut, or a page comes up short and looks
+        // like the last one.
         var events = await query
+            .Where(x => !x.Staged)
             .OrderByDescending(x => x.Date)
             .Take(req.Amount)
-            .Where(x => !x.Staged)
             .Select(x => playerEventMapper.Map(x, userId))
             .ToArrayAsync(ct);
 
