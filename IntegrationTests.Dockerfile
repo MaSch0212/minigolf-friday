@@ -6,6 +6,8 @@ ARG CONFIGURATION=Release
 RUN apk update
 RUN apk add --no-cache icu-libs
 RUN apk add --no-cache icu-data-full
+# The base image switches ICU off, but the notification texts need the German and English cultures.
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 
 WORKDIR /app
 EXPOSE 80
