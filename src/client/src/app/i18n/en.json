@@ -83,7 +83,7 @@
     "editGroups": "Edit groups",
     "groupsNotEditableByBuiltInAdmin": "The built-in admin cannot edit groups. Sign in with a user that has the administrator role.",
     "rebuildGroups": "Rebuild groups",
-    "commit": "commit event",
+    "commit": "Commit event",
     "staged": "staged",
     "facebookLink": "Facebook link",
     "visitFacebookLink": "View Facebook Event",
@@ -109,7 +109,7 @@
         "message": "Do you really want to remove the player from this timeslot?",
         "playerRemoved": "Player has been removed from this timeslot",
         "error": {
-          "playerRemoved": "Error while removing Ppayer from timeslot"
+          "playerRemoved": "Error while removing player from timeslot"
         }
       },
       "error": {
@@ -129,9 +129,9 @@
       }
     },
     "updateTimeslotDialog": {
-      "title": "Zeitslot bearbeiten",
+      "title": "Edit timeslot",
       "error": {
-        "save": "Fehler beim Speichern des Zeitslots."
+        "save": "Failed to save timeslot."
       }
     },
     "deleteDialog": {
@@ -152,7 +152,7 @@
     },
     "commitDialog": {
       "title": "Commit event",
-      "text": "Do you really want to release the event {{date}}? The time slots can no longer be adjusted and players will be notified of a new event"
+      "text": "Do you really want to release the event {{date}}? The time slots can no longer be adjusted and players will be notified of a new event."
     },
     "instancesDialog": {
       "title": "Event instances",
@@ -229,7 +229,7 @@
     },
     "notificationDialog": {
       "dialogTitle": "Notify player",
-      "sendTo": "senden an \"{{alias}}\"",
+      "sendTo": "send to \"{{alias}}\"",
       "title": "title",
       "titleDefault": "test notification",
       "body": "body",
@@ -257,7 +257,7 @@
     "registeredPlayers": "Registered players",
     "playerAmount": "Player count",
     "fallbackTimeslot": "Fallback timeslot",
-    "fallbackTimeslotDescription": "This timeslot is not as popular as the others. It can happend that if too few peaple register for this timeslot, it will not take place. Therefore you can specify a fallback timeslot that will be used if this timeslot is canceled.",
+    "fallbackTimeslotDescription": "This timeslot is not as popular as the others. It can happen that if too few people register for this timeslot, it will not take place. Therefore you can specify a fallback timeslot that will be used if this timeslot is canceled.",
     "noFallbackTimeslot": "None",
     "games": "Games",
     "time": "Time",
@@ -274,7 +274,7 @@
       "registration": "Failed to update your registrations."
     },
     "warning": {
-      "noFallbackTimeslot": "Without a fallback timeslot your might not get into a game."
+      "noFallbackTimeslot": "Without a fallback timeslot you might not get into a game."
     }
   },
   "shared": {

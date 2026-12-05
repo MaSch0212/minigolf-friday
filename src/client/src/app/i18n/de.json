@@ -45,7 +45,7 @@
         "text": "Testbenachrichtigung"
       },
       "errors": {
-        "notSupported": "Benachrichtigungen werden von diesem Browser nicht unterstützt. Gegenebenfalls muss die Webseite auf dem Home-Bildschirm installiert werden.",
+        "notSupported": "Benachrichtigungen werden von diesem Browser nicht unterstützt. Gegebenenfalls muss die Webseite auf dem Home-Bildschirm installiert werden.",
         "notGranted": {
           "title": "Erlaubnis über Benachrichtigungen nicht erteilt",
           "description": "Um Benachrichtigungen erhalten zu können, musst du dies in den Systemeinstellungen aktivieren, oder die App erneut installieren."
@@ -54,9 +54,9 @@
       "notify": {
         "title": "Benachrichtigen, wenn...",
         "eventPublish": "eine Veranstaltung veröffentlicht wird",
-        "eventStart": "eine Veranstaltung startet bei der ich angemeldet bin",
-        "eventUpdated": "eine Veranstaltung aktualisiert wird bei der ich angemeldet bin",
-        "timeslotStart": "ein Zeitslot startet bei dem ich angemeldet bin"
+        "eventStart": "eine Veranstaltung startet, bei der ich angemeldet bin",
+        "eventUpdated": "eine Veranstaltung aktualisiert wird, bei der ich angemeldet bin",
+        "timeslotStart": "ein Zeitslot startet, bei dem ich angemeldet bin"
       }
     },
     "signOut": "Abmelden",
@@ -109,11 +109,11 @@
         "message": "Möchtest du den Spieler wirklich aus dem Zeitslot entfernen?",
         "playerRemoved": "Spieler wurde aus diesem Zeitslot entfernt",
         "error": {
-          "playerRemoved": "Fehler beim entfernen aufgetreten."
+          "playerRemoved": "Fehler beim Entfernen des Spielers aus dem Zeitslot."
         }
       },
       "error": {
-        "playerAdded": "Fehler beim hinzufpgen aufgetreten."
+        "playerAdded": "Fehler beim Hinzufügen des Spielers zum Zeitslot."
       }
     },
     "createDialog": {
@@ -152,7 +152,7 @@
     },
     "commitDialog": {
       "title": "Veranstaltung freigeben",
-      "text": "Möchtest du die Veranstlaung {{date}} wirklich freigeben? Die Zeitfenster können nicht mehr angepasst werden und die Spieler werden über ein neues Event benachrichtigt"
+      "text": "Möchtest du die Veranstaltung {{date}} wirklich freigeben? Die Zeitfenster können nicht mehr angepasst werden und die Spieler werden über ein neues Event benachrichtigt."
     },
     "instancesDialog": {
       "title": "Veranstaltungs-Instanzen",
@@ -174,7 +174,7 @@
       "start": "Fehler beim Starten der Veranstaltung.",
       "buildGroups": "Fehler beim Bilden der Gruppen.",
       "changeGroups": "Fehler beim Ändern der Gruppen.",
-      "setEditingInstances": "Fehler beim beanspruchen der Bearbeitung der Gruppen."
+      "setEditingInstances": "Fehler beim Beanspruchen der Bearbeitung der Gruppen."
     }
   },
   "maps": {
@@ -228,7 +228,7 @@
       "load": "Fehler beim Laden der Benutzer."
     },
     "notificationDialog": {
-      "dialogTitle": "Spieler Benachrichtigen",
+      "dialogTitle": "Spieler benachrichtigen",
       "sendTo": "senden an \"{{alias}}\"",
       "title": "Titel",
       "titleDefault": "Testbenachrichtigung",
@@ -265,7 +265,7 @@
     "map": "Bahn",
     "noGames": {
       "general": "Keine Spiele verfügbar.",
-      "registered": "Der/die Zeitslot(s) für die du angemeldet bist, finden nicht statt, da sich zu wenig Spieler dafür angemeldet haben.",
+      "registered": "Der/die Zeitslot(s), für die du angemeldet bist, finden nicht statt, da sich zu wenig Spieler dafür angemeldet haben.",
       "notRegistered": "Du hast dich für keinen Zeitslot angemeldet."
     },
     "error": {
