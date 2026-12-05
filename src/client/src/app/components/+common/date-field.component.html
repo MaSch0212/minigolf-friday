@@ -1,0 +1,53 @@
+<div class="app-field">
+  <jig-input-field labelKind="on" [label]="label()">
+    <jig-calendar
+      #calendar
+      [attr.data-testid]="testId()"
+      [formControl]="control()"
+      [format]="format()"
+      [showTime]="showTime()"
+      [firstDayOfWeek]="firstDayOfWeek()"
+    />
+    @if (hasTouchScreen()) {
+      <button
+        jigButton
+        jigButtonInline
+        kind="icon"
+        type="button"
+        [attr.aria-label]="label()"
+        [attr.data-testid]="testId() + '-picker'"
+        [disabled]="control().disabled"
+        (click)="pickerOpen.set(true)"
+      >
+        <span class="i-[mdi--calendar-edit]"></span>
+      </button>
+    }
+  </jig-input-field>
+  <small [formControlErrors]="control().errors"></small>
+</div>
+
+<!-- Only there while open: a closed dialog would still sit inside a surrounding one. -->
+@if (pickerOpen()) {
+  <jig-dialog
+    closeBy="any"
+    [modal]="true"
+    [open]="true"
+    [title]="label()"
+    (openChange)="pickerOpen.set($event)"
+  >
+    <jig-calendar
+      [inline]="true"
+      [showTime]="showTime()"
+      [firstDayOfWeek]="firstDayOfWeek()"
+      [value]="control().value"
+      (valueChange)="pick($event)"
+    />
+    <ng-template #footer>
+      <div class="app-dialog-footer">
+        <button jigButton type="button" (click)="pickerOpen.set(false)">
+          {{ translations.shared_done() }}
+        </button>
+      </div>
+    </ng-template>
+  </jig-dialog>
+}

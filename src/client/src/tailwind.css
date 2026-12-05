@@ -1,0 +1,71 @@
+/* Same order as in styles.scss: Tailwind has to stay above jig's theme and the app styles. */
+@layer base, jig, components, utilities, tw;
+
+/* No preflight: jig and the app styles bring their own base styles. */
+@import 'tailwindcss/theme.css' layer(tw);
+@import 'tailwindcss/utilities.css' layer(tw) source(none);
+
+@source './index.html';
+@source './app';
+
+@plugin '@iconify/tailwind4' {
+  prefix: 'i';
+  override-only: true;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Only xs exists, so that is the only breakpoint variant that does anything. */
+  --breakpoint-*: initial;
+  --breakpoint-xs: 20rem;
+
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
+
+  --shadow-focus: 0 0 0 0.2rem;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-surface-a: var(--jig-color-background);
+  --color-surface-b: var(--jig-color-surface-50);
+  --color-surface-c: var(--app-surface-c);
+  --color-surface-d: var(--jig-color-border);
+  --color-surface-50: var(--app-surface-50);
+  --color-surface-100: var(--jig-color-surface-100);
+  --color-text-color: var(--jig-color-text);
+  --color-primary: var(--jig-color-primary-500);
+  --color-primary-text: var(--jig-color-primary-500-contrast);
+  --color-danger: var(--jig-color-error-500);
+  --color-warning: var(--jig-color-warning-500);
+  --color-blue-500: #3b82f6;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-500: #22c55e;
+  --color-green-900: #14532d;
+  --color-red-500: #ef4444;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+}
+
+@utility absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@utility absolute-center-x {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@utility absolute-center-y {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}

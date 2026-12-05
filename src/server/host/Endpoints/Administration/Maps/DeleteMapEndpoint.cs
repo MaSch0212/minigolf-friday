@@ -54,7 +54,7 @@ public class DeleteMapEndpoint(
             databaseContext.Maps.Remove(info.Map);
 
         await databaseContext.SaveChangesAsync(ct);
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.MapChanged(

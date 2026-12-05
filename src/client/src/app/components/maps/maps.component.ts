@@ -1,14 +1,12 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
+import { JigButton } from '@awdlab/jig/button';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSpinner } from '@awdlab/jig/spinner';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessagesModule } from 'primeng/messages';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 import { MapDialogComponent } from './map-dialog/map-dialog.component';
 import { MapItemComponent } from './map-item/map-item.component';
@@ -16,6 +14,8 @@ import { hasActionFailed, isActionBusy } from '../../+state/action-state';
 import { mapSelectors, removeMapAction, selectMapsActionState } from '../../+state/maps';
 import { keepMapsLoaded } from '../../+state/maps/maps.utils';
 import { MinigolfMap } from '../../models/parsed-models';
+import { ConfirmService } from '../../services/confirm.service';
+import { ToastService } from '../../services/toast.service';
 import { TranslateService } from '../../services/translate.service';
 import { notNullish } from '../../utils/common.utils';
 import { selectSignal } from '../../utils/ngrx.utils';
@@ -29,16 +29,14 @@ function mapMatchesFilter(
 
 @Component({
   selector: 'app-maps',
-  standalone: true,
   imports: [
-    ButtonModule,
-    CommonModule,
-    FormsModule,
-    InputTextModule,
+    JigButton,
+    JigInput,
+    JigInputField,
+    JigMessage,
+    JigSpinner,
     MapDialogComponent,
     MapItemComponent,
-    MessagesModule,
-    ProgressSpinnerModule,
   ],
   templateUrl: './maps.component.html',
   styleUrl: './maps.component.scss',
@@ -47,8 +45,8 @@ function mapMatchesFilter(
 export class MapsComponent {
   private readonly _store = inject(Store);
   private readonly _allMaps = selectSignal(mapSelectors.selectAll);
-  private readonly _confirmationService = inject(ConfirmationService);
-  private readonly _messageService = inject(MessageService);
+  private readonly _confirmService = inject(ConfirmService);
+  private readonly _toastService = inject(ToastService);
 
   private readonly _actionState = selectSignal(selectMapsActionState('load'));
 
@@ -71,17 +69,18 @@ export class MapsComponent {
       );
   }
 
-  protected deleteMap(map: MinigolfMap) {
-    this._confirmationService.confirm({
+  protected async deleteMap(map: MinigolfMap) {
+    const accepted = await this._confirmService.confirm({
       header: this.translations.maps_deleteDialog_title(),
       message: this.translations.maps_deleteDialog_text(map),
       acceptLabel: this.translations.shared_delete(),
-      acceptButtonStyleClass: 'p-button-danger',
-      acceptIcon: 'p-button-icon-left i-[mdi--delete]',
+      danger: true,
+      acceptIcon: 'i-[mdi--delete]',
       rejectLabel: this.translations.shared_cancel(),
-      rejectButtonStyleClass: 'p-button-text',
-      accept: () => this._store.dispatch(removeMapAction({ mapId: map.id })),
     });
+    if (!accepted) return;
+
+    this._store.dispatch(removeMapAction({ mapId: map.id }));
   }
 
   private filterMaps(maps: (MinigolfMap | undefined)[], filter: string): MinigolfMap[] {
@@ -93,7 +92,7 @@ export class MapsComponent {
   }
 
   private onMapDeletionFailed(map: MinigolfMap) {
-    this._messageService.add({
+    this._toastService.show({
       severity: 'error',
       summary: this.translations.maps_error_delete(),
       detail: this.translations.shared_tryAgainLater(map),

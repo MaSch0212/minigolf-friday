@@ -6,10 +6,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Auth;
 public class GetTokenTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetToken_Admin_Success(DatabaseProvider databaseProvider)
+    public async Task GetToken_Admin_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider, getAdminToken: false);
+        await using var sut = await Sut.CreateAsync(getAdminToken: false);
 
         var response = await sut.AppClient.GetTokenAsync(new() { LoginToken = "admin" });
 
@@ -20,10 +19,9 @@ public class GetTokenTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetToken_PlayerUser_Success(DatabaseProvider databaseProvider)
+    public async Task GetToken_PlayerUser_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().WithRoles([Role.Player]).BuildAsync();
         sut.AppClient.Token = null;
 
@@ -38,10 +36,9 @@ public class GetTokenTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetToken_AdminUser_Success(DatabaseProvider databaseProvider)
+    public async Task GetToken_AdminUser_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().WithRoles([Role.Player, Role.Admin]).BuildAsync();
         sut.AppClient.Token = null;
 
@@ -60,10 +57,9 @@ public class GetTokenTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetToken_InvalidLoginToken_Unauthorized(DatabaseProvider databaseProvider)
+    public async Task GetToken_InvalidLoginToken_Unauthorized()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider, getAdminToken: false);
+        await using var sut = await Sut.CreateAsync(getAdminToken: false);
 
         var getTokenCall = () => sut.AppClient.GetTokenAsync(new() { LoginToken = "abcdef" });
 

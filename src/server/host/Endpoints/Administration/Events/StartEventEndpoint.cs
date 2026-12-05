@@ -59,7 +59,7 @@ public class StartEventEndpoint(
                 IsStarted = x.StartedAt != null,
                 HasMissingMap = x
                     .Timeslots.Where(t => t.Instances.Count > 0)
-                    .Any(x => x.MapId == null)
+                    .Any(x => x.MapId == null),
             })
             .FirstOrDefaultAsync(ct);
 
@@ -111,7 +111,7 @@ public class StartEventEndpoint(
         await databaseContext
             .Events.Where(x => x.Id == eventId)
             .ExecuteUpdateAsync(x => x.SetProperty(x => x.StartedAt, now), ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventChanged(
@@ -150,7 +150,7 @@ public class StartEventEndpoint(
                             i.Players.Count
                         ))
                         .ToArray()
-                )
+                ),
             })
             .ToArrayAsync(ct);
         foreach (var notification in notifications)

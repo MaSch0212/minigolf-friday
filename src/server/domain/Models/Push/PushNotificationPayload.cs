@@ -6,7 +6,7 @@ public class PushNotificationPayload
     public required string Body { get; set; }
     public required string Lang { get; set; }
     public required IPushNotificationData Data { get; set; }
-    public string Icon { get; } = "icons/icon-512x512.png";
+    public string Icon { get; } = "icons/icon512_maskable.png";
     public int[] Vibrate { get; } = [100, 50, 100];
 
     private PushNotificationPayload() { }

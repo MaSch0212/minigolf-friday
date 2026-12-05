@@ -1,23 +1,25 @@
 @if (!isAuthInitialized()) {
-  <p-progressSpinner class="m-8 absolute-center" />
+  <jig-spinner class="absolute-center m-8" />
 } @else {
-  <div class="grid h-full grid-rows-[1fr,auto,2fr] overflow-auto py-4">
-    <p-card
-      class="row-start-2 mx-auto max-w-[600px]"
-      [header]="translations.login_loginTo({ appName: translations.title() })"
-    >
-      <div class="flex flex-col">
+  <div class="grid h-full grid-rows-[1fr_auto_2fr] overflow-auto py-4">
+    <div class="app-card row-start-2 mx-auto max-w-[600px]">
+      <div class="app-card-title">
+        {{ translations.login_loginTo({ appName: translations.title() }) }}
+      </div>
+      <div class="flex flex-col pt-3">
         <form class="flex flex-col gap-4" [formGroup]="loginForm" (ngSubmit)="login()">
-          <span class="p-float-label required">
-            <input
-              pInputText
-              type="password"
-              formControlName="loginToken"
-              (keyup.enter)="login()"
-            />
-            <label>{{ translations.shared_password() }}</label>
+          <div class="app-field">
+            <jig-input-field labelKind="floatOn" [label]="translations.shared_password()">
+              <input
+                jigInput
+                data-testid="login-password"
+                type="password"
+                formControlName="loginToken"
+                (keyup.enter)="login()"
+              />
+            </jig-input-field>
             <small [formControlErrors]="loginForm.controls.loginToken.errors"></small>
-          </span>
+          </div>
           @switch (loginResult()) {
             @case ('invalid-token') {
               <span class="text-danger">{{ translations.login_error_invalidCredentials() }}</span>
@@ -28,16 +30,15 @@
           }
           <div class="relative flex flex-row justify-end gap-2">
             @if (isLoggingIn()) {
-              <p-progressSpinner
-                class="left-0 absolute-center-y"
-                styleClass="size-12"
-                strokeWidth="5px"
-              />
+              <jig-spinner class="absolute-center-y left-0" thickness="5px" [size]="42" />
             }
-            <p-button icon="i-[mdi--login]" [label]="translations.login_login()" type="submit" />
+            <button jigButton data-testid="login-submit" type="submit">
+              <span class="i-[mdi--login]"></span>
+              {{ translations.login_login() }}
+            </button>
           </div>
         </form>
       </div>
-    </p-card>
+    </div>
   </div>
 }

@@ -45,8 +45,10 @@ public class ConfigureFastEndpointsConfig(
                     }
                 }
 
-                x.ProducesProblemDetails()
-                    .Produces(200, c.ResDtoType == typeof(object) ? null : c.ResDtoType);
+                x.ProducesProblemDetails();
+                // Endpoints without a response DTO answer with 200, not with the documented default 204.
+                if (c.ResDtoType == typeof(object))
+                    x.ClearDefaultProduces(204).Produces(200);
             });
             c.Summary(x =>
             {

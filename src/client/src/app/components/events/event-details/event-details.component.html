@@ -1,37 +1,36 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col gap-4 overflow-auto py-4">
   @if (hasFailed() || isBusy() || event()) {
-    <p-button
-      [label]="translations.shared_back()"
-      [pTooltip]="translations.events_backToEvents()"
-      [text]="true"
-      icon="i-[mdi--arrow-left]"
+    <a
+      jigButton
+      kind="text"
+      class="self-start"
+      [jigTooltip]="translations.events_backToEvents()"
       [routerLink]="['..']"
-    />
+      ><span class="i-[mdi--arrow-left]"></span> {{ translations.shared_back() }}</a
+    >
   }
 
   @if (isBusy()) {
-    <p-progressSpinner class="m-8 self-center" />
+    <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
-    <p-messages severity="error">
-      <ng-template pTemplate>
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
-        <span
-          >{{ translations.events_error_loadOne() }} {{ translations.shared_tryAgainLater() }}</span
-        >
-      </ng-template>
-    </p-messages>
+    <jig-message color="error">
+      <span class="mr-2 i-[mdi--close-circle-outline]"></span>
+      <span
+        >{{ translations.events_error_loadOne() }} {{ translations.shared_tryAgainLater() }}</span
+      >
+    </jig-message>
   } @else {
     @if (event(); as event) {
-      <p-card>
+      <section class="app-card" data-testid="event-info">
         <div class="flex flex-col items-center gap-4">
-          <div class="grid grid-cols-[auto,1fr] gap-x-4 gap-y-2">
+          <div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             <span>
-              <span class="i-[mdi--calendar-month] mr-2"></span>
+              <span class="mr-2 i-[mdi--calendar-month]"></span>
               <span class="truncate font-semibold">{{ translations.events_date() }}:</span>
             </span>
             <span>{{ event.date | date: 'mediumDate' : undefined : locale() }}</span>
             <span>
-              <span class="i-[mdi--sign-caution] mr-2"></span>
+              <span class="mr-2 i-[mdi--sign-caution]"></span>
               <span class="truncate font-semibold"
                 >{{ translations.events_registrationDeadline() }}:</span
               >
@@ -40,14 +39,21 @@
           </div>
           @if (canStart()) {
             <div class="flex flex-col gap-2">
-              <p-button
+              <button
+                jigButton
                 class="self-center"
-                icon="i-[mdi--play]"
-                [label]="translations.events_start()"
-                (onClick)="startEvent()"
-                [loading]="isStartBusy()"
-                [disabled]="!allowToStart()"
-              />
+                data-testid="event-start"
+                type="button"
+                [disabled]="!allowToStart() || isStartBusy()"
+                (click)="startEvent()"
+              >
+                @if (isStartBusy()) {
+                  <span class="animate-spin i-[mdi--loading]"></span>
+                } @else {
+                  <span class="i-[mdi--play]"></span>
+                }
+                {{ translations.events_start() }}
+              </button>
               @if (!hasInstances()) {
                 <small class="text-center text-warning">{{
                   translations.events_warning_notStartableNoInstances()
@@ -60,44 +66,48 @@
             </div>
           }
           @if (canCommit()) {
-            <p-button
+            <button
+              jigButton
               class="self-center"
-              icon="i-[mdi--play]"
-              [label]="translations.events_commit()"
-              (onClick)="commitEvent()"
-              [loading]="isStartBusy()"
-            />
+              data-testid="event-commit"
+              type="button"
+              [disabled]="isStartBusy()"
+              (click)="commitEvent()"
+            >
+              @if (isStartBusy()) {
+                <span class="animate-spin i-[mdi--loading]"></span>
+              } @else {
+                <span class="i-[mdi--play]"></span>
+              }
+              {{ translations.events_commit() }}
+            </button>
           }
         </div>
-      </p-card>
+      </section>
 
       <div class="mt-4 flex flex-row flex-wrap items-center gap-2">
         <h2 class="ml-4 grow">{{ translations.events_facebookLink() }}</h2>
-        <p-inputGroup class="w-auto">
+        <jig-button-group class="w-fit flex-none" orientation="horizontal">
           <button
+            jigButton
+            data-testid="event-link-edit"
             type="button"
-            pButton
-            [label]="
-              externalUri() && externalUri() !== undefined && externalUri()?.length !== 0
-                ? translations.shared_edit()
-                : translations.shared_add()
-            "
-            icon="i-[mdi--facebook]"
             (click)="modifyExternalUriDialog.open(externalUri())"
-          ></button>
+          >
+            <span class="i-[mdi--facebook]"></span>
+            {{ externalUri()?.length ? translations.shared_edit() : translations.shared_add() }}
+          </button>
           <button
+            jigButton
+            kind="secondary"
+            data-testid="event-link-open"
             type="button"
-            pButton
-            [outlined]="true"
-            icon="i-[mdi--arrow-right-circle]"
-            [disabled]="
-              externalUri() && externalUri() !== undefined && externalUri()?.length !== 0
-                ? false
-                : true
-            "
+            [disabled]="!externalUri()?.length"
             (click)="openExternalUri()"
-          ></button>
-        </p-inputGroup>
+          >
+            <span class="i-[mdi--arrow-right-circle]"></span>
+          </button>
+        </jig-button-group>
       </div>
 
       <div class="mt-4 flex flex-row items-center gap-2">
@@ -108,29 +118,33 @@
           <span class="i-[mdi--account]"></span> {{ playersAmount() }}
         </span>
         @if (!event.startedAt && event.staged) {
-          <p-button
-            [label]="translations.shared_add()"
-            icon="i-[mdi--plus]"
-            (onClick)="createTimeslotDialog.open()"
-          />
+          <button
+            jigButton
+            data-testid="timeslot-add"
+            type="button"
+            (click)="timeslotDialog.open()"
+          >
+            <span class="i-[mdi--plus]"></span> {{ translations.shared_add() }}
+          </button>
         }
       </div>
 
       <div class="rounded-lg border-[1px] border-solid border-surface-d bg-surface-a">
         @for (timeslot of timeslots(); track timeslot.id; let index = $index) {
           <div
+            data-testid="event-timeslot"
             class="flex min-w-0 flex-row items-center truncate border-0 border-solid border-surface-d px-4 py-2 leading-8 text-text-color no-underline hover:bg-surface-c"
             [class.border-t-[1px]]="index > 0"
-            pRipple
           >
             <a
+              data-testid="event-timeslot-link"
               class="min-w-0 grow gap-4 text-text-color no-underline"
               [routerLink]="['timeslots', timeslot.id]"
             >
               <div class="flex flex-row items-center gap-2">
                 <span class="i-[mdi--clock-time-four-outline]"></span>
                 @if (timeslot.isFallbackAllowed) {
-                  <span class="i-[mdi--arrow-up-down] -mx-2"></span>
+                  <span class="-mx-2 i-[mdi--arrow-up-down]"></span>
                 }
                 <span class="grow">
                   {{ timeslot.time.hour | number: '2.0-0' }}:{{
@@ -150,17 +164,18 @@
                 </span>
               </div>
             </a>
-            <p-button
-              class="-mr-2"
-              icon="i-[mdi--pencil]"
-              [text]="true"
-              [rounded]="true"
-              size="small"
-              [pTooltip]="translations.shared_edit()"
-              (onClick)="editTimeslotDialog.open()"
-            />
+            <button
+              jigButton
+              kind="text"
+              class="app-icon-button -mr-2"
+              data-testid="timeslot-edit"
+              type="button"
+              [jigTooltip]="translations.shared_edit()"
+              (click)="timeslotDialog.open(timeslot)"
+            >
+              <span class="i-[mdi--pencil]"></span>
+            </button>
           </div>
-          <app-event-timeslot-dialog #editTimeslotDialog [event]="event" [timeslot]="timeslot" />
         }
         @if (event.timeslots.length === 0) {
           <div class="px-4 py-2 text-center leading-8">
@@ -172,32 +187,48 @@
       @if (canBuildInstances()) {
         <div class="flex flex-row items-center pt-4">
           <h2 class="ml-4 grow">{{ translations.events_groups() }}</h2>
-          <p-inputGroup class="w-auto">
+          <jig-button-group class="w-fit flex-none" orientation="horizontal">
             @if (!event.startedAt) {
               <button
-                pButton
-                icon="i-[mdi--shuffle]"
-                [label]="
+                jigButton
+                data-testid="groups-build"
+                type="button"
+                [disabled]="isBuildBusy()"
+                (click)="buildInstances()"
+              >
+                @if (isBuildBusy()) {
+                  <span class="animate-spin i-[mdi--loading]"></span>
+                } @else {
+                  <span class="i-[mdi--shuffle]"></span>
+                }
+                {{
                   hasInstances()
                     ? translations.events_rebuildGroups()
                     : translations.events_buildGroups()
-                "
-                (click)="buildInstances()"
-                [loading]="isBuildBusy()"
-              ></button>
+                }}
+              </button>
             }
             @if (hasInstances()) {
               <button
-                pButton
-                icon="i-[mdi--pencil]"
-                [outlined]="true"
-                [pTooltip]="translations.events_editGroups()"
+                jigButton
+                kind="secondary"
+                data-testid="groups-edit"
+                type="button"
+                [jigTooltip]="translations.events_editGroups()"
+                [disabled]="isBuildBusy() || isBuiltInAdmin()"
                 (click)="instancesDialog.open(event)"
-                [loading]="isBuildBusy()"
-              ></button>
+              >
+                <span class="i-[mdi--pencil]"></span>
+              </button>
             }
-          </p-inputGroup>
+          </jig-button-group>
         </div>
+        @if (hasInstances() && isBuiltInAdmin()) {
+          <jig-message color="info" data-testid="groups-built-in-admin">
+            <span class="mr-2 i-[mdi--information-outline]"></span>
+            <span>{{ translations.events_groupsNotEditableByBuiltInAdmin() }}</span>
+          </jig-message>
+        }
         @if (event.userIdEditingInstances) {
           <div
             class="self-end rounded-full bg-primary px-2 text-center font-bold text-primary-text"
@@ -219,11 +250,12 @@
               </h3>
               @for (instance of timeslot.instances; track $index) {
                 <div
+                  data-testid="event-group"
                   class="flex flex-col gap-2 rounded p-2"
                   [ngClass]="$index % 2 === 0 ? 'bg-surface-a' : 'bg-surface-b'"
                 >
                   <div class="flex flex-row items-center font-semibold">
-                    <span class="i-[mdi--pound] mr-2"></span>
+                    <span class="mr-2 i-[mdi--pound]"></span>
                     <span class="grow uppercase">{{ instance.groupCode }}</span>
                   </div>
                   <div class="flex flex-col gap-1">
@@ -248,27 +280,28 @@
       }
 
       @if (!event.startedAt) {
-        <p-button
+        <button
+          jigButton
+          kind="text"
+          color="error"
           class="mt-8 self-center"
-          severity="danger"
-          [text]="true"
-          [label]="translations.events_deleteEvent()"
-          icon="i-[mdi--delete]"
-          (onClick)="deleteEvent()"
-        />
+          data-testid="event-delete"
+          type="button"
+          (click)="deleteEvent()"
+        >
+          <span class="i-[mdi--delete]"></span> {{ translations.events_deleteEvent() }}
+        </button>
       }
 
-      <app-event-timeslot-dialog #createTimeslotDialog [event]="event" />
+      <app-event-timeslot-dialog #timeslotDialog [event]="event" />
       <app-modify-external-uri-dialog #modifyExternalUriDialog [event]="event" />
     } @else {
       <div class="mt-16 flex flex-col items-center gap-8">
-        <span class="i-[mdi--close-octagon] text-[8rem] text-red-500"></span>
+        <span class="text-[8rem] text-red-500 i-[mdi--close-octagon]"></span>
         <h1 class="m-0 text-center">{{ translations.events_notFound() }}</h1>
-        <p-button
-          [label]="translations.events_backToEvents()"
-          icon="i-[mdi--arrow-left]"
-          [routerLink]="['..']"
-        />
+        <a jigButton class="self-center" [routerLink]="['..']"
+          ><span class="i-[mdi--arrow-left]"></span> {{ translations.events_backToEvents() }}</a
+        >
       </div>
     }
   }

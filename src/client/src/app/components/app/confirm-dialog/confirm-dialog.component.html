@@ -1,0 +1,51 @@
+<jig-dialog
+  data-testid="confirm-dialog"
+  [modal]="true"
+  closeBy="escape"
+  [open]="confirmService.isOpen()"
+  [title]="confirmService.options()?.header"
+  [size]="{ width: '28rem', maxWidth: '90vw' }"
+  (openChange)="onOpenChange($event)"
+>
+  <ng-template #content>
+    <div class="flex items-center gap-4">
+      @if (confirmService.options()?.icon; as icon) {
+        <span class="shrink-0 text-3xl" [class]="icon"></span>
+      }
+      <p class="m-0 whitespace-pre-line">{{ confirmService.options()?.message }}</p>
+    </div>
+  </ng-template>
+  <ng-template #footer>
+    <div class="flex flex-row flex-wrap-reverse items-center justify-end gap-2">
+      @if (confirmService.options()?.rejectLabel; as rejectLabel) {
+        <button
+          jigButton
+          kind="text"
+          type="button"
+          data-testid="confirm-reject"
+          (click)="confirmService.respond(false)"
+        >
+          {{ rejectLabel }}
+        </button>
+      }
+      <button
+        jigButton
+        type="button"
+        data-testid="confirm-accept"
+        [color]="
+          confirmService.options()?.danger
+            ? 'error'
+            : confirmService.options()?.success
+              ? 'success'
+              : 'primary'
+        "
+        (click)="confirmService.respond(true)"
+      >
+        @if (confirmService.options()?.acceptIcon; as icon) {
+          <span [class]="icon"></span>
+        }
+        {{ confirmService.options()?.acceptLabel }}
+      </button>
+    </div>
+  </ng-template>
+</jig-dialog>

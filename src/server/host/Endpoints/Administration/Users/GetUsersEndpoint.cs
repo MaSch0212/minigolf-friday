@@ -27,6 +27,6 @@ public class GetUsersEndpoint(DatabaseContext databaseContext, IUserMapper userM
             .Select(userMapper.MapUserExpression)
             .ToArrayAsync(ct);
 
-        await SendAsync(new(users), cancellation: ct);
+        await Send.ResponseAsync(new(users), cancellation: ct);
     }
 }

@@ -70,7 +70,7 @@ public class SubscribeToNotificationsEndpoint(
                     Lang = req.Lang,
                     Endpoint = req.Endpoint,
                     P256DH = req.P256DH,
-                    Auth = req.Auth
+                    Auth = req.Auth,
                 }
             );
             await databaseContext.SaveChangesAsync(ct);
@@ -91,7 +91,7 @@ public class SubscribeToNotificationsEndpoint(
             await dbUpdateBuilder.ExecuteAsync(ct);
         }
 
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.UserChanged(
                 idService.User.Encode(userId),

@@ -1,8 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Actions, ofType } from '@ngrx/effects';
-import { ReducerTypes, Store, createAction, on } from '@ngrx/store';
-import { Action, Selector } from '@ngrx/store/src/models';
+import { Action, ReducerTypes, Selector, Store, createAction, on } from '@ngrx/store';
 import { produce } from 'immer';
 import { catchError, filter, from, map, of, pipe, startWith, withLatestFrom } from 'rxjs';
 
@@ -92,9 +91,9 @@ export function createHttpAction<TProps extends object, TSuccess = unknown>() {
 
 export function handleHttpAction<
   TState extends { actionStates: Record<string, ActionState> },
-  TActionStateName extends TInferredState extends { actionStates: Record<string, ActionState> }
+  TActionStateName extends (TInferredState extends { actionStates: Record<string, ActionState> }
     ? keyof TInferredState['actionStates']
-    : never,
+    : never),
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   TAction extends HttpActionCreator<string, string, any, any>,
   TProps = Parameters<TAction>[0],

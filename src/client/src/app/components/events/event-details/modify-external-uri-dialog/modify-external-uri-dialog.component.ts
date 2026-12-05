@@ -8,12 +8,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
 import { Store } from '@ngrx/store';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputMaskModule } from 'primeng/inputmask';
-import { InputTextModule } from 'primeng/inputtext';
 
 import { updateEventAction } from '../../../../+state/events';
 import { Event } from '../../../../models/parsed-models';
@@ -21,15 +20,7 @@ import { TranslateService } from '../../../../services/translate.service';
 
 @Component({
   selector: 'app-modify-external-uri-dialog',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    DialogModule,
-    FormsModule,
-    InputGroupModule,
-    InputMaskModule,
-    InputTextModule,
-  ],
+  imports: [FormsModule, JigButton, JigDialog, JigInput, JigInputField],
   templateUrl: './modify-external-uri-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

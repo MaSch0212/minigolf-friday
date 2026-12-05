@@ -3,30 +3,29 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, next]
 
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Reset Corepack
-        run: |
-          npm uninstall -g corepack
-          npm install -g corepack
-          corepack enable
-
-      - uses: actions/setup-node@v3
+      # Reads the pnpm version from `packageManager`.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 20
+          node-version: 26
           cache: pnpm
-      - uses: actions/setup-dotnet@v4
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            src/client/pnpm-lock.yaml
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: "8.x"
+          dotnet-version: "10.x"
       - run: pnpm i
 
       - name: Build server
@@ -39,14 +38,52 @@ jobs:
         run: pnpm lint
         working-directory: ./src/client
 
+      - name: Run client unit tests
+        run: pnpm test
+        working-directory: ./src/client
+
+      - name: Type check end-to-end tests
+        run: pnpm exec tsc -p e2e/tsconfig.json
+        working-directory: ./src/client
+
+      - name: Install browsers for end-to-end tests
+        run: pnpm exec playwright install --with-deps chromium webkit
+        working-directory: ./src/client
+
+      - name: Run end-to-end tests
+        run: pnpm e2e
+        working-directory: ./src/client
+
+      - name: Upload end-to-end test report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: src/client/playwright-report
+          if-no-files-found: ignore
+
       - name: Build client
         run: pnpm client:build
 
       - name: Build docker
         run: pnpm docker:build
 
+      - name: Smoke test the container
+        run: pnpm e2e:smoke
+        working-directory: ./src/client
+
+      - name: Upload smoke test report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: smoke-test-report
+          path: |
+            src/client/playwright-report-smoke
+            src/client/smoke-logs
+          if-no-files-found: ignore
+
       - name: Log in to Docker Hub
-        uses: docker/login-action@v2
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}

@@ -1,24 +1,37 @@
-<p-dialog
-  [visible]="visible()"
-  (visibleChange)="visible.set($event)"
+<jig-dialog
+  data-testid="link-dialog"
+  closeBy="escape"
   [modal]="true"
-  [header]="translations.events_facebookLink()"
+  [open]="visible()"
+  [title]="translations.events_facebookLink()"
+  (openChange)="visible.set($event)"
 >
-  <p-inputGroup>
-    <input
-      #inputElement
-      class="w-full max-w-[350px]"
-      type="text"
-      pInputText
-      autocomplete="off"
-      [ngModel]="externalUri()"
-      (ngModelChange)="externalUri.set($event)"
-    />
-    <button pButton icon="i-[mdi--backspace]" (click)="clearExternalUri()"></button>
-  </p-inputGroup>
+  <div class="flex flex-row gap-2">
+    <jig-input-field class="min-w-0 grow">
+      <input
+        jigInput
+        #inputElement
+        data-testid="link-input"
+        class="sm:w-[350px] w-full"
+        type="text"
+        autocomplete="off"
+        [ngModel]="externalUri()"
+        (ngModelChange)="externalUri.set($event ?? '')"
+      />
+    </jig-input-field>
+    <button jigButton type="button" (click)="clearExternalUri()">
+      <span class="i-[mdi--backspace]"></span>
+    </button>
+  </div>
 
-  <ng-template pTemplate="footer">
-    <p-button [text]="true" [label]="translations.shared_cancel()" (onClick)="visible.set(false)" />
-    <p-button [label]="translations.shared_save()" (onClick)="updateExternalUri()" />
+  <ng-template #footer>
+    <div class="app-dialog-footer">
+      <button jigButton kind="text" type="button" (click)="visible.set(false)">
+        {{ translations.shared_cancel() }}
+      </button>
+      <button jigButton data-testid="link-save" type="button" (click)="updateExternalUri()">
+        {{ translations.shared_save() }}
+      </button>
+    </div>
   </ng-template>
-</p-dialog>
+</jig-dialog>

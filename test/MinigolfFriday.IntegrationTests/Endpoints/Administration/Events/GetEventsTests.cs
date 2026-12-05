@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events;
 public class GetEventsTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetEvents_Single_Success(DatabaseProvider databaseProvider)
+    public async Task GetEvents_Single_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()
             .WithTimeslot(map.Id, x => x.WithPreconfiguration())
@@ -20,10 +19,9 @@ public class GetEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetEvents_Multiple_Success(DatabaseProvider databaseProvider)
+    public async Task GetEvents_Multiple_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var events = await sut.Event()
             .WithTimeslot(map.Id, x => x.WithPreconfiguration())
@@ -36,10 +34,9 @@ public class GetEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetEvents_Paged_Single_Success(DatabaseProvider databaseProvider)
+    public async Task GetEvents_Paged_Single_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var events = await sut.Event().BuildAsync(3);
 
         var response1 = await sut.AppClient.GetEventsAsync(1, null);
@@ -61,10 +58,9 @@ public class GetEventsTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetEvents_Paged_Multiple_Success(DatabaseProvider databaseProvider)
+    public async Task GetEvents_Paged_Multiple_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var events = await sut.Event().BuildAsync(3);
 
         var response1 = await sut.AppClient.GetEventsAsync(2, null);

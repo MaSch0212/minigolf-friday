@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930
 
 ARG BUILDTIME=Unknown
 
@@ -6,6 +6,8 @@ ARG BUILDTIME=Unknown
 RUN apk update
 RUN apk add --no-cache icu-libs
 RUN apk add --no-cache icu-data-full
+# The base image switches ICU off, but the notification texts need the German and English cultures.
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 
 WORKDIR /app
 EXPOSE 80
@@ -15,10 +17,7 @@ ENV ASPNETCORE_URLS=http://+:80
 ENV ADMIN__LOGINTOKEN=admin
 ENV AUTHENTICATION__JWT__SECRET=
 ENV IDS__SEED=
-ENV DATABASE__PROVIDER=Sqlite
 ENV DATABASE__SQLITECONNECTIONSTRING="Data Source=data/MinigolfFriday.db"
-ENV DATABASE__MSSQLCONNECTIONSTRING=
-ENV DATABASE__POSTGRESQLCONNECTIONSTRING=
 ENV WEBPUSH__SUBJECT=
 ENV WEBPUSH__PUBLICKEY=
 ENV WEBPUSH__PRIVATEKEY=
