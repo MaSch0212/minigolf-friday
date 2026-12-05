@@ -7,8 +7,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { JigButton } from '@awdlab/jig/button';
 import { JigDialog } from '@awdlab/jig/dialog';
+import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 
 import { isActionBusy } from '../../../+state/action-state';
@@ -35,11 +37,11 @@ export class CreateEventDialogComponent {
   private readonly _form = viewChild<EventFormComponent>('form');
 
   constructor() {
-    effect(() => {
-      if (this.actionState().state === 'success') {
-        this.visible.set(false);
-      }
-    });
+    // The action and not its state: a save that is answered before the dialog is updated leaves
+    // the state at the success of the one before.
+    inject(Actions)
+      .pipe(ofType(addEventAction.success), takeUntilDestroyed())
+      .subscribe(() => this.visible.set(false));
 
     effect(() => {
       if (!this.visible()) {

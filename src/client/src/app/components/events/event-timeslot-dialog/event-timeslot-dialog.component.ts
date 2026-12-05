@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { transformToJigItems } from '@awdlab/jig/api';
 import { JigButton } from '@awdlab/jig/button';
@@ -18,6 +19,7 @@ import { JigMaskInput } from '@awdlab/jig/mask-input';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSelect } from '@awdlab/jig/select';
 import { JigSwitch } from '@awdlab/jig/switch';
+import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 
 import { hasActionFailed, isActionBusy } from '../../../+state/action-state';
@@ -89,11 +91,14 @@ export class EventTimeslotDialogComponent {
   });
 
   constructor() {
-    effect(() => {
-      if (this.actionState().state === 'success') {
-        this.visible.set(false);
-      }
-    });
+    // The action and not its state: a save that is answered before the dialog is updated leaves
+    // the state at the success of the one before.
+    inject(Actions)
+      .pipe(
+        ofType(addEventTimeslotAction.success, updateEventTimeslotAction.success),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => this.visible.set(false));
 
     effect(() => {
       if (!this.visible()) {
