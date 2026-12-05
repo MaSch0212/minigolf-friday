@@ -24,6 +24,7 @@ import {
 } from '../../../+state/player-events';
 import { keepPlayerEventLoaded } from '../../../+state/player-events/player-events.utils';
 import { ApiEventTimeslotRegistration } from '../../../api/models';
+import { ClearableSelectDirective } from '../../../directives/clearable-select.directive';
 import { ResetNgModelDirective } from '../../../directives/reset-ng-model.directive';
 import { PlayerEventTimeslot } from '../../../models/parsed-models';
 import { AuthService } from '../../../services/auth.service';
@@ -41,6 +42,7 @@ const gameDuration = 90 * 60 * 1000;
 @Component({
   selector: 'app-player-event-details',
   imports: [
+    ClearableSelectDirective,
     CommonModule,
     FadingMessageComponent,
     FormsModule,

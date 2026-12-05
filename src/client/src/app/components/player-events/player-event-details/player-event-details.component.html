@@ -1,18 +1,4 @@
 <div class="flex h-full w-full max-w-[40rem] flex-col">
-  <div class="absolute right-4 z-50 mt-4 rounded-2xl bg-primary opacity-75">
-    @if (user()?.roles?.includes('admin') && event(); as event) {
-      <a
-        jigButton
-        kind="text"
-        class="app-icon-button"
-        [jigTooltip]="translations.shared_edit()"
-        [routerLink]="['/manage', 'events', event.id]"
-      >
-        <span class="bg-primary-text i-[mdi--pencil]"></span>
-      </a>
-    }
-  </div>
-
   @if (isBusy()) {
     <jig-spinner class="m-8 self-center" [size]="100" />
   } @else if (hasFailed()) {
@@ -26,7 +12,20 @@
   } @else {
     <div class="flex flex-col gap-2 overflow-auto py-4">
       @if (event(); as event) {
-        <section class="app-card" data-testid="player-event-info">
+        <section class="app-card relative" data-testid="player-event-info">
+          @if (user()?.roles?.includes('admin')) {
+            <a
+              jigButton
+              kind="text"
+              class="app-icon-button absolute top-2 right-2"
+              data-testid="player-event-edit"
+              [attr.aria-label]="translations.shared_edit()"
+              [jigTooltip]="translations.shared_edit()"
+              [routerLink]="['/manage', 'events', event.id]"
+            >
+              <span class="text-lg i-[mdi--pencil]"></span>
+            </a>
+          }
           <div class="grid grid-cols-1 gap-0 xs:grid-cols-2 xs:gap-2">
             <div class="rounded-md">
               <p class="m-0 text-left font-semibold xs:text-right">
@@ -48,20 +47,22 @@
                 {{ event.registrationDeadline | date: 'medium' : undefined : locale() }}
               </p>
             </div>
-            <div class="rounded-md pt-2 xs:pt-0">
-              <p class="m-0 text-left font-semibold xs:text-right">Facebook Event:</p>
-            </div>
-            <div class="rounded-md pl-4 xs:pl-0">
-              <button
-                jigButton
-                data-testid="player-event-external"
-                type="button"
-                (click)="openExternalUri()"
-              >
-                <span class="text-xl i-[mdi--facebook]"></span>
-                {{ translations.shared_open() }}
-              </button>
-            </div>
+            @if (event.externalUri) {
+              <div class="rounded-md pt-2 xs:self-center xs:pt-0">
+                <p class="m-0 text-left font-semibold xs:text-right">Facebook Event:</p>
+              </div>
+              <div class="rounded-md pl-4 xs:pl-0">
+                <button
+                  jigButton
+                  data-testid="player-event-external"
+                  type="button"
+                  (click)="openExternalUri()"
+                >
+                  <span class="text-xl i-[mdi--facebook]"></span>
+                  {{ translations.shared_open() }}
+                </button>
+              </div>
+            }
           </div>
         </section>
 
@@ -139,6 +140,7 @@
                         [showClearButton]="!!timeslot.chosenFallbackTimeslotId"
                       >
                         <jig-select
+                          appClearable
                           data-testid="timeslot-fallback"
                           [disabled]="!canRegister() || isChanginRegistration()"
                           [ngModel]="timeslot.chosenFallbackTimeslotId"

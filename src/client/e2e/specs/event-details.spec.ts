@@ -1,7 +1,8 @@
 import { stubLookups } from '../fixtures/admin';
-import { aTimeslot, anEvent } from '../fixtures/data';
+import { anEvent, aPlayerEvent, aTimeslot } from '../fixtures/data';
 import { expect, test } from '../fixtures/test';
 import { EventDetailsPage } from '../pages/event-details.page';
+import { PlayerEventDetailsPage } from '../pages/player-event-details.page';
 
 const staged = anEvent({ staged: true });
 
@@ -71,6 +72,51 @@ test('edits a timeslot', async ({ page, api }) => {
   expect(request.body).toEqual({ mapId: 'windmill', isFallbackAllowed: true });
 });
 
+test('puts the button that clears a map in front of the chevron', async ({ page, api }) => {
+  api.eventAdministration.stubUpdateEventTimeslot(respondWith => respondWith(200));
+  const details = new EventDetailsPage(page);
+  await details.goto('friday');
+  await details.editTimeslot('18:00').click();
+  const { map, clearMap, mapLabel } = details.timeslotDialog;
+  // The label on the border has to stay in front of the field it overlaps.
+  expect(
+    await mapLabel.evaluate(label => {
+      const box = label.getBoundingClientRect();
+      return label.contains(document.elementFromPoint(box.x + 2, box.bottom - 4));
+    })
+  ).toBe(true);
+
+  const clear = (await clearMap.boundingBox())!;
+  const chevron = (await map.icon.boundingBox())!;
+  expect(chevron.x - (clear.x + clear.width)).toBeGreaterThanOrEqual(4);
+  expect(clear.x).toBeGreaterThan((await map.locator.boundingBox())!.x);
+  await clearMap.click();
+
+  await expect(clearMap).toBeHidden();
+  await details.timeslotDialog.save.click();
+  await details.timeslotDialog.expectOpened(false);
+  expect(api.eventAdministration.updateEventTimeslotRequests.map(x => x.body)).toEqual([
+    { mapId: null, isFallbackAllowed: true },
+  ]);
+});
+
+test('keeps the clear button after the list of maps was open', async ({ page }) => {
+  const details = new EventDetailsPage(page);
+  await details.goto('friday');
+  await details.editTimeslot('18:00').click();
+  const { map, clearMap } = details.timeslotDialog;
+  await expect(clearMap).toBeVisible();
+
+  await map.open();
+  await map.clickItemByText('Windmill');
+
+  await expect(map.listBox.locator).toBeHidden();
+  await expect(clearMap).toBeVisible();
+  const before = (await clearMap.boundingBox())!;
+  const chevron = (await map.icon.first().boundingBox())!;
+  expect(chevron.x - (before.x + before.width)).toBeGreaterThanOrEqual(4);
+});
+
 test('publishes a staged event', async ({ page, api, realtime }) => {
   api.eventAdministration.stubUpdateEvent(respondWith => respondWith(200));
   const details = new EventDetailsPage(page);
@@ -120,4 +166,20 @@ test('deletes an event after confirmation', async ({ page, api }) => {
   expect(api.eventAdministration.deleteEventRequests.map(x => x.params)).toEqual([
     { eventId: 'friday' },
   ]);
+});
+
+test('offers admins to edit an event from within its card', async ({ page, api }) => {
+  api.events.stubGetPlayerEvent(respondWith => respondWith(200, { event: aPlayerEvent() }));
+  const details = new PlayerEventDetailsPage(page);
+
+  await details.goto('friday');
+
+  await expect(details.edit).toBeVisible();
+  const card = (await details.info.boundingBox())!;
+  const edit = (await details.edit.boundingBox())!;
+  expect(edit.x).toBeGreaterThanOrEqual(card.x);
+  expect(edit.x + edit.width).toBeLessThanOrEqual(card.x + card.width);
+  expect(edit.y).toBeGreaterThanOrEqual(card.y);
+  await details.edit.click();
+  await expect(page).toHaveURL('/manage/events/friday');
 });

@@ -28,6 +28,7 @@ import {
 } from '../../../+state/events';
 import { mapSelectors } from '../../../+state/maps';
 import { keepMapsLoaded } from '../../../+state/maps/maps.utils';
+import { ClearableSelectDirective } from '../../../directives/clearable-select.directive';
 import { ErrorTextDirective } from '../../../directives/error-text.directive';
 import { Event, EventTimeslot } from '../../../models/parsed-models';
 import { TranslateService } from '../../../services/translate.service';
@@ -37,6 +38,7 @@ import { selectSignal } from '../../../utils/ngrx.utils';
 @Component({
   selector: 'app-event-timeslot-dialog',
   imports: [
+    ClearableSelectDirective,
     ErrorTextDirective,
     JigButton,
     JigDialog,

@@ -172,6 +172,10 @@ Found with jig 0.0.14 / jig-themes 0.0.11 / jig-playwright 0.0.9, each with the 
 | Input field puts the clear button before non-input controls | theme `order`, `-order-1` on icons, clear button only when there is a value |
 | Floating label (`floatOn`) overlaps a mask placeholder | `labelKind="on"` |
 | Off switch and dialog backdrop of the nova theme are barely visible | theme overrides |
+| Label on the border sits on a one-color strip, a box wherever field and surroundings differ, and off the line by a pixel and a half | theme: two-color strip on the border |
+| Close buttons of dialogs and toasts have a filled background; the toast one touches the text | theme overrides |
+| `jig-select` does not implement clearing, so the input field's clear button does nothing on it | `appClearable` directive |
+| The clear button hides next to any empty input in the field, including the filter inside an opened select | theme override for selects |
 | Harnesses lack: list item by text, typing into masks, picking a calendar day by typing, toast header text, confirm dialog | local harnesses in `e2e/controls/local` |
 | Focus set on a mask while its dialog opens is silently lost | harness waits for focus |
 | `@awdlab/jig-playwright` is ESM only | `e2e/package.json` with `"type": "module"` |

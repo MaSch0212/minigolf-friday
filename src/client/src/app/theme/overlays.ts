@@ -1,5 +1,5 @@
 import { createThemePart, css } from '@awdlab/jig-themes/api';
-import { backdropTemplate, colorsTemplate } from '@awdlab/jig-themes/nova/base';
+import { backdropTemplate, colorsTemplate, sizesTemplate } from '@awdlab/jig-themes/nova/base';
 import { dialogStyles } from '@awdlab/jig-themes/nova/dialog';
 import { toastStyles } from '@awdlab/jig-themes/nova/toast';
 import { dialogControlTemplate } from '@awdlab/jig-themes/templates/dialog';
@@ -19,7 +19,7 @@ export const appDialog = createThemePart({
   dependencies: [colorsTemplate],
   root: {
     css: ({ c }) => css`
-      ${c('close-button')} {
+      ${c('close-button')}${c('close-button')}:not(:hover, :active) {
         background: transparent;
       }
     `,
@@ -30,7 +30,7 @@ export const appDialog = createThemePart({
 export const appToast = createThemePart({
   controlTemplate: toastControlTemplate,
   base: toastStyles,
-  dependencies: [colorsTemplate],
+  dependencies: [colorsTemplate, sizesTemplate],
   root: {
     css: ({ v, c }) => css`
       /* The host is a popover; without a CSS reset the browser draws a frame around it. */
@@ -43,6 +43,15 @@ export const appToast = createThemePart({
         background: color-mix(in srgb, var(--theme-color-500) 12%, ${v('color.background')});
         border-color: var(--theme-color-500);
         border-inline-start-width: 6px;
+      }
+
+      /* The close button: a plain cross, apart from the text. */
+      ${c('root')} button {
+        margin-inline-start: ${v('size.padding.lg')};
+      }
+      ${c('root')} button:not(:hover, :active) {
+        background: transparent;
+        box-shadow: none;
       }
     `,
   },

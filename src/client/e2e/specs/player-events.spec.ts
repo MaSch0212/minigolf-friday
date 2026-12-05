@@ -96,3 +96,44 @@ test('opens the external link of an event', async ({ page, context, api }) => {
 
   await expect(page).toHaveURL('https://example.com/event');
 });
+
+test('offers no external link when the event has none', async ({ page }) => {
+  const details = new PlayerEventDetailsPage(page);
+
+  await details.goto('friday');
+
+  await expect(details.info).toContainText('Jun 14, 2030');
+  await expect(details.externalLinkLabel).toBeHidden();
+  await expect(details.externalLink.locator).toBeHidden();
+});
+
+test('lines the external link up with its label', async ({ page, api }) => {
+  api.events.stubGetPlayerEvent(respondWith =>
+    respondWith(200, { event: aPlayerEvent({ externalUri: 'https://example.com/event' }) })
+  );
+  const details = new PlayerEventDetailsPage(page);
+
+  await details.goto('friday');
+
+  const label = (await details.externalLinkLabel.boundingBox())!;
+  const button = (await details.externalLink.locator.boundingBox())!;
+  expect(Math.abs(label.y + label.height / 2 - (button.y + button.height / 2))).toBeLessThan(2);
+});
+
+test('clears a chosen fallback timeslot', async ({ page, api }) => {
+  api.events.stubUpdatePlayerEventRegistrations(respondWith => respondWith(200));
+  const details = new PlayerEventDetailsPage(page);
+  await details.goto('friday');
+  const early = details.timeslot('18:00');
+  await early.register.toggle();
+  await early.fallback.open();
+  await early.fallback.clickItemByText('19:00');
+
+  await early.clearFallback.click();
+
+  await expect(early.clearFallback).toBeHidden();
+  await expect
+    .poll(() => api.events.updatePlayerEventRegistrationsRequests.at(-1)?.body)
+    .toEqual({ timeslotRegistrations: [{ timeslotId: 'slot18', fallbackTimeslotId: null }] });
+  expect(api.events.updatePlayerEventRegistrationsRequests).toHaveLength(3);
+});
