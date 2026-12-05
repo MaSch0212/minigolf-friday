@@ -96,7 +96,11 @@ test('manages a preconfigured group', async ({ page, api }) => {
   await test.step('adds a group', async () => {
     await timeslot.addPreconfiguration.click();
     await group.expectHeaderText('0 Player(s)');
+    // On a screen the page does not fit on, the groups must not be squeezed out of reach.
+    const screen = page.viewportSize()!;
+    await page.setViewportSize({ width: screen.width, height: 480 });
     await group.toggle();
+    await page.setViewportSize(screen);
   });
 
   await test.step('forgets the filter of the player select once it closes', async () => {

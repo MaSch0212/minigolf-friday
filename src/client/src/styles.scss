@@ -150,6 +150,12 @@
     border-radius: 9999px;
   }
 
+  // jig hides what overflows an accordion, so as a flex item it would be squeezed to nothing on
+  // a page that is higher than the screen.
+  .app-flush-accordion {
+    flex-shrink: 0;
+  }
+
   // accordion panels bring their own rows, so jig's content padding goes.
   .app-flush-accordion jig-defer {
     padding: 0;
