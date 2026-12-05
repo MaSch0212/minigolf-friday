@@ -22,8 +22,8 @@ Setup, run, test and build commands are in [README.md](README.md).
 
 ## Workflow
 
-- The modernization of the app happens on the `next` branch. CI runs for `main` and `next`; only
-  `main` publishes the Docker image and triggers the deployment.
+- The modernization of the app happens on the `next` branch. CI runs for pushes to `main` and
+  for pull requests into `main` or `next`; only `main` publishes the Docker image and triggers the deployment.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `test:`, `build!:`, ...).
 - The root and `src/client` are two separate pnpm installs with their own lockfiles.
 
