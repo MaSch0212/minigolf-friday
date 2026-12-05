@@ -133,16 +133,17 @@ public class DatabaseContext(
     {
         var parsedConStr = new SqliteConnectionStringBuilder(connectionString);
 
+        parsedConStr.DataSource = Path.GetFullPath(
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, parsedConStr.DataSource)
+        );
+
+        // From the resolved path: a relative one would be created in the working directory.
         Directory.CreateDirectory(
             Path.GetDirectoryName(parsedConStr.DataSource)
                 ?? throw new ArgumentException(
                     "Invalid connection string",
                     nameof(connectionString)
                 )
-        );
-
-        parsedConStr.DataSource = Path.GetFullPath(
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, parsedConStr.DataSource)
         );
 
         options.UseSqlite(parsedConStr.ConnectionString, o =>
