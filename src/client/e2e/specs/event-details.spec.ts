@@ -78,6 +78,9 @@ test('puts the button that clears a map in front of the chevron', async ({ page,
   await details.goto('friday');
   await details.editTimeslot('18:00').click();
   const { map, clearMap, mapLabel } = details.timeslotDialog;
+  // Everything below is measured, and a dialog that is not shown yet has no size.
+  await details.timeslotDialog.expectOpened();
+  await expect(clearMap).toBeVisible();
   // The label on the border has to stay in front of the field it overlaps.
   expect(
     await mapLabel.evaluate(label => {

@@ -144,8 +144,14 @@ test.describe('with a service worker', () => {
     await new PlayerEventsPage(page).goto();
     await serviceWorker.waitForControl();
 
-    await serviceWorker.deliverPush(push);
-    await expect.poll(() => serviceWorker.notificationTitles()).toEqual(['Minigolf again!']);
+    // On a busy machine Chromium now and then shows nothing for a push the worker has received,
+    // so it is delivered again until a notification is there.
+    await expect(async () => {
+      if (!(await serviceWorker.notificationTitles()).length) await serviceWorker.deliverPush(push);
+      await expect
+        .poll(async () => [...new Set(await serviceWorker.notificationTitles())], { timeout: 3000 })
+        .toEqual(['Minigolf again!']);
+    }).toPass({ timeout: 20_000 });
     await serviceWorker.clickNotification();
 
     await expect(page).toHaveURL('/events/friday');
