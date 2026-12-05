@@ -25,6 +25,11 @@
     <PackageReference Include="Testcontainers" />
   </ItemGroup>
 
+  <!-- The fake push service is a web server. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="../../src/server/host/MinigolfFriday.Host.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>

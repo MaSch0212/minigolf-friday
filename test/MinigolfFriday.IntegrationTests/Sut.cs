@@ -14,6 +14,9 @@ internal interface IHttpClientAccessor
 
 internal sealed class Sut : IAsyncDisposable, IHttpClientAccessor
 {
+    /// <summary>The name containers reach this machine by.</summary>
+    public const string HostName = "host.docker.internal";
+
     private static readonly ConcurrentQueue<AppContainer> _freeAppContainers = new();
 
     private readonly AppContainer _app;
@@ -112,6 +115,8 @@ internal sealed class Sut : IAsyncDisposable, IHttpClientAccessor
         var tokenExpiration = TimeSpan.FromSeconds(Random.Shared.Next(300, 180000));
         var container = new ContainerBuilder("masch0212/minigolf-friday:intttest")
             .WithPortBinding(80, true)
+            // Docker Desktop knows the name by itself, Docker on Linux does not.
+            .WithExtraHost(HostName, "host-gateway")
             .WithEnvironment("LOGGING__LOGLEVEL__MICROSOFT.ASPNETCORE", "Information")
             .WithEnvironment("LOGGING__ENABLEDBLOGGING", "true")
             .WithEnvironment("AUTHENTICATION__JWT__EXPIRATION", tokenExpiration.ToString())
