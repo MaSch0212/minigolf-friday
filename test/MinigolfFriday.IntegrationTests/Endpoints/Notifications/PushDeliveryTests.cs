@@ -38,6 +38,9 @@ public class PushDeliveryTests
         notification["title"]!.GetValue<string>().Should().Be("Hi");
         notification["body"]!.GetValue<string>().Should().Be("There");
         notification["lang"]!.GetValue<string>().Should().Be("en");
+        // The server under test has no client, so the file is looked up where the client has it.
+        var icon = notification["icon"]!.GetValue<string>();
+        File.Exists(Path.Combine(ClientAssets(), icon)).Should().BeTrue($"{icon} has to exist");
         notification["data"]!["type"]!.GetValue<string>().Should().Be("test-notification");
         ShouldOpen(notification, "/events");
     }
@@ -186,6 +189,14 @@ public class PushDeliveryTests
     }
 
     /// <summary>What Angular's service worker does when the notification is clicked.</summary>
+    private static string ClientAssets()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(directory.FullName, "Directory.Packages.props")))
+            directory = directory.Parent!;
+        return Path.Combine(directory.FullName, "src", "client", "public");
+    }
+
     private static void ShouldOpen(JsonNode notification, string url)
     {
         var onClick = notification["data"]!["onActionClick"]!["default"]!;
