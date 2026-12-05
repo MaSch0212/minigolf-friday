@@ -46,8 +46,8 @@ jobs:
         run: pnpm exec tsc -p e2e/tsconfig.json
         working-directory: ./src/client
 
-      - name: Install browser for end-to-end tests
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install browsers for end-to-end tests
+        run: pnpm exec playwright install --with-deps chromium webkit
         working-directory: ./src/client
 
       - name: Run end-to-end tests

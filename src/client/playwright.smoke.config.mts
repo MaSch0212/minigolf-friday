@@ -18,7 +18,7 @@ export default defineConfig({
   timeout: 6 * 60_000,
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report-smoke' }]],
   use: {
-    ...devices['Desktop Chrome'],
+    ...devices['Pixel 7'],
     channel: 'chromium',
     baseURL: SMOKE_URL,
     locale: 'en-US',

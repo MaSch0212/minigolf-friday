@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 
 import { ButtonHarness, DialogHarness, MenuHarness } from '../controls';
 
@@ -12,6 +12,14 @@ export class Shell {
   public readonly unauthorized: Locator;
   public readonly notificationPrompt: DialogHarness;
   public readonly acceptNotifications: ButtonHarness;
+
+  /** Opens a page through the admin menu, which phones keep behind a button. */
+  public async openFromMenu(label: string) {
+    await this.menuToggle.tap();
+    const item = this.menu.getItemByLabel(label);
+    await expect(item).toBeVisible();
+    await item.tap();
+  }
 
   constructor(public readonly page: Page) {
     this.menu = new MenuHarness(page.getByTestId('admin-menu'));

@@ -15,6 +15,14 @@ test('the admin menu reaches every page', async ({ page, signIn }) => {
   const shell = new Shell(page);
   await page.goto('/events');
 
+  await test.step('the menu button opens and closes the menu', async () => {
+    const item = shell.menu.getItemByLabel('Maps');
+    await shell.menuToggle.tap();
+    await expect(item).toBeVisible();
+    await shell.menuToggle.tap();
+    await expect(item).toBeHidden();
+  });
+
   for (const [label, url] of [
     ['Maps', '/manage/maps'],
     ['Users', '/manage/users'],
@@ -22,7 +30,7 @@ test('the admin menu reaches every page', async ({ page, signIn }) => {
     ['Settings', '/user-settings'],
     ['Home', '/events'],
   ]) {
-    await shell.menu.getItemByLabel(label).click();
+    await shell.openFromMenu(label);
     await expect(page).toHaveURL(url);
   }
 });

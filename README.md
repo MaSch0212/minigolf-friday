@@ -93,8 +93,8 @@ or
 ### Tests
 
 Run `pnpm install` in the root directory first; it also generates the API client and its stubs.
-The browser for the end-to-end tests is installed once by running
-`pnpm exec playwright install chromium` in the `src/client` directory.
+The browsers for the end-to-end tests are installed once by running
+`pnpm exec playwright install chromium webkit` in the `src/client` directory.
 
 | Tests                                         | Directory    | Command                 |
 | --------------------------------------------- | ------------ | ----------------------- |
@@ -104,12 +104,14 @@ The browser for the end-to-end tests is installed once by running
 | End-to-end tests against `ng serve`           | `src/client` | `pnpm e2e:serve`        |
 | Smoke test against the Docker image           | `src/client` | `pnpm e2e:smoke`        |
 
-The end-to-end tests run against a stubbed backend (`src/client/e2e`). Tests that need the
-service worker are skipped on `ng serve`. Specs and page objects use the control harnesses in
-`e2e/controls`; only that folder knows about the UI library.
+The end-to-end tests run against a stubbed backend (`src/client/e2e`), each as an Android phone
+(Chromium) and as an iPhone (WebKit); `--project=android` or `--project=iphone` runs one of them.
+Tests that need the service worker run on Chromium only and are skipped on `ng serve`. Specs and
+page objects use the control harnesses in `e2e/controls`; only that folder knows about the UI
+library.
 
 The smoke test (`src/client/e2e/smoke`) stubs nothing: it starts the image built by `pnpm build`
-with an empty database on port 4320 and plays through an event with 38 players, from creating the
+with an empty database on port 4320 and, as an Android phone, plays through an event with 38 players, from creating the
 maps to starting the event. It takes about three minutes, most of them waiting for the
 registration deadline. CI runs it before the image is published.
 

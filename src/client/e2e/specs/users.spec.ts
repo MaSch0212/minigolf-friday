@@ -91,6 +91,9 @@ test('shows the password and welcome dialog of a user and edits another', async 
     await users.welcome.expectOpened(false);
     await page.keyboard.press('Escape');
     await users.dialog.expectOpened(false);
+    // The app hears of the closing a moment later, and reopening before that is undone by it.
+    // Hiding the password again is what it does then.
+    await expect(users.dialog.loginToken.locator).toHaveAttribute('type', 'password');
   });
 
   await test.step('edits a user', async () => {
@@ -141,17 +144,13 @@ test('sends a push notification to a user', async ({ page, api }) => {
   });
 });
 
-test.describe('on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+test('picks a player from a list inside a dialog', async ({ page }) => {
+  const users = new UsersPage(page);
+  await users.goto();
 
-  test('picks a player from a list inside a dialog', async ({ page }) => {
-    const users = new UsersPage(page);
-    await users.goto();
+  await users.add.click();
+  await users.dialog.addAvoid.click();
+  await users.dialog.avoidOptions.clickItemByText('Bob');
 
-    await users.add.click();
-    await users.dialog.addAvoid.click();
-    await users.dialog.avoidOptions.clickItemByText('Bob');
-
-    await expect(users.dialog.avoided).toHaveText(['Bob']);
-  });
+  await expect(users.dialog.avoided).toHaveText(['Bob']);
 });

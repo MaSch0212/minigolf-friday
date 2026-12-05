@@ -20,6 +20,9 @@ const push = {
   },
 };
 
+// Only Chromium lets a test reach into a service worker, and the iPhone profile blocks it.
+test.skip(({ browserName }) => browserName !== 'chromium', 'needs Chromium');
+
 test('the production build ships a service worker', async ({
   serviceWorker,
   expectServiceWorker,

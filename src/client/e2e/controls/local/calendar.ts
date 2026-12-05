@@ -25,14 +25,19 @@ export class CalendarHarness extends JigCalendarHarness {
     await this._mask.proxy.blur();
     await expect(this.days).toBeHidden();
   }
-  /** Opens the calendar and picks a day of the month it shows. */
+  /**
+   * Picks a day of the shown month the way a touch screen does: a button next to the input opens
+   * the calendar in a dialog. Only for fields without a time, whose dialog the pick closes.
+   */
   public async pickDay(day: number) {
-    await this._mask.locator.click();
-    await this.selectDay(day);
-    await expect(this.daySelected).toHaveText(String(day));
-    // Only a click outside closes the overlay; the corner of the page is beside any dialog.
-    await this.locator.page().mouse.click(5, 5);
-    await expect(this.days).toBeHidden();
+    const testId = await this.locator.getAttribute('data-testid');
+    await this.page.getByTestId(`${testId}-picker`).tap();
+    // The calendar in the dialog is the one without a test id.
+    const picker = new JigCalendarHarness(
+      this.page.getByRole('dialog').locator('jig-calendar:not([data-testid])')
+    );
+    await picker.selectDay(day);
+    await expect(picker.locator).toBeHidden();
   }
   public expectValue(value: string) {
     const parts = ['section', 'section-placeholder', 'separator']

@@ -91,6 +91,9 @@ step does not fail the build, so check that Docker is running before trusting te
 
 - Unit tests are `*.spec.ts` next to the code and run on Vitest.
 - End-to-end specs run against a stubbed backend; a request nobody stubbed fails the test.
+- The app is mostly used on phones. Every spec runs as an Android (Chromium) and as an iPhone
+  (WebKit), and the smoke test runs as the Android. What needs a service worker runs on Chromium
+  only; push and installed-app behaviour on iOS can only be checked on a real iPhone.
 - Specs and page objects use the harnesses exported by `e2e/controls`. Only that folder may know
   about jig.
 - Keep the number of end-to-end tests low: each one boots the Angular app again, which is most of
@@ -102,7 +105,7 @@ step does not fail the build, so check that Docker is running before trusting te
   it pass, remove the marker and the label. Don't fix such a bug as a side effect.
 - Don't weaken or delete tests to get a green run.
 - Integration tests create their system under test with `Sut.CreateAsync()` and set up data with
-  the builders in `Builders/`.
+  the builders in `Builders/`. Push messages go to `Push/FakePushService`.
 
 ## Dependencies
 

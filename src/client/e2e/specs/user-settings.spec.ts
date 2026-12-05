@@ -27,11 +27,8 @@ test('shows the settings and remembers a changed language and theme', async ({ p
     await expect(settings.title).toHaveText('Einstellungen');
   });
 
-  await test.step('names the menu button of a narrow screen in that language', async () => {
-    const desktop = page.viewportSize()!;
-    await page.setViewportSize({ width: 390, height: 844 });
+  await test.step('names the menu button in that language', async () => {
     await expect(new Shell(page).menuToggle).toHaveAccessibleName('Menü');
-    await page.setViewportSize(desktop);
 
     await settings.language.open();
     await settings.language.clickItemByText('English');
