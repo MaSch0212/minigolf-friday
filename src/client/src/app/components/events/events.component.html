@@ -8,7 +8,13 @@
         <span
           >{{ translations.events_error_load() }} {{ translations.shared_tryAgainLater() }}</span
         >
-        <button jigButton kind="text" type="button" jigTooltip="retry" (click)="loadNextPage()">
+        <button
+          jigButton
+          kind="text"
+          type="button"
+          [jigTooltip]="translations.shared_retry()"
+          (click)="retry()"
+        >
           <span class="i-[mdi--reload]"></span>
         </button>
       </jig-message>
@@ -46,6 +52,12 @@
         </div>
         @if (isBusy()) {
           <jig-spinner class="m-4 self-center" [size]="64" />
+        }
+        @if (canLoadMore()) {
+          <!-- Made anew for every change of the list, so that it reports again if still in view. -->
+          @for (count of [events().length]; track count) {
+            <div class="h-px shrink-0" (appInView)="loadNextPage()"></div>
+          }
         }
       </div>
     }

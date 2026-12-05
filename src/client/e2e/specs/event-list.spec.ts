@@ -13,7 +13,19 @@ test.beforeEach(async ({ api, signIn }) => {
   );
 });
 
-test('lists the events and creates one with a suggested deadline', async ({ page, api }) => {
+test('lists the events, loads older ones and creates one', async ({ page, api }) => {
+  // A first page that is longer than the screen, and one older event on the second.
+  const older = Array.from({ length: 24 }, (_, i) =>
+    anEvent({ id: `may-${i}`, date: `2030-05-${String(28 - i).padStart(2, '0')}` })
+  );
+  api.eventAdministration.stubGetEvents((respondWith, request) =>
+    respondWith(
+      200,
+      request.params.continuation
+        ? { events: [anEvent({ id: 'april', date: '2030-04-05' })] }
+        : { events: [anEvent(), staged, ...older], continuation: '20300505' }
+    )
+  );
   const created = anEvent({ id: 'new', date: '2030-06-28', staged: true });
   api.eventAdministration.stubCreateEvent(respondWith => respondWith(201, { event: created }));
   api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event: created }));
@@ -22,9 +34,20 @@ test('lists the events and creates one with a suggested deadline', async ({ page
   await events.goto();
 
   await test.step('lists the events and marks staged ones', async () => {
-    await expect(events.rows).toHaveText([
-      'Friday, June 21, 2030 - staged',
-      'Friday, June 14, 2030',
+    await expect(events.rows).toHaveCount(26);
+    await expect(events.rows.nth(0)).toHaveText('Friday, June 21, 2030 - staged');
+    await expect(events.rows.nth(1)).toHaveText('Friday, June 14, 2030');
+    expect(api.eventAdministration.getEventsRequests).toHaveLength(1);
+  });
+
+  await test.step('loads older events when scrolled to the end', async () => {
+    await events.rows.last().scrollIntoViewIfNeeded();
+
+    await expect(events.rows).toHaveCount(27);
+    await expect(events.rows.last()).toHaveText('Friday, April 5, 2030');
+    expect(api.eventAdministration.getEventsRequests.map(x => x.params.continuation)).toEqual([
+      undefined,
+      '20300505',
     ]);
   });
 

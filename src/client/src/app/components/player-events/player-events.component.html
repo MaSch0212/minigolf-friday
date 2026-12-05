@@ -6,13 +6,8 @@
 
 @if (!hasEvents() && isLoading()) {
   <jig-spinner class="m-8" [size]="100" />
-} @else if (hasLoadFailed()) {
-  <jig-message color="error">
-    <span class="mr-2 i-[mdi--close-circle-outline]"></span>
-    <span
-      >{{ translations.playerEvents_error_load() }} {{ translations.shared_tryAgainLater() }}</span
-    >
-  </jig-message>
+} @else if (!hasEvents() && hasLoadFailed()) {
+  <ng-container *ngTemplateOutlet="loadErrorTemplate"></ng-container>
 } @else if (user()?.roles?.includes('player')) {
   <div class="flex h-full w-full max-w-[40rem] flex-col gap-4 overflow-auto pb-4">
     <h2>{{ translations.playerEvents_currentEvents() }}</h2>
@@ -52,8 +47,35 @@
     @if (isLoading()) {
       <jig-spinner class="m-4 self-center" [size]="64" />
     }
+    @if (hasLoadFailed()) {
+      <ng-container *ngTemplateOutlet="loadErrorTemplate"></ng-container>
+    }
+    @if (canLoadMore()) {
+      <!-- Made anew for every change of the list, so that it reports again if still in view. -->
+      @for (count of [eventCount()]; track count) {
+        <div class="h-px shrink-0" (appInView)="loadNextPage()"></div>
+      }
+    }
   </div>
 }
+
+<ng-template #loadErrorTemplate>
+  <jig-message color="error">
+    <span class="mr-2 i-[mdi--close-circle-outline]"></span>
+    <span
+      >{{ translations.playerEvents_error_load() }} {{ translations.shared_tryAgainLater() }}</span
+    >
+    <button
+      jigButton
+      kind="text"
+      type="button"
+      [jigTooltip]="translations.shared_retry()"
+      (click)="retry()"
+    >
+      <span class="i-[mdi--reload]"></span>
+    </button>
+  </jig-message>
+</ng-template>
 
 <ng-template #eventEntryTemplate let-event let-index="index">
   <a

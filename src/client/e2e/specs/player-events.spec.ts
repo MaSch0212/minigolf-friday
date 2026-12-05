@@ -12,7 +12,20 @@ test.beforeEach(async ({ api, signIn }) => {
   api.events.stubGetPlayerEvent(respondWith => respondWith(200, { event: upcoming }));
 });
 
-test('lists current and past events and opens one', async ({ page }) => {
+test('lists current and past events, loads older ones and opens one', async ({ page, api }) => {
+  // A first page that is longer than the screen, and one older event on the second.
+  const older = Array.from({ length: 24 }, (_, i) =>
+    aPlayerEvent({ id: `may-${i}`, date: `2030-05-${String(28 - i).padStart(2, '0')}` })
+  );
+  const oldest = aPlayerEvent({ id: 'april', date: '2030-04-05' });
+  api.events.stubGetPlayerEvents((respondWith, request) =>
+    respondWith(
+      200,
+      request.params.continuation
+        ? { events: [oldest] }
+        : { events: [upcoming, past, ...older], continuation: '20300505' }
+    )
+  );
   const events = new PlayerEventsPage(page);
   const details = new PlayerEventDetailsPage(page);
   await events.goto();
@@ -22,7 +35,20 @@ test('lists current and past events and opens one', async ({ page }) => {
     await expect(events.current).toHaveCount(1);
     await expect(events.current).toContainText('Friday, June 14, 2030');
     await expect(events.current).toContainText('Not registered');
-    await expect(events.past).toContainText('Friday, June 7, 2030');
+    await expect(events.past.first()).toContainText('Friday, June 7, 2030');
+    await expect(events.past).toHaveCount(25);
+    expect(api.events.getPlayerEventsRequests).toHaveLength(1);
+  });
+
+  await test.step('loads older events when scrolled to the end', async () => {
+    await events.past.last().scrollIntoViewIfNeeded();
+
+    await expect(events.past).toHaveCount(26);
+    await expect(events.past.last()).toContainText('April 5, 2030');
+    expect(api.events.getPlayerEventsRequests.map(x => x.params.continuation)).toEqual([
+      undefined,
+      '20300505',
+    ]);
   });
 
   await test.step('opens the details, without an external link as there is none', async () => {

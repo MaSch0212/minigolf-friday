@@ -44,11 +44,32 @@ describe('player events effects', () => {
     const { read, api, run } = setup();
 
     await run(loadPlayerEventsAction({}));
+    await run(loadPlayerEventsAction({ next: true }));
     await run(loadPlayerEventsAction({ reload: true }));
 
-    expect(api.getPlayerEvents).toHaveBeenNthCalledWith(1, { continuation: undefined });
-    expect(api.getPlayerEvents).toHaveBeenNthCalledWith(2, { continuation: 'next' });
+    expect(api.getPlayerEvents.mock.calls).toEqual([
+      [{ continuation: undefined }],
+      [{ continuation: 'next' }],
+      [{ continuation: undefined }],
+    ]);
     expect(read(playerEventSelectors.selectIds)).toEqual(['e1']);
+  });
+
+  it('loads no further page when there is none, and retries a failed one', async () => {
+    const { api, run } = setup();
+    api.getPlayerEvents.mockResolvedValueOnce(okResponse({ events: [], continuation: 'next' }));
+    await run(loadPlayerEventsAction({}));
+    api.getPlayerEvents.mockRejectedValueOnce(new Error('offline'));
+    await run(loadPlayerEventsAction({ next: true }));
+    api.getPlayerEvents.mockResolvedValueOnce(okResponse({ events: [], continuation: null }));
+    await run(loadPlayerEventsAction({ next: true }));
+    await run(loadPlayerEventsAction({ next: true }));
+
+    expect(api.getPlayerEvents.mock.calls).toEqual([
+      [{ continuation: undefined }],
+      [{ continuation: 'next' }],
+      [{ continuation: 'next' }],
+    ]);
   });
 
   it('loads one event', async () => {

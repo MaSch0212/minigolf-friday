@@ -19,7 +19,13 @@ import { PlayerEventsFeatureState, playerEventEntityAdapter } from '../player-ev
 
 type _Response = { events: PlayerEvent[]; continuationToken: string | null };
 export const loadPlayerEventsAction = createHttpAction<
-  { reload?: boolean; silent?: boolean },
+  {
+    /** Replaces the loaded events with the first page. */
+    reload?: boolean;
+    /** Adds the page after the loaded ones, if there is one. */
+    next?: boolean;
+    silent?: boolean;
+  },
   _Response
 >()(PLAYER_EVENTS_ACTION_SCOPE, 'Load Player Events');
 
@@ -34,7 +40,10 @@ export const loadPlayerEventsReducers: Reducers<PlayerEventsFeatureState> = [
   ),
   handleHttpAction('load', loadPlayerEventsAction, {
     condition: (s, p) => !p.silent,
-    startCondition: (s, p) => s.actionStates.load.state === 'none' || p.reload === true,
+    startCondition: (s, p) =>
+      s.actionStates.load.state === 'none' ||
+      p.reload === true ||
+      (p.next === true && s.continuationToken !== null),
   }),
 ];
 
@@ -49,7 +58,7 @@ export const loadPlayerEventsEffects: Effects = {
         withLatestFrom(store.select(selectPlayerEventsContinuationToken)),
         switchMap(([{ props }, continuationToken]) =>
           toHttpAction(
-            getPlayerEvents(api, props, continuationToken),
+            getPlayerEvents(api, props, props.reload ? null : continuationToken),
             loadPlayerEventsAction,
             props
           )

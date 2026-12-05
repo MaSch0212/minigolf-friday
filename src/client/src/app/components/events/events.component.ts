@@ -16,8 +16,10 @@ import {
   eventSelectors,
   loadEventsAction,
   selectEventsActionState,
+  selectEventsContinuationToken,
 } from '../../+state/events';
 import { keepEventsLoaded } from '../../+state/events/events.utils';
+import { InViewDirective } from '../../directives/in-view.directive';
 import { TranslateService } from '../../services/translate.service';
 import { selectSignal } from '../../utils/ngrx.utils';
 
@@ -26,6 +28,7 @@ import { selectSignal } from '../../utils/ngrx.utils';
   imports: [
     CommonModule,
     CreateEventDialogComponent,
+    InViewDirective,
     JigButton,
     JigMessage,
     JigSpinner,
@@ -49,6 +52,10 @@ export class EventsComponent {
   protected readonly isBusy = computed(() => isActionBusy(this.actionState()));
   protected readonly hasFailed = computed(() => hasActionFailed(this.actionState()));
   protected readonly events = this._store.selectSignal(eventSelectors.selectAll);
+  private readonly continuationToken = this._store.selectSignal(selectEventsContinuationToken);
+  protected readonly canLoadMore = computed(
+    () => this.continuationToken() !== null && !this.isBusy() && !this.hasFailed()
+  );
 
   constructor() {
     keepEventsLoaded();
@@ -62,6 +69,12 @@ export class EventsComponent {
   }
 
   protected loadNextPage(): void {
-    this._store.dispatch(loadEventsAction({ reload: false }));
+    this._store.dispatch(loadEventsAction({ next: true }));
+  }
+
+  protected retry(): void {
+    this._store.dispatch(
+      loadEventsAction(this.events().length > 0 ? { next: true } : { reload: true })
+    );
   }
 }

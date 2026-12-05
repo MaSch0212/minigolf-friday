@@ -6,11 +6,18 @@ import { JigButton } from '@awdlab/jig/button';
 import { JigMessage } from '@awdlab/jig/message';
 import { JigSpinner } from '@awdlab/jig/spinner';
 import { JigTooltip } from '@awdlab/jig/tooltip';
+import { Store } from '@ngrx/store';
 import { map, timer } from 'rxjs';
 
 import { hasActionFailed, isActionBusy } from '../../+state/action-state';
-import { playerEventSelectors, selectPlayerEventsActionState } from '../../+state/player-events';
+import {
+  loadPlayerEventsAction,
+  playerEventSelectors,
+  selectPlayerEventsActionState,
+  selectPlayerEventsContinuationToken,
+} from '../../+state/player-events';
 import { keepPlayerEventsLoaded } from '../../+state/player-events/player-events.utils';
+import { InViewDirective } from '../../directives/in-view.directive';
 import { PlayerEvent } from '../../models/parsed-models';
 import { AuthService } from '../../services/auth.service';
 import { TranslateService } from '../../services/translate.service';
@@ -21,7 +28,15 @@ const dayMillis = 24 * 60 * 60 * 1000;
 
 @Component({
   selector: 'app-player-events',
-  imports: [CommonModule, JigButton, JigMessage, JigSpinner, JigTooltip, RouterLink],
+  imports: [
+    CommonModule,
+    InViewDirective,
+    JigButton,
+    JigMessage,
+    JigSpinner,
+    JigTooltip,
+    RouterLink,
+  ],
   templateUrl: './player-events.component.html',
   styleUrl: './player-events.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,6 +44,7 @@ const dayMillis = 24 * 60 * 60 * 1000;
 export class PlayerEventsComponent {
   private readonly _translateService = inject(TranslateService);
   private readonly _router = inject(Router);
+  private readonly _store = inject(Store);
 
   protected readonly translations = this._translateService.translations;
   protected readonly locale = this._translateService.language;
@@ -51,9 +67,24 @@ export class PlayerEventsComponent {
   );
   protected readonly isLoading = computed(() => isActionBusy(this.loadActionState()));
   protected readonly hasLoadFailed = computed(() => hasActionFailed(this.loadActionState()));
+  private readonly continuationToken = selectSignal(selectPlayerEventsContinuationToken);
+  protected readonly eventCount = computed(() => this.events().length);
+  protected readonly canLoadMore = computed(
+    () => this.continuationToken() !== null && !this.isLoading() && !this.hasLoadFailed()
+  );
 
   constructor() {
     keepPlayerEventsLoaded();
+  }
+
+  protected loadNextPage() {
+    this._store.dispatch(loadPlayerEventsAction({ next: true }));
+  }
+
+  protected retry() {
+    this._store.dispatch(
+      loadPlayerEventsAction(this.hasEvents() ? { next: true } : { reload: true })
+    );
   }
 
   protected editEvent(eventId: string) {

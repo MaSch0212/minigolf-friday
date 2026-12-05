@@ -86,10 +86,14 @@ describe('events effects', () => {
     const { read, api, run } = setup();
 
     await run(loadEventsAction({}));
+    await run(loadEventsAction({ next: true }));
     await run(loadEventsAction({ reload: true }));
 
-    expect(api.getEvents).toHaveBeenNthCalledWith(1, { continuation: undefined });
-    expect(api.getEvents).toHaveBeenNthCalledWith(2, { continuation: 'next' });
+    expect(api.getEvents.mock.calls).toEqual([
+      [{ continuation: undefined }],
+      [{ continuation: 'next' }],
+      [{ continuation: undefined }],
+    ]);
     expect(read(eventSelectors.selectIds)).toEqual(['e1']);
   });
 
