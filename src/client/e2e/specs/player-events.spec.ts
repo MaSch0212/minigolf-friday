@@ -59,6 +59,17 @@ test('lists current and past events, loads older ones and opens one', async ({ p
     await expect(details.externalLinkLabel).toBeHidden();
     await expect(details.externalLink.locator).toBeHidden();
   });
+
+  await test.step('moves an event to the past once its day is over', async () => {
+    await page.goBack();
+    await expect(events.current).toHaveCount(1);
+    // The page has been open for a while: the day is not only checked once after opening.
+    await page.clock.fastForward('01:01');
+
+    await page.clock.fastForward('17:00:00');
+
+    await expect(events.current).toHaveCount(0);
+  });
 });
 
 test('registers, chooses and clears a fallback timeslot and unregisters', async ({ page, api }) => {
@@ -95,6 +106,14 @@ test('registers, chooses and clears a fallback timeslot and unregisters', async 
       registered('slot19'),
       { timeslotRegistrations: [] },
     ]);
+
+  await test.step('closes the registration when the deadline passes', async () => {
+    await early.register.expectDisabled(false);
+
+    await page.clock.fastForward('07:00:01');
+
+    await early.register.expectDisabled(true);
+  });
 });
 
 test('shows the own group once the event started', async ({ page, api }) => {

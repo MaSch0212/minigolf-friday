@@ -75,7 +75,7 @@ export class PlayerEventDetailsComponent {
 
   private readonly eventId = toSignal(this._activatedRoute.params.pipe(map(data => data['id'])));
   private readonly actionState = selectSignal(selectPlayerEventsActionState('loadOne'));
-  private readonly now = toSignal(timer(1000).pipe(map(() => Date.now())), {
+  private readonly now = toSignal(timer(1000, 1000).pipe(map(() => Date.now())), {
     initialValue: Date.now(),
   });
 

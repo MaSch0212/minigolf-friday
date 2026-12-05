@@ -60,7 +60,7 @@ export class EventDetailsComponent {
 
   protected readonly translations = this._translateService.translations;
   protected readonly locale = this._translateService.language;
-  private readonly now = toSignal(timer(1000).pipe(map(() => Date.now())), {
+  private readonly now = toSignal(timer(1000, 1000).pipe(map(() => Date.now())), {
     initialValue: Date.now(),
   });
 

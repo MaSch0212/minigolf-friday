@@ -51,7 +51,7 @@ export class PlayerEventsComponent {
   protected readonly user = inject(AuthService).user;
 
   private readonly events = selectSignal(playerEventSelectors.selectAll);
-  private readonly now = toSignal(timer(60000).pipe(map(() => Date.now())), {
+  private readonly now = toSignal(timer(60000, 60000).pipe(map(() => Date.now())), {
     initialValue: Date.now(),
   });
   private readonly loadActionState = selectSignal(selectPlayerEventsActionState('load'));

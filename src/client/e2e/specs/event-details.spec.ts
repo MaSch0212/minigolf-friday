@@ -26,6 +26,16 @@ test('shows an event and adds timeslots only with a complete time', async ({ pag
     await expect(details.timeslots).toContainText('Castle');
   });
 
+  await test.step('offers to build the groups once the deadline passes', async () => {
+    // The page has been open for a while: the deadline is not only checked right after loading.
+    await page.clock.fastForward('00:02');
+    await expect(details.buildGroups.locator).toBeHidden();
+
+    await page.clock.fastForward('07:00:01');
+
+    await expect(details.buildGroups.locator).toBeVisible();
+  });
+
   await test.step('adds a timeslot', async () => {
     await details.addTimeslot.click();
     await details.timeslotDialog.time.fill('19:00');
