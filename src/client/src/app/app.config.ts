@@ -36,6 +36,7 @@ import { ThemeService } from './services/theme.service';
 import { UpdateService } from './services/update.service';
 import { WebPushService } from './services/web-push.service';
 import { appTheme } from './theme';
+import { animationsDisabled } from './utils/automation.utils';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -44,6 +45,7 @@ export const appConfig: ApplicationConfig = {
     provideJigControls(
       {
         theme: { preset: appTheme },
+        disableAnimations: animationsDisabled(),
         defaults: { inputField: { showRequiredMarker: true } },
         // The translate service owns <html lang>.
         syncDocumentLang: false,

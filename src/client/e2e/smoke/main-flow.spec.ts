@@ -2,6 +2,7 @@ import { Browser, Page, expect, test } from '@playwright/test';
 
 import { ADMIN_LOGIN_TOKEN, SMOKE_URL } from './address';
 import { SmokeApi } from './api';
+import { disableAnimations } from '../fixtures/no-animations';
 import { EventDetailsPage } from '../pages/event-details.page';
 import { EventsPage } from '../pages/events.page';
 import { LoginPage } from '../pages/login.page';
@@ -35,6 +36,7 @@ const player = (number: number) => `Player ${String(number).padStart(2, '0')}`;
 /** Opens a browser of its own and signs in, like another person on another device. */
 async function signedIn(browser: Browser, loginToken: string, errors: string[]) {
   const context = await browser.newContext();
+  await disableAnimations(context);
   await context.addInitScript(() => {
     localStorage.setItem('minigolf-friday-manager-lang', 'en');
     // Keeps the question about notifications out of the way.
@@ -97,6 +99,7 @@ test('a Friday from empty database to started event', async ({ browser, request 
       await maps.add.click();
       await maps.dialog.name.fill(name);
       await maps.dialog.save.click();
+      await maps.dialog.expectOpened(false);
       await expect(maps.rows.filter({ hasText: name })).toBeVisible();
     }
     await expect(maps.rows).toHaveCount(3);
@@ -154,6 +157,7 @@ test('a Friday from empty database to started event', async ({ browser, request 
       await details.timeslotDialog.map.clickItemByText(MAPS[index]);
       if (time === '21:00') await details.timeslotDialog.fallbackAllowed.toggle();
       await details.timeslotDialog.save.click();
+      await details.timeslotDialog.expectOpened(false);
       await expect(details.timeslots.filter({ hasText: time })).toContainText(MAPS[index]);
     }
   });

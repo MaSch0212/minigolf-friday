@@ -15,3 +15,17 @@ test('an api call without a stub fails the test', async ({ page }) => {
 
   await page.evaluate(() => fetch('/api/not-stubbed').catch(() => undefined));
 });
+
+// An animated dialog stays visible after it has closed, and what a test types then is lost.
+test('the app does not animate its controls for a test', async ({ page }) => {
+  const durations = await page
+    .getByTestId('login-submit')
+    .evaluate(x => [getComputedStyle(x).transitionDuration, getComputedStyle(x).animationDuration]);
+
+  expect(
+    durations
+      .join(', ')
+      .split(', ')
+      .filter(x => x !== '0s')
+  ).toEqual([]);
+});

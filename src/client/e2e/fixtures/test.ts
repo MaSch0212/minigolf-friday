@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test';
 import { PlaywrightEasyNetworkStub } from 'playwright-easy-network-stub';
 
 import { NOW, aUser } from './data';
+import { disableAnimations } from './no-animations';
 import { FakeRealtime } from './realtime';
 import { ServiceWorkerControl } from './service-worker';
 import { ApiUser } from '../../src/app/api/models';
@@ -32,6 +33,7 @@ export const test = base.extend<TestOptions & Fixtures>({
     async ({ context, page }, use) => {
       // Starts the clock at NOW and lets it run: with a frozen one, debounces never fire.
       await page.clock.install({ time: NOW });
+      await disableAnimations(context);
       await context.addInitScript(() => {
         // Only on the first load of a tab, so that reloads keep what the app stored.
         if (sessionStorage.getItem('e2e-defaults')) return;
