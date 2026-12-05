@@ -27,22 +27,22 @@ test('the admin menu reaches every page', async ({ page, signIn }) => {
   }
 });
 
-test('the player header reaches home and settings', async ({ page, signIn }) => {
+test('a player reaches home and settings but no administration pages', async ({ page, signIn }) => {
   await signIn({ roles: ['player'] });
   const shell = new Shell(page);
   await page.goto('/events');
 
-  await shell.settings.click();
-  await expect(page).toHaveURL('/user-settings');
-  await shell.home.click();
-  await expect(page).toHaveURL('/events');
-});
+  await test.step('the header reaches home and settings', async () => {
+    await shell.settings.click();
+    await expect(page).toHaveURL('/user-settings');
+    await shell.home.click();
+    await expect(page).toHaveURL('/events');
+  });
 
-test('a player cannot open administration pages', async ({ page, signIn }) => {
-  await signIn({ roles: ['player'] });
+  await test.step('administration pages are refused', async () => {
+    await page.goto('/manage/maps');
 
-  await page.goto('/manage/maps');
-
-  await expect(page).toHaveURL('/unauthorized?url=%2Fmanage%2Fmaps');
-  await expect(new Shell(page).unauthorized).toBeVisible();
+    await expect(page).toHaveURL('/unauthorized?url=%2Fmanage%2Fmaps');
+    await expect(shell.unauthorized).toBeVisible();
+  });
 });

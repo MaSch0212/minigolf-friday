@@ -44,17 +44,6 @@ test.describe('with a service worker', () => {
     api.notifications.stubSendNotification(respondWith => respondWith(200));
   });
 
-  test('controls the app, which keeps working after a reload', async ({ page, serviceWorker }) => {
-    const events = new PlayerEventsPage(page);
-    await events.goto();
-    await serviceWorker.waitForControl();
-
-    await page.reload();
-
-    await expect(events.current).toHaveCount(1);
-    expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-  });
-
   test('registers for push when the prompt is accepted', async ({
     page,
     context,
@@ -100,40 +89,41 @@ test.describe('with a service worker', () => {
       .toEqual([{ endpoint: PUSH_ENDPOINT }]);
   });
 
-  test('changes what to be notified about', async ({ page, api, serviceWorker }) => {
+  test('changes what to be notified about and sends a test notification', async ({
+    page,
+    api,
+    serviceWorker,
+  }) => {
     await serviceWorker.fakePush({ subscribed: true });
     const settings = new UserSettingsPage(page);
     await settings.goto();
     await serviceWorker.waitForControl();
 
-    for (const toggle of [
-      settings.notifyOnPublish,
-      settings.notifyOnStart,
-      settings.notifyOnUpdate,
-    ]) {
-      await toggle.expectValue(true);
-      await toggle.toggle();
-      await toggle.expectValue(false);
-    }
+    await test.step('changes what to be notified about', async () => {
+      for (const toggle of [
+        settings.notifyOnPublish,
+        settings.notifyOnStart,
+        settings.notifyOnUpdate,
+      ]) {
+        await toggle.expectValue(true);
+        await toggle.toggle();
+        await toggle.expectValue(false);
+      }
 
-    await expect
-      .poll(() => api.userSettings.updateUserSettingsRequests.map(x => x.body))
-      .toEqual([
-        { notifyOnEventPublish: false },
-        { notifyOnEventStart: false },
-        { notifyOnEventUpdated: false },
-      ]);
-  });
+      await expect
+        .poll(() => api.userSettings.updateUserSettingsRequests.map(x => x.body))
+        .toEqual([
+          { notifyOnEventPublish: false },
+          { notifyOnEventStart: false },
+          { notifyOnEventUpdated: false },
+        ]);
+    });
 
-  test('sends a test notification', async ({ page, api, serviceWorker }) => {
-    await serviceWorker.fakePush({ subscribed: true });
-    const settings = new UserSettingsPage(page);
-    await settings.goto();
-    await serviceWorker.waitForControl();
+    await test.step('sends a test notification', async () => {
+      await settings.sendTestNotification.click();
 
-    await settings.sendTestNotification.click();
-
-    await expect.poll(() => api.notifications.sendNotificationRequests.length).toBe(1);
+      await expect.poll(() => api.notifications.sendNotificationRequests.length).toBe(1);
+    });
   });
 
   test('shows a pushed notification and opens its event on click', async ({
@@ -157,26 +147,39 @@ test.describe('with a service worker', () => {
     await expect(page).toHaveURL('/events/friday');
   });
 
-  test('offers a new version and switches to it', async ({ page, serviceWorker }) => {
+  test('controls the app, offers a new version and switches to it', async ({
+    page,
+    serviceWorker,
+  }) => {
     test.slow();
     const events = new PlayerEventsPage(page);
+    const shell = new Shell(page);
     await events.goto();
     await serviceWorker.waitForControl();
-    await serviceWorker.reloadThroughWorker();
-    const shell = new Shell(page);
-    await serviceWorker.publishNewVersion();
 
-    // The app checks for updates when it becomes visible again. A busy machine can still be
-    // installing the first version then, so the check is repeated until the update is offered.
-    await expect(async () => {
-      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-      await shell.update.expectVisible();
-    }).toPass({ timeout: 30_000 });
-    const reloaded = page.waitForEvent('load');
-    await shell.update.click();
+    await test.step('keeps the app working after a reload', async () => {
+      await page.reload();
 
-    await reloaded;
-    await expect(events.current).toHaveCount(1);
-    await shell.update.expectVisible(false);
+      await expect(events.current).toHaveCount(1);
+      expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    });
+
+    await test.step('offers a new version and switches to it', async () => {
+      await serviceWorker.reloadThroughWorker();
+      await serviceWorker.publishNewVersion();
+
+      // The app checks for updates when it becomes visible again. A busy machine can still be
+      // installing the first version then, so the check is repeated until the update is offered.
+      await expect(async () => {
+        await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+        await shell.update.expectVisible();
+      }).toPass({ timeout: 30_000 });
+      const reloaded = page.waitForEvent('load');
+      await shell.update.click();
+
+      await reloaded;
+      await expect(events.current).toHaveCount(1);
+      await shell.update.expectVisible(false);
+    });
   });
 });

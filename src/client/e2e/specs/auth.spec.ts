@@ -16,15 +16,37 @@ test.beforeEach(({ api }) => {
   api.userSettings.stubGetUserSettings(respondWith => respondWith(200, { settings: aSettings() }));
 });
 
-test('signs in with the password', async ({ page, api }) => {
-  const login = new LoginPage(page);
-  await login.goto();
+test('signs in with the password, stays signed in and signs out', async ({ page, api }) => {
+  await test.step('signs in', async () => {
+    const login = new LoginPage(page);
+    await login.goto();
 
-  await login.signIn('secret');
+    await login.signIn('secret');
 
-  await expect(page).toHaveURL('/events');
-  await expect(page.getByText('Alice')).toBeVisible();
-  expect(api.authentication.getTokenRequests.map(x => x.body)).toEqual([{ loginToken: 'secret' }]);
+    await expect(page).toHaveURL('/events');
+    await expect(page.getByText('Alice')).toBeVisible();
+    expect(api.authentication.getTokenRequests.map(x => x.body)).toEqual([
+      { loginToken: 'secret' },
+    ]);
+  });
+
+  await test.step('stays signed in after a reload', async () => {
+    await page.reload();
+
+    await expect(page).toHaveURL('/events');
+    await expect(page.getByText('Alice')).toBeVisible();
+  });
+
+  await test.step('signs out from the settings', async () => {
+    const settings = new UserSettingsPage(page);
+    await settings.goto();
+
+    await settings.signOut.click();
+
+    await expect(page).toHaveURL('/login');
+    await page.goto('/events');
+    await expect(page).toHaveURL(/\/login/);
+  });
 });
 
 // Pins what happens today, so that the expected failure below cannot hide other breakage.
@@ -47,28 +69,4 @@ test('[known bug] returns to the requested page after signing in', async ({ page
   await new LoginPage(page).signIn('secret');
 
   await expect(page).toHaveURL('/manage/maps');
-});
-
-test('stays signed in after a reload', async ({ page }) => {
-  const login = new LoginPage(page);
-  await login.goto();
-  await login.signIn('secret');
-  await expect(page).toHaveURL('/events');
-
-  await page.reload();
-
-  await expect(page).toHaveURL('/events');
-  await expect(page.getByText('Alice')).toBeVisible();
-});
-
-test('signs out from the settings', async ({ page, signIn }) => {
-  await signIn();
-  const settings = new UserSettingsPage(page);
-  await settings.goto();
-
-  await settings.signOut.click();
-
-  await expect(page).toHaveURL('/login');
-  await page.goto('/events');
-  await expect(page).toHaveURL(/\/login/);
 });

@@ -5,6 +5,7 @@ import { ButtonHarness, DialogHarness, MenuHarness } from '../controls';
 /** What surrounds every page: the admin menu or the player header. */
 export class Shell {
   public readonly menu: MenuHarness;
+  public readonly menuToggle: Locator;
   public readonly home: ButtonHarness;
   public readonly settings: ButtonHarness;
   public readonly update: ButtonHarness;
@@ -14,6 +15,7 @@ export class Shell {
 
   constructor(public readonly page: Page) {
     this.menu = new MenuHarness(page.getByTestId('admin-menu'));
+    this.menuToggle = page.getByTestId('admin-menu-toggle');
     this.home = new ButtonHarness(page.getByTestId('nav-home'));
     this.settings = new ButtonHarness(page.getByTestId('nav-settings'));
     this.update = new ButtonHarness(page.getByTestId('update-app'));

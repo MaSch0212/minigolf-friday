@@ -21,7 +21,7 @@ test.beforeEach(async ({ api, signIn }) => {
   api.eventAdministration.stubSetEventInstancesEditing(respondWith => respondWith(200));
 });
 
-test('builds the groups', async ({ page, api }) => {
+test('builds the groups and starts the event', async ({ page, api }) => {
   api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event: closed() }));
   api.eventAdministration.stubBuildEventInstances(respondWith =>
     respondWith(200, {
@@ -29,15 +29,28 @@ test('builds the groups', async ({ page, api }) => {
       instances: [{ timeslotId: 'slot18', instances: groups }],
     })
   );
+  api.eventAdministration.stubStartEvent(respondWith => respondWith(200));
   const details = new EventDetailsPage(page);
   await details.goto('friday');
 
-  await details.buildGroups.click();
+  await test.step('builds the groups', async () => {
+    await details.buildGroups.click();
 
-  await expect(details.groups).toHaveCount(2);
-  await expect(details.groups.first()).toContainText('abc');
-  await expect(details.groups.first()).toContainText('Bob');
-  expect(api.eventAdministration.buildEventInstancesRequests).toHaveLength(1);
+    await expect(details.groups).toHaveCount(2);
+    await expect(details.groups.first()).toContainText('abc');
+    await expect(details.groups.first()).toContainText('Bob');
+    expect(api.eventAdministration.buildEventInstancesRequests).toHaveLength(1);
+  });
+
+  await test.step('starts the event after confirmation', async () => {
+    await details.start.click();
+    await details.confirm.accept();
+
+    await details.start.expectVisible(false);
+    expect(api.eventAdministration.startEventRequests.map(x => x.params)).toEqual([
+      { eventId: 'friday' },
+    ]);
+  });
 });
 
 test('moves, removes and adds players of groups', async ({ page, api }) => {
@@ -119,19 +132,4 @@ test('[known bug] offers the groups of the same timeslot when moving a player', 
   const options = await openMoveOptionsOfSecondTimeslot(page, api);
 
   await expect(options).toHaveText(['jkl', 'Remove'], { ignoreCase: true });
-});
-
-test('starts the event', async ({ page, api }) => {
-  api.eventAdministration.stubGetEvent(respondWith => respondWith(200, { event: built }));
-  api.eventAdministration.stubStartEvent(respondWith => respondWith(200));
-  const details = new EventDetailsPage(page);
-  await details.goto('friday');
-
-  await details.start.click();
-  await details.confirm.accept();
-
-  await details.start.expectVisible(false);
-  expect(api.eventAdministration.startEventRequests.map(x => x.params)).toEqual([
-    { eventId: 'friday' },
-  ]);
 });

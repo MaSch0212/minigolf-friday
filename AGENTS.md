@@ -93,6 +93,11 @@ step does not fail the build, so check that Docker is running before trusting te
 - End-to-end specs run against a stubbed backend; a request nobody stubbed fails the test.
 - Specs and page objects use the harnesses exported by `e2e/controls`. Only that folder may know
   about jig.
+- Keep the number of end-to-end tests low: each one boots the Angular app again, which is most of
+  its run time. Before adding a test, look for one that starts on the same page with the same
+  user, viewport and language, and add a `test.step` to it. A new test is for a start that no
+  existing one shares, and for `[known bug]` tests and the test that pins what happens today next
+  to them. Merging keeps every assertion.
 - A `[known bug]` test (`test.fail`, `it.fails`) documents an existing bug. If your change makes
   it pass, remove the marker and the label. Don't fix such a bug as a side effect.
 - Don't weaken or delete tests to get a green run.
