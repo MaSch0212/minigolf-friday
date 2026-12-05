@@ -190,22 +190,7 @@ describe('events reducer', () => {
     expect(actionState('update')).toBe('success');
   });
 
-  // Known bugs, not fixed here: after an update the reducer sets `staged` to the `commit` flag,
-  // and drops whichever of `staged` and `externalUri` the update did not mention. The realtime
-  // reload that follows corrects it in the running app.
-  it('mixes up the staged flag and the link after an update today', () => {
-    const { store, event } = setup();
-    const link = { eventId: 'e1', externalUri: 'https://example.com' };
-
-    store.dispatch(updateEventAction.success(link, undefined));
-    expect(event()?.staged).toBeUndefined();
-
-    store.dispatch(updateEventAction.success({ eventId: 'e1', commit: true }, undefined));
-    expect(event()?.staged).toBe(true);
-    expect(event()?.externalUri).toBeUndefined();
-  });
-
-  it.fails('[known bug] keeps a staged event staged when only the link changes', () => {
+  it('keeps a staged event staged when only the link changes', () => {
     const { store, event } = setup();
 
     store.dispatch(
@@ -215,7 +200,7 @@ describe('events reducer', () => {
     expect(event()?.staged).toBe(true);
   });
 
-  it.fails('[known bug] keeps the link when the event is published', () => {
+  it('keeps the link when the event is published', () => {
     const { store, event } = setup();
     store.dispatch(
       updateEventAction.success({ eventId: 'e1', externalUri: 'https://example.com' }, undefined)
@@ -226,7 +211,7 @@ describe('events reducer', () => {
     expect(event()?.externalUri).toBe('https://example.com');
   });
 
-  it.fails('[known bug] marks a published event as no longer staged', () => {
+  it('marks a published event as no longer staged', () => {
     const { store, event } = setup();
 
     store.dispatch(updateEventAction.success({ eventId: 'e1', commit: true }, undefined));

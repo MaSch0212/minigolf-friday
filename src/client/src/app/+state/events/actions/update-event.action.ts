@@ -23,8 +23,9 @@ export const updateEventReducers: Reducers<EventsFeatureState> = [
       {
         id: props.eventId,
         map: produce(draft => {
-          draft.staged = props.commit ? props.commit : undefined;
-          draft.externalUri = props.externalUri != undefined ? props.externalUri : undefined;
+          // Like the server, only change what the update mentions. Committing ends staging.
+          if (props.commit) draft.staged = false;
+          if (props.externalUri != undefined) draft.externalUri = props.externalUri;
         }),
       },
       state
