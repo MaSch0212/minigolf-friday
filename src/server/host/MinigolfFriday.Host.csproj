@@ -37,6 +37,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Sqids" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" VersionOverride="8.25.0" />
     <PackageReference Include="WebPush" />
   </ItemGroup>
 
