@@ -24,6 +24,8 @@ Setup, run, test and build commands are in [README.md](README.md).
 
 - The modernization of the app happens on the `next` branch. CI runs for pushes to `main` and
   for pull requests into `main` or `next`; only `main` publishes the Docker image and triggers the deployment.
+- Patch and minor updates from Dependabot merge by themselves when CI is green. Such a merge
+  starts no run on `main`; a nightly run deploys `main` if it changed since the last deployment.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `test:`, `build!:`, ...).
 - The root and `src/client` are two separate pnpm installs with their own lockfiles.
 

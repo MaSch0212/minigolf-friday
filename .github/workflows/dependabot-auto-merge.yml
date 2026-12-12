@@ -1,0 +1,32 @@
+name: Dependabot Auto-Merge
+on: pull_request
+
+# Patch and minor updates from Dependabot merge by themselves once the required `Build` check is
+# green. Major updates stay open for a person, because some need `ng update` or a deliberate change.
+#
+# The merge is done with the `GITHUB_TOKEN`, which does not start a push run on `main`. The update
+# is therefore not deployed right away but by the nightly run of Build and Test.
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    steps:
+      - name: Read the update
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable auto-merge
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

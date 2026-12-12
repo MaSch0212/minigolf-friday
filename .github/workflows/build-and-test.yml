@@ -4,6 +4,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main, next]
+  # Deploys at night what was merged without a push run, such as Dependabot's auto-merges.
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
 
 # A newer run of the same branch or pull request cancels the older one, on main too.
 concurrency:
@@ -11,8 +15,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A successful run on main has deployed its commit or found it deployed already, so the commit of
+  # the latest one is what is deployed.
+  changes:
+    name: Check for undeployed changes
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - name: Compare main with the last deployed commit
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deployed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build-and-test.yml/runs?branch=main&status=success&per_page=100" \
+            --jq '[.workflow_runs[] | select(.event != "pull_request")][0].head_sha // ""')
+          echo "Deployed: ${deployed:-nothing found}, main: $GITHUB_SHA"
+          if [ "$deployed" = "$GITHUB_SHA" ]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     name: Build
+    needs: changes
+    if: >-
+      !cancelled() &&
+      (needs.changes.result == 'skipped' || needs.changes.outputs.deploy == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
