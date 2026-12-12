@@ -5,6 +5,11 @@ on:
   pull_request:
     branches: [main, next]
 
+# A newer run of the same branch or pull request cancels the older one, on main too.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build
