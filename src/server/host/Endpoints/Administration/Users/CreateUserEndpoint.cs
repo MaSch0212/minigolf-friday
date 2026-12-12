@@ -93,11 +93,11 @@ public class CreateUserEndpoint(
                 .PlayerPreferences.Prefer.Select(x =>
                     databaseContext.UserById(idService.User.DecodeSingle(x))
                 )
-                .ToList()
+                .ToList(),
         };
         databaseContext.Users.Add(user);
         await databaseContext.SaveChangesAsync(ct);
-        await SendAsync(
+        await Send.ResponseAsync(
             new(
                 new(
                     idService.User.Encode(user.Id),

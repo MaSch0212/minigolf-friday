@@ -16,7 +16,13 @@ import { EventsFeatureState, eventEntityAdapter } from '../events.state';
 
 type _Response = { events: Event[]; continuationToken: string | null };
 export const loadEventsAction = createHttpAction<
-  { reload?: boolean; silent?: boolean },
+  {
+    /** Replaces the loaded events with the first page. */
+    reload?: boolean;
+    /** Adds the page after the loaded ones, if there is one. */
+    next?: boolean;
+    silent?: boolean;
+  },
   _Response
 >()(EVENTS_ACTION_SCOPE, 'Load Events');
 
@@ -31,7 +37,10 @@ export const loadEventsReducers: Reducers<EventsFeatureState> = [
   ),
   handleHttpAction('load', loadEventsAction, {
     condition: (s, p) => !p.silent,
-    startCondition: (s, p) => s.actionStates.load.state === 'none' || p.reload === true,
+    startCondition: (s, p) =>
+      s.actionStates.load.state === 'none' ||
+      p.reload === true ||
+      (p.next === true && s.continuationToken !== null),
   }),
 ];
 
@@ -41,7 +50,11 @@ export const loadEventsEffects: Effects = {
       onHttpAction(loadEventsAction, selectEventsActionState('load'), p => !!p.props.silent).pipe(
         withLatestFrom(store.select(selectEventsContinuationToken)),
         switchMap(([{ props }, continuationToken]) =>
-          toHttpAction(getEvents(api, props, continuationToken), loadEventsAction, props)
+          toHttpAction(
+            getEvents(api, props, props.reload ? null : continuationToken),
+            loadEventsAction,
+            props
+          )
         )
       )
   ),

@@ -63,7 +63,7 @@ public class GetEventsEndpoint(DatabaseContext databaseContext, IEventMapper eve
 
         DateOnly? nextContinuation = events.Length == req.Amount + 1 ? events[^2].Date : null;
 
-        await SendAsync(
+        await Send.ResponseAsync(
             new(
                 nextContinuation == null ? events : events[0..^1],
                 nextContinuation?.ToString(CONTINUATION_FORMAT)

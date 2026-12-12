@@ -112,6 +112,10 @@ export class AuthService implements OnDestroy {
   }
 
   public async ensureTokenNotExpired() {
+    // Nobody to sign out: doing it anyway would take a visitor to the login page and lose the
+    // page they asked for.
+    if (!this._token() && !getLoginToken()) return;
+
     const expiration = this._token()?.expiresAt;
     if (!expiration || expiration.getTime() < Date.now() + 60 * 1000) {
       Logger.logDebug('AuthService', 'Token expired, refreshing');

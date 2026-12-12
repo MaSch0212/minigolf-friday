@@ -55,7 +55,7 @@ public class BuildEventInstancesEndpoint(
         if (persist)
             await eventInstanceService.PersistEventInstancesAsync(instances, ct);
 
-        await SendAsync(new(instances, persist), cancellation: ct);
+        await Send.ResponseAsync(new(instances, persist), cancellation: ct);
 
         if (persist)
         {

@@ -26,8 +26,9 @@ public sealed class WebPushService(
     private readonly JsonSerializerOptions _serializerOptions = GetJsonSerializerOptions(
         configureJsonSerializerOptions
     );
-    private readonly Lazy<WebPushClient> _webPushClient =
-        new(() => new(httpClientFactory.CreateClient()));
+    private readonly Lazy<WebPushClient> _webPushClient = new(() =>
+        new(httpClientFactory.CreateClient())
+    );
 
     private static JsonSerializerOptions GetJsonSerializerOptions(
         IConfigureOptions<JsonSerializerOptions> configureOptions
@@ -94,6 +95,17 @@ public sealed class WebPushService(
                             subscription.Endpoint
                         );
                     }
+                }
+                // No answer from a push service, e.g. it cannot be reached or the keys of the
+                // subscription are broken. The other subscriptions still get their notification,
+                // and the request that caused it has done its work.
+                catch (Exception ex) when (!cancellation.IsCancellationRequested)
+                {
+                    logger.LogError(
+                        ex,
+                        "Failed to send push notification to {Endpoint}",
+                        subscription.Endpoint
+                    );
                 }
             })
         );

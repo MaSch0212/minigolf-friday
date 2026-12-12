@@ -53,6 +53,6 @@ public class GetUserEndpoint(
             return;
         }
 
-        await SendAsync(new(user), cancellation: ct);
+        await Send.ResponseAsync(new(user), cancellation: ct);
     }
 }

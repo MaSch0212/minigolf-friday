@@ -7,19 +7,19 @@ import {
   inject,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigListBox } from '@awdlab/jig/list-box';
+import { JigPopover } from '@awdlab/jig/popover';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { produce } from 'immer';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { ListboxModule } from 'primeng/listbox';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { filter, firstValueFrom, pairwise } from 'rxjs';
 
+import { UserPickerComponent } from '../../+common/user-picker.component';
 import { hasActionFailed, isActionBusy, isActionIdle } from '../../../+state/action-state';
 import {
   selectEventEditor,
@@ -30,33 +30,25 @@ import {
 import { userSelectors } from '../../../+state/users';
 import { Event, EventInstance, EventTimeslot } from '../../../models/parsed-models';
 import { AuthService } from '../../../services/auth.service';
+import { ConfirmService } from '../../../services/confirm.service';
 import { Logger } from '../../../services/logger.service';
+import { ToastService } from '../../../services/toast.service';
 import { TranslateService } from '../../../services/translate.service';
 import { notNullish } from '../../../utils/common.utils';
 import { errorToastEffect, selectSignal } from '../../../utils/ngrx.utils';
-import { UserItemComponent } from '../../users/user-item/user-item.component';
 
 type EventInstances = { timeslot: EventTimeslot; instances: EventInstance[] }[];
 
 @Component({
   selector: 'app-event-instances-dialog',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CommonModule,
-    DialogModule,
-    InputGroupModule,
-    ListboxModule,
-    OverlayPanelModule,
-    UserItemComponent,
-  ],
+  imports: [CommonModule, JigButton, JigDialog, JigListBox, JigPopover, UserPickerComponent],
   templateUrl: './event-instances-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EventInstancesDialogComponent {
   private readonly _store = inject(Store);
-  private readonly _messageService = inject(MessageService);
-  private readonly _confirmService = inject(ConfirmationService);
+  private readonly _toastService = inject(ToastService);
+  private readonly _confirmService = inject(ConfirmService);
   private readonly _authService = inject(AuthService);
   protected readonly translations = inject(TranslateService).translations;
 
@@ -106,12 +98,7 @@ export class EventInstancesDialogComponent {
                 instance =>
                   [
                     instance.id,
-                    [
-                      ...(this.instances()
-                        .find(({ timeslot }) => timeslot.id === timeslot.id)
-                        ?.instances.filter(i => i.id !== instance.id) ?? []),
-                      this._removeItem,
-                    ],
+                    [...instances.filter(i => i.id !== instance.id), this._removeItem],
                   ] as [string, EventInstance[]]
               )
             ),
@@ -121,6 +108,28 @@ export class EventInstancesDialogComponent {
   );
 
   protected readonly isBusy = computed(() => isActionBusy(this._actionState()));
+
+  private readonly _addPlayerPicker = viewChild<UserPickerComponent>('addPlayerPicker');
+  private readonly _addTarget = signal<{ timeslotId: string; instanceId: string } | null>(null);
+  protected readonly addTargetGroups = computed(() => {
+    const target = this._addTarget();
+    return target ? (this.unassignedUsers()[target.timeslotId] ?? []) : [];
+  });
+  protected readonly moveTarget = signal<{
+    timeslotId: string;
+    instanceId: string;
+    playerId: string;
+    anchor: HTMLElement;
+  } | null>(null);
+  protected readonly isMoveOpen = signal(false);
+  protected readonly moveItems = computed(() => {
+    const target = this.moveTarget();
+    const options = target && this.moveToInstanceOptions()[target.timeslotId]?.[target.instanceId];
+    return (options || []).map(x => ({
+      label: x === this._removeItem ? this.translations.shared_remove() : x.groupCode,
+      value: x.id,
+    }));
+  });
 
   constructor() {
     toObservable(this.visible)
@@ -140,22 +149,17 @@ export class EventInstancesDialogComponent {
         this.instances.set([]);
       });
 
-    effect(
-      () => {
-        const eventEditedBy = this.eventEditedBy();
-        if (eventEditedBy !== this._authService.user()?.id && untracked(() => this.visible())) {
-          this.visible.set(false);
-          const user = eventEditedBy ? this.allUsers()[eventEditedBy] : null;
-          this._confirmService.confirm({
-            message: this.translations.events_removeFromEditingBy(user),
-            rejectVisible: false,
-            acceptIcon: 'no-icon',
-            acceptLabel: this.translations.shared_ok(),
-          });
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      const eventEditedBy = this.eventEditedBy();
+      if (eventEditedBy !== this._authService.user()?.id && untracked(() => this.visible())) {
+        this.visible.set(false);
+        const user = eventEditedBy ? this.allUsers()[eventEditedBy] : null;
+        void this._confirmService.confirm({
+          message: this.translations.events_removeFromEditingBy(user),
+          acceptLabel: this.translations.shared_ok(),
+        });
+      }
+    });
 
     errorToastEffect(this.translations.events_error_changeGroups, this._actionState);
 
@@ -172,20 +176,15 @@ export class EventInstancesDialogComponent {
   public async open(event: Event) {
     if (event.userIdEditingInstances) {
       const user = this.allUsers()[event.userIdEditingInstances];
-      const result = await new Promise<boolean>(resolve => {
-        this._confirmService.confirm({
-          icon: 'i-[mdi--account-lock]',
-          header: this.translations.events_userIsEditingAlreadyTitle(),
-          message: this.translations.events_userIsEditingAlready(user),
-          acceptLabel: this.translations.events_removeUserFromEditing(user),
-          acceptButtonStyleClass: 'p-button-danger',
-          rejectLabel: this.translations.shared_cancel(),
-          rejectButtonStyleClass: 'p-button-text',
-          accept: () => resolve(true),
-          reject: () => resolve(false),
-        });
+      const accepted = await this._confirmService.confirm({
+        icon: 'i-[mdi--account-lock]',
+        header: this.translations.events_userIsEditingAlreadyTitle(),
+        message: this.translations.events_userIsEditingAlready(user),
+        acceptLabel: this.translations.events_removeUserFromEditing(user),
+        danger: true,
+        rejectLabel: this.translations.shared_cancel(),
       });
-      if (!result) return;
+      if (!accepted) return;
     }
 
     this._store.dispatch(setEditingEventInstancesAction({ eventId: event.id, isEditing: true }));
@@ -195,7 +194,7 @@ export class EventInstancesDialogComponent {
         .pipe(filter(x => isActionIdle(x)))
     );
     if (hasActionFailed(result)) {
-      this._messageService.add({
+      this._toastService.show({
         severity: 'error',
         summary: this.translations.events_error_setEditingInstances(),
         detail: this.translations.shared_tryAgainLater(),
@@ -209,6 +208,36 @@ export class EventInstancesDialogComponent {
       event.timeslots.map(timeslot => ({ timeslot, instances: timeslot.instances }))
     );
     this.visible.set(true);
+  }
+
+  protected openAddPlayer(timeslotId: string, instanceId: string, anchor: EventTarget | null) {
+    this._addTarget.set({ timeslotId, instanceId });
+    this._addPlayerPicker()?.open(anchor);
+  }
+
+  protected pickPlayerToAdd(playerId: string) {
+    const target = this._addTarget();
+    if (target) {
+      this.addPlayer(target.timeslotId, target.instanceId, playerId);
+    }
+  }
+
+  protected openMovePlayer(
+    timeslotId: string,
+    instanceId: string,
+    playerId: string,
+    anchor: EventTarget | null
+  ) {
+    this.moveTarget.set({ timeslotId, instanceId, playerId, anchor: anchor as HTMLElement });
+    this.isMoveOpen.set(true);
+  }
+
+  protected pickMoveTarget(newInstanceId: string) {
+    const target = this.moveTarget();
+    this.isMoveOpen.set(false);
+    if (target) {
+      this.movePlayer(target.timeslotId, target.playerId, target.instanceId, newInstanceId);
+    }
   }
 
   protected addPlayer(timeslotId: string, instanceId: string, playerId: string) {

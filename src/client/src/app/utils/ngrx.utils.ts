@@ -1,10 +1,10 @@
 import { Signal, computed, effect, inject, isSignal } from '@angular/core';
 import { Selector, Store } from '@ngrx/store';
-import { MessageService } from 'primeng/api';
 
 import { OptionalInjector, injectEx } from './angular.utils';
 import { chainSignals } from './signal.utils';
 import { ActionState, hasActionFailed } from '../+state/action-state';
+import { ToastService } from '../services/toast.service';
 import { TranslateService } from '../services/translate.service';
 
 export function selectSignal<T>(
@@ -28,11 +28,11 @@ export function errorToastEffect(
   actionState: Signal<ActionState> | Selector<object, ActionState>
 ) {
   const ast = isSignal(actionState) ? actionState : selectSignal(actionState);
-  const messageService = inject(MessageService);
+  const toastService = inject(ToastService);
   const translations = inject(TranslateService).translations;
   effect(() => {
     if (hasActionFailed(ast())) {
-      messageService.add({
+      toastService.show({
         severity: 'error',
         summary: message(),
         detail: translations.shared_tryAgainLater(),

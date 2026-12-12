@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Users;
 public class UpdateUserEndpoint
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUser_NoChanges_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateUser_NoChanges_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var (user, _) = await sut.User().BuildAsync();
 
         await sut.AppClient.UpdateUserAsync(user.Id, new());
@@ -16,10 +15,9 @@ public class UpdateUserEndpoint
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUser_Alias_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateUser_Alias_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var (user, _) = await sut.User().BuildAsync();
 
         await sut.AppClient.UpdateUserAsync(user.Id, new() { Alias = "Renamed User" });
@@ -33,16 +31,15 @@ public class UpdateUserEndpoint
                     Alias = "Renamed User",
                     Roles = user.Roles,
                     PlayerPreferences = user.PlayerPreferences,
-                    HasPushSubscription = false
+                    HasPushSubscription = false,
                 }
             );
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUser_Roles_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateUser_Roles_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var (user, _) = await sut.User().BuildAsync();
 
         await sut.AppClient.UpdateUserAsync(
@@ -59,16 +56,15 @@ public class UpdateUserEndpoint
                     Alias = user.Alias,
                     Roles = [Role.Admin],
                     PlayerPreferences = user.PlayerPreferences,
-                    HasPushSubscription = false
+                    HasPushSubscription = false,
                 }
             );
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUser_AvoidedPlayers_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateUser_AvoidedPlayers_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var users = await sut.User().BuildAsync(3);
         var (user, _) = await sut.User()
             .WithAvoidedPlayers(users[0].User.Id)
@@ -82,8 +78,8 @@ public class UpdateUserEndpoint
                 PlayerPreferences = new()
                 {
                     AddAvoid = [users[2].User.Id],
-                    RemoveAvoid = [users[0].User.Id]
-                }
+                    RemoveAvoid = [users[0].User.Id],
+                },
             }
         );
 
@@ -98,18 +94,17 @@ public class UpdateUserEndpoint
                     PlayerPreferences = new()
                     {
                         Avoid = [users[2].User.Id],
-                        Prefer = [users[1].User.Id]
+                        Prefer = [users[1].User.Id],
                     },
-                    HasPushSubscription = false
+                    HasPushSubscription = false,
                 }
             );
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUser_PreferredPlayers_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateUser_PreferredPlayers_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var users = await sut.User().BuildAsync(3);
         var (user, _) = await sut.User()
             .WithAvoidedPlayers(users[0].User.Id)
@@ -123,8 +118,8 @@ public class UpdateUserEndpoint
                 PlayerPreferences = new()
                 {
                     AddPrefer = [users[2].User.Id],
-                    RemovePrefer = [users[1].User.Id]
-                }
+                    RemovePrefer = [users[1].User.Id],
+                },
             }
         );
 
@@ -139,18 +134,17 @@ public class UpdateUserEndpoint
                     PlayerPreferences = new()
                     {
                         Avoid = [users[0].User.Id],
-                        Prefer = [users[2].User.Id]
+                        Prefer = [users[2].User.Id],
                     },
-                    HasPushSubscription = false
+                    HasPushSubscription = false,
                 }
             );
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateUser_All_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateUser_All_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var users = await sut.User().BuildAsync(4);
         var (user, _) = await sut.User()
             .WithAvoidedPlayers(users[0].User.Id)
@@ -169,8 +163,8 @@ public class UpdateUserEndpoint
                     AddAvoid = [users[2].User.Id],
                     RemoveAvoid = [users[0].User.Id],
                     AddPrefer = [users[3].User.Id],
-                    RemovePrefer = [users[1].User.Id]
-                }
+                    RemovePrefer = [users[1].User.Id],
+                },
             }
         );
 
@@ -185,9 +179,9 @@ public class UpdateUserEndpoint
                     PlayerPreferences = new()
                     {
                         Avoid = [users[2].User.Id],
-                        Prefer = [users[3].User.Id]
+                        Prefer = [users[3].User.Id],
                     },
-                    HasPushSubscription = false
+                    HasPushSubscription = false,
                 }
             );
     }

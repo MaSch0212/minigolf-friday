@@ -1,3 +1,6 @@
 :host {
-  @apply flex flex-col h-full items-center;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
 }

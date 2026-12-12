@@ -1,0 +1,30 @@
+@if (anchor(); as anchor) {
+  <jig-popover [anchor]="anchor" [open]="isOpen()" (openChange)="isOpen.set($event)">
+    @if (isOpen()) {
+      <div class="flex max-h-80 min-w-64 flex-col gap-2 p-2" [attr.data-testid]="testId()">
+        <jig-input-field>
+          <input
+            jigInput
+            jigAutofocus
+            type="text"
+            autocomplete="off"
+            [value]="filterText()"
+            (valueChange)="filterText.set($event ?? '')"
+          />
+          <span class="i-[mdi--magnify]"></span>
+        </jig-input-field>
+        <jig-list-box
+          class="min-h-0 overflow-auto"
+          [filter]="true"
+          [filterText]="filterText()"
+          [items]="items()"
+          (itemClicked)="pick($event)"
+        >
+          <ng-template #item let-option>
+            <app-user-item [user]="option.data" />
+          </ng-template>
+        </jig-list-box>
+      </div>
+    }
+  </jig-popover>
+}

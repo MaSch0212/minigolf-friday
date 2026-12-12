@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Events;
 public class GetPlayerEventTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetPlayerEvent_Success(DatabaseProvider databaseProvider)
+    public async Task GetPlayerEvent_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()
@@ -31,19 +30,18 @@ public class GetPlayerEventTests
                         {
                             Id = x.Id,
                             IsFallbackAllowed = x.IsFallbackAllowed,
-                            Time = x.Time
+                            Time = x.Time,
                         })
                         .ToArray(),
-                    PlayerEventRegistrations = []
+                    PlayerEventRegistrations = [],
                 }
             );
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetPlayerEvent_WithRegistration_Success(DatabaseProvider databaseProvider)
+    public async Task GetPlayerEvent_WithRegistration_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var user = await sut.User().BuildAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()
@@ -65,9 +63,9 @@ public class GetPlayerEventTests
                         new()
                         {
                             TimeslotId = @event.Timeslots.ElementAt(2).Id,
-                            FallbackTimeslotId = @event.Timeslots.ElementAt(3).Id
-                        }
-                    ]
+                            FallbackTimeslotId = @event.Timeslots.ElementAt(3).Id,
+                        },
+                    ],
                 }
             )
         );
@@ -84,7 +82,7 @@ public class GetPlayerEventTests
                 {
                     Id = x.Id,
                     IsFallbackAllowed = x.IsFallbackAllowed,
-                    Time = x.Time
+                    Time = x.Time,
                 })
                 .ToArray(),
             PlayerEventRegistrations =
@@ -95,11 +93,11 @@ public class GetPlayerEventTests
                     RegisteredTimeslotIds =
                     [
                         @event.Timeslots.ElementAt(0).Id,
-                        @event.Timeslots.ElementAt(2).Id
+                        @event.Timeslots.ElementAt(2).Id,
                     ],
-                    UserId = user.User.Id
-                }
-            ]
+                    UserId = user.User.Id,
+                },
+            ],
         };
         expectedPlayerEvent
             .Timeslots.Single(x => x.Id == @event.Timeslots.ElementAt(0).Id)

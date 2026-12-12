@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,22 +9,18 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { JigButton } from '@awdlab/jig/button';
+import { JigCheckbox } from '@awdlab/jig/checkbox';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMessage } from '@awdlab/jig/message';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import copyToClipboard from 'copy-to-clipboard';
 import { Draft } from 'immer';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { DialogModule } from 'primeng/dialog';
-import { FloatLabelModule } from 'primeng/floatlabel';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { InputTextModule } from 'primeng/inputtext';
-import { ListboxModule } from 'primeng/listbox';
-import { MessagesModule } from 'primeng/messages';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
 
+import { UserPickerComponent } from '../../+common/user-picker.component';
 import { hasActionFailed, isActionBusy } from '../../../+state/action-state';
 import {
   addUserAction,
@@ -36,6 +31,7 @@ import {
   userSelectors,
 } from '../../../+state/users';
 import { User } from '../../../models/parsed-models';
+import { ToastService } from '../../../services/toast.service';
 import { TranslateService } from '../../../services/translate.service';
 import { areArraysEqual } from '../../../utils/array.utils';
 import { notNullish } from '../../../utils/common.utils';
@@ -45,21 +41,16 @@ import { UserWelcomeDialogComponent } from '../user-welcome-dialog/user-welcome-
 
 @Component({
   selector: 'app-user-dialog',
-  standalone: true,
   imports: [
-    ButtonModule,
-    CheckboxModule,
-    CommonModule,
-    DialogModule,
-    FloatLabelModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule,
-    ListboxModule,
-    MessagesModule,
-    OverlayPanelModule,
+    JigButton,
+    JigCheckbox,
+    JigDialog,
+    JigInput,
+    JigInputField,
+    JigMessage,
     ReactiveFormsModule,
     UserItemComponent,
+    UserPickerComponent,
     UserWelcomeDialogComponent,
   ],
   templateUrl: './user-dialog.component.html',
@@ -68,7 +59,7 @@ import { UserWelcomeDialogComponent } from '../user-welcome-dialog/user-welcome-
 export class UserDialogComponent {
   private readonly _formBuilder = inject(FormBuilder);
   private readonly _store = inject(Store);
-  private readonly _messageService = inject(MessageService);
+  private readonly _toastService = inject(ToastService);
   private readonly _allUsers = selectSignal(userSelectors.selectEntities);
   private readonly _randomId = Math.random().toString(36).substring(2, 9);
 
@@ -136,25 +127,19 @@ export class UserDialogComponent {
       .pipe(ofType(loadUserLoginTokenAction.success), takeUntilDestroyed())
       .subscribe(() => this.tokenVisible.set(true));
 
-    effect(
-      () => {
-        if (!this.visible()) {
-          this.tokenVisible.set(false);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (!this.visible()) {
+        this.tokenVisible.set(false);
+      }
+    });
 
-    effect(
-      () => {
-        if (this.isLoading()) {
-          this.form.disable();
-        } else {
-          this.form.enable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.isLoading()) {
+        this.form.disable();
+      } else {
+        this.form.enable();
+      }
+    });
   }
 
   public edit(user: User) {
@@ -218,7 +203,7 @@ export class UserDialogComponent {
   protected async copyLoginToken(token: string | null | undefined) {
     if (token) {
       copyToClipboard(token, { message: this.translations.shared_copyToClipboard() });
-      this._messageService.add({
+      this._toastService.show({
         severity: 'success',
         summary: this.translations.users_dialog_loginTokenCopied(),
         life: 2000,
@@ -232,7 +217,7 @@ export class UserDialogComponent {
         x => x?.id !== this.userToUpdate()?.id && x?.alias === this.form.value.alias
       )
     ) {
-      this._messageService.add({
+      this._toastService.show({
         severity: 'error',
         summary: this.translations.users_dialog_error_exists({
           user: this.form.value.alias,

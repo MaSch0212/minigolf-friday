@@ -72,28 +72,28 @@ public class UpdateUserSettingsEndpoint(
                 NotifyOnEventStart = req.NotifyOnEventStart ?? true,
                 NotifyOnEventUpdated = req.NotifyOnEventUpdated ?? true,
                 NotifyOnTimeslotStart = req.NotifyOnTimeslotStart ?? true,
-                SecondsToNotifyBeforeTimeslotStart = req.SecondsToNotifyBeforeTimeslotStart ?? 600
+                SecondsToNotifyBeforeTimeslotStart = req.SecondsToNotifyBeforeTimeslotStart ?? 600,
             };
         }
         else
         {
-            user.Settings.EnableNotifications =
-                req.EnableNotifications ?? user.Settings.EnableNotifications;
-            user.Settings.NotifyOnEventPublish =
-                req.NotifyOnEventPublish ?? user.Settings.NotifyOnEventPublish;
-            user.Settings.NotifyOnEventStart =
-                req.NotifyOnEventStart ?? user.Settings.NotifyOnEventStart;
-            user.Settings.NotifyOnEventUpdated =
-                req.NotifyOnEventUpdated ?? user.Settings.NotifyOnEventUpdated;
-            user.Settings.NotifyOnTimeslotStart =
-                req.NotifyOnTimeslotStart ?? user.Settings.NotifyOnTimeslotStart;
+            user.Settings.EnableNotifications = req.EnableNotifications
+                ?? user.Settings.EnableNotifications;
+            user.Settings.NotifyOnEventPublish = req.NotifyOnEventPublish
+                ?? user.Settings.NotifyOnEventPublish;
+            user.Settings.NotifyOnEventStart = req.NotifyOnEventStart
+                ?? user.Settings.NotifyOnEventStart;
+            user.Settings.NotifyOnEventUpdated = req.NotifyOnEventUpdated
+                ?? user.Settings.NotifyOnEventUpdated;
+            user.Settings.NotifyOnTimeslotStart = req.NotifyOnTimeslotStart
+                ?? user.Settings.NotifyOnTimeslotStart;
             user.Settings.SecondsToNotifyBeforeTimeslotStart =
                 req.SecondsToNotifyBeforeTimeslotStart
                 ?? user.Settings.SecondsToNotifyBeforeTimeslotStart;
         }
 
         await databaseContext.SaveChangesAsync(ct);
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.UserSettingsChanged(idService.User.Encode(userId)),

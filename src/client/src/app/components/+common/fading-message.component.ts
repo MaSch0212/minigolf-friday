@@ -53,14 +53,11 @@ export class FadingMessageComponent implements OnDestroy {
   }
 
   constructor() {
-    effect(
-      () => {
-        if (this.showTrigger()) {
-          untracked(() => this.show());
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.showTrigger()) {
+        untracked(() => this.show());
+      }
+    });
   }
 
   public show() {

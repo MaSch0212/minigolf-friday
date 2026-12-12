@@ -46,7 +46,7 @@ public class DeleteEventTimeslotEndpoint(
             {
                 EventStarted = x.Event.StartedAt != null,
                 x.EventId,
-                x.Event.Staged
+                x.Event.Staged,
             })
             .FirstOrDefaultAsync(ct);
 
@@ -69,7 +69,7 @@ public class DeleteEventTimeslotEndpoint(
         }
 
         await timeslotQuery.ExecuteDeleteAsync(ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventTimeslotChanged(

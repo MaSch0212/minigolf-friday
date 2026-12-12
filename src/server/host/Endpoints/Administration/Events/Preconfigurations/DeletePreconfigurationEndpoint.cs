@@ -48,7 +48,7 @@ public class DeletePreconfigurationEndpoint(
             {
                 Started = x.EventTimeSlot.Event.StartedAt != null,
                 x.EventTimeSlot.EventId,
-                TimeslotId = x.EventTimeSlot.Id
+                TimeslotId = x.EventTimeSlot.Id,
             })
             .FirstOrDefaultAsync(ct);
 
@@ -75,7 +75,7 @@ public class DeletePreconfigurationEndpoint(
         }
 
         await preconfigQuery.ExecuteDeleteAsync(ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventPreconfigurationChanged(

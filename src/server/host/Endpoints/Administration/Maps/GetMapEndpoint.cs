@@ -53,6 +53,6 @@ public class GetMapEndpoint(
             return;
         }
 
-        await SendAsync(new(map), cancellation: ct);
+        await Send.ResponseAsync(new(map), cancellation: ct);
     }
 }

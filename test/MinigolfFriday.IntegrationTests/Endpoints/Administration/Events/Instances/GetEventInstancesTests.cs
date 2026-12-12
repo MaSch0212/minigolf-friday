@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Instan
 public class GetEventInstancesTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetEventInstancesTests_Success(DatabaseProvider databaseProvider)
+    public async Task GetEventInstancesTests_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var users = await sut.User().BuildAsync(14);
         var @event = await sut.Event()
@@ -21,7 +20,10 @@ public class GetEventInstancesTests
                     @event.Id,
                     new()
                     {
-                        TimeslotRegistrations = [new() { TimeslotId = @event.Timeslots.First().Id }]
+                        TimeslotRegistrations =
+                        [
+                            new() { TimeslotId = @event.Timeslots.First().Id },
+                        ],
                     }
                 )
             );

@@ -2,16 +2,14 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { JigButton } from '@awdlab/jig/button';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSelect } from '@awdlab/jig/select';
+import { JigSpinner } from '@awdlab/jig/spinner';
+import { JigSwitch } from '@awdlab/jig/switch';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { DropdownModule } from 'primeng/dropdown';
-import { FloatLabelModule } from 'primeng/floatlabel';
-import { InputSwitchModule } from 'primeng/inputswitch';
-import { MessagesModule } from 'primeng/messages';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { filter, map, Subject } from 'rxjs';
 
 import { SavedFadingMessageComponent } from '../+common/saved-fading-message.component';
@@ -27,6 +25,7 @@ import { ResetNgModelDirective } from '../../directives/reset-ng-model.directive
 import { UserSettings } from '../../models/parsed-models';
 import { AuthService } from '../../services/auth.service';
 import { Theme, ThemeService } from '../../services/theme.service';
+import { ToastService } from '../../services/toast.service';
 import { TranslateService } from '../../services/translate.service';
 import { WebPushService } from '../../services/web-push.service';
 import { selectSignal } from '../../utils/ngrx.utils';
@@ -50,17 +49,15 @@ type NotifyTimeslotStartOption = {
 
 @Component({
   selector: 'app-user-settings',
-  standalone: true,
   imports: [
-    ButtonModule,
-    CardModule,
     CommonModule,
-    DropdownModule,
-    FloatLabelModule,
     FormsModule,
-    InputSwitchModule,
-    MessagesModule,
-    ProgressSpinnerModule,
+    JigButton,
+    JigInputField,
+    JigMessage,
+    JigSelect,
+    JigSpinner,
+    JigSwitch,
     ResetNgModelDirective,
     SavedFadingMessageComponent,
   ],
@@ -74,7 +71,7 @@ export class UserSettingsComponent {
   private readonly _themeService = inject(ThemeService);
   private readonly _authService = inject(AuthService);
   private readonly _actions$ = inject(Actions);
-  private readonly _messageService = inject(MessageService);
+  private readonly _toastService = inject(ToastService);
   private readonly _webPushService = inject(WebPushService);
   private readonly _notificationService = inject(NotificationsService);
 
@@ -104,6 +101,9 @@ export class UserSettingsComponent {
       icon: 'i-[flag--de-1x1]',
     },
   ]);
+  protected readonly languageItems = computed(() =>
+    this.languageOptions().map(x => ({ label: x.label, value: x, data: x }))
+  );
   protected readonly currentLanguageOption = computed(() =>
     this.languageOptions().find(x => this._translateService.isLanguage(x.lang))
   );
@@ -125,6 +125,9 @@ export class UserSettingsComponent {
       icon: 'i-[mdi--weather-sunny]',
     },
   ]);
+  protected readonly themeItems = computed(() =>
+    this.themeOptions().map(x => ({ label: x.label, value: x, data: x }))
+  );
   protected readonly currentThemeOption = computed(() =>
     this.themeOptions().find(x => this._themeService.isTheme(x.theme))
   );
@@ -191,7 +194,7 @@ export class UserSettingsComponent {
         const success = await this._webPushService.enable();
         if (!success) {
           this.resetNgModel.next();
-          this._messageService.add({
+          this._toastService.show({
             severity: 'error',
             summary: this.translations.settings_notifications_errors_notGranted_title(),
             detail: this.translations.settings_notifications_errors_notGranted_description(),

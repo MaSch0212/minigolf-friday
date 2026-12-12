@@ -83,7 +83,7 @@ public class SendNotificationEndpoint(
                         ? "Dies ist eine Testbenachrichtigung"
                         : req.Title,
                     string.IsNullOrEmpty(req.Body) ? "Testbenachrichtigung" : req.Body
-                )
+                ),
             })
             .ToArrayAsync(ct);
         foreach (var notification in notifications)
@@ -93,6 +93,6 @@ public class SendNotificationEndpoint(
                 ct
             );
 
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
     }
 }

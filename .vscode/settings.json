@@ -2,8 +2,8 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
-    "project.json": "package.json, .prettier*, .eslint*, .npm*, jest*, nx.json, pnpm-lock.yaml, tsconfig*, angular.json, ng-package.json, playwright*, tailwind*",
-    "package.json": ".prettier*, .eslint*, .npm*, jest*, nx.json, pnpm-lock.yaml, tsconfig*, angular.json, ng-package.json, playwright*, tailwind*",
+    "project.json": "package.json, .prettier*, eslint.config*, .npm*, vitest*, nx.json, pnpm-lock.yaml, tsconfig*, angular.json, ng-package.json, playwright*, tailwind*",
+    "package.json": ".prettier*, eslint.config*, .npm*, vitest*, nx.json, pnpm-lock.yaml, tsconfig*, angular.json, ng-package.json, playwright*, tailwind*",
     "*.ts": "$(capture).spec.ts, $(capture).test.ts, $(capture).d.ts, $(capture).js, $(capture).js.map, $(capture).ts.map",
     "*.js": "$(capture).d.ts, $(capture).js.map",
     "*.css": "$(capture).css.map"
@@ -35,7 +35,7 @@
 
   "tailwindCSS.rootFontSize": 14,
   "tailwindCSS.classAttributes": ["class", "className", "ngClass", "styleClass"],
-  "tailwindCSS.experimental.configFile": "src/client/tailwind.config.js",
+  "tailwindCSS.experimental.configFile": "src/client/src/tailwind.css",
   "css.customData": [".vscode/tailwind.json"],
   "task.autoDetect": "off",
   "[xml]": {

@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Users;
 public class GetUserLoginTokenTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetUserLoginToken_Success(DatabaseProvider databaseProvider)
+    public async Task GetUserLoginToken_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var (user, loginToken) = await sut.User().BuildAsync();
 
         var response = await sut.AppClient.GetUserLoginTokenAsync(user.Id);

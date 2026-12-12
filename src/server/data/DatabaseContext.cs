@@ -42,7 +42,7 @@ public class DatabaseContext(
         {
             Id = id,
             Alias = null!,
-            LoginToken = null!
+            LoginToken = null!,
         };
         Entry(entity).State = EntityState.Unchanged;
         return entity;
@@ -70,7 +70,7 @@ public class DatabaseContext(
             Id = id,
             Date = default,
             RegistrationDeadline = default,
-            Staged = true
+            Staged = true,
         };
         Entry(entity).State = EntityState.Unchanged;
         return entity;
@@ -83,7 +83,7 @@ public class DatabaseContext(
             .FirstOrDefault(x => x.Entity.Id == id);
         if (existing != null)
             return existing.Entity;
-        var entity = new EventTimeslotEntity { Id = id, Time = default, };
+        var entity = new EventTimeslotEntity { Id = id, Time = default };
         Entry(entity).State = EntityState.Unchanged;
         return entity;
     }
@@ -102,20 +102,7 @@ public class DatabaseContext(
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
-        _ = databaseOptions.Value.Provider switch
-        {
-            DatabaseProvider.Sqlite
-                => ConfigureSqlite(options, databaseOptions.Value.SqliteConnectionString),
-            DatabaseProvider.MsSql
-                => ConfigureMsSql(options, databaseOptions.Value.MsSqlConnectionString),
-            DatabaseProvider.PostgreSql
-                => ConfigurePostgreSql(options, databaseOptions.Value.PostgreSqlConnectionString),
-            _
-                => throw new ArgumentOutOfRangeException(
-                    $"{DatabaseOptions.SectionPath}:Provider",
-                    $"Invalid provider {databaseOptions.Value.Provider}"
-                )
-        };
+        ConfigureSqlite(options, databaseOptions.Value.SqliteConnectionString);
 
         if (loggingOptions.CurrentValue.EnableDbLogging == true)
         {
@@ -142,13 +129,15 @@ public class DatabaseContext(
         builder.Entity<UserSettingsEntity>(UserSettingsEntity.Configure);
     }
 
-    private static DbContextOptionsBuilder ConfigureSqlite(
-        DbContextOptionsBuilder options,
-        string connectionString
-    )
+    private static void ConfigureSqlite(DbContextOptionsBuilder options, string connectionString)
     {
         var parsedConStr = new SqliteConnectionStringBuilder(connectionString);
 
+        parsedConStr.DataSource = Path.GetFullPath(
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, parsedConStr.DataSource)
+        );
+
+        // From the resolved path: a relative one would be created in the working directory.
         Directory.CreateDirectory(
             Path.GetDirectoryName(parsedConStr.DataSource)
                 ?? throw new ArgumentException(
@@ -157,41 +146,9 @@ public class DatabaseContext(
                 )
         );
 
-        parsedConStr.DataSource = Path.GetFullPath(
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, parsedConStr.DataSource)
-        );
-
-        return options.UseSqlite(
-            parsedConStr.ConnectionString,
-            o =>
-                o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
-                    .MigrationsAssembly("MinigolfFriday.Migrations.Sqlite")
-        );
-    }
-
-    private static DbContextOptionsBuilder ConfigureMsSql(
-        DbContextOptionsBuilder options,
-        string connectionString
-    )
-    {
-        return options.UseSqlServer(
-            connectionString,
-            o =>
-                o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
-                    .MigrationsAssembly("MinigolfFriday.Migrations.MsSql")
-        );
-    }
-
-    private static DbContextOptionsBuilder ConfigurePostgreSql(
-        DbContextOptionsBuilder options,
-        string connectionString
-    )
-    {
-        return options.UseNpgsql(
-            connectionString,
-            o =>
-                o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
-                    .MigrationsAssembly("MinigolfFriday.Migrations.PostgreSql")
+        options.UseSqlite(parsedConStr.ConnectionString, o =>
+            o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
+                .MigrationsAssembly("MinigolfFriday.Migrations.Sqlite")
         );
     }
 }

@@ -79,6 +79,6 @@ public class SetEventInstancesEditingEndpoint(
             );
         }
 
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
     }
 }

@@ -10,18 +10,15 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CalendarModule } from 'primeng/calendar';
-import { MessagesModule } from 'primeng/messages';
+import { JigMessage } from '@awdlab/jig/message';
 
+import { DateFieldComponent } from '../../+common/date-field.component';
 import { ActionState, hasActionFailed } from '../../../+state/action-state';
-import { ErrorTextDirective } from '../../../directives/error-text.directive';
 import { TranslateService } from '../../../services/translate.service';
-import { hasTouchScreen } from '../../../utils/user-agent.utils';
 
 @Component({
   selector: 'app-event-form',
-  standalone: true,
-  imports: [CalendarModule, ErrorTextDirective, MessagesModule, ReactiveFormsModule],
+  imports: [DateFieldComponent, JigMessage, ReactiveFormsModule],
   templateUrl: './event-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -33,7 +30,6 @@ export class EventFormComponent {
   public readonly value = input<{ date: Date; registrationDeadline: Date }>();
 
   protected readonly hasFailed = computed(() => hasActionFailed(this.actionState()));
-  protected readonly hasTouchScreen = hasTouchScreen;
 
   @Output()
   public readonly submitted = new EventEmitter<{ date: Date; registrationDeadline: Date }>();
@@ -73,6 +69,9 @@ export class EventFormComponent {
     const { date, registrationDeadline } = this.form.value;
     if (!date || !registrationDeadline) return;
 
-    this.submitted.emit({ date, registrationDeadline });
+    // A day picked in the calendar carries the current time; only minutes are chosen here.
+    const deadline = new Date(registrationDeadline);
+    deadline.setSeconds(0, 0);
+    this.submitted.emit({ date, registrationDeadline: deadline });
   }
 }

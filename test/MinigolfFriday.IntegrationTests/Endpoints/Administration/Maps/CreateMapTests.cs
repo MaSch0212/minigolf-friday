@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Maps;
 public class CreateMapTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task CreateMap_Sucess(DatabaseProvider databaseProvider)
+    public async Task CreateMap_Sucess()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
 
         var request = new CreateMapRequest() { Name = "My Map" };
         var response = await sut.AppClient.CreateMapAsync(request);

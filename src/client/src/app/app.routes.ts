@@ -41,9 +41,9 @@ export const routes: Routes = [
           title: getTitleResolver('nav_event', true),
         },
         loadComponent: () =>
-          import(
-            './components/player-events/player-event-details/player-event-details.component'
-          ).then(({ PlayerEventDetailsComponent }) => PlayerEventDetailsComponent),
+          import('./components/player-events/player-event-details/player-event-details.component').then(
+            ({ PlayerEventDetailsComponent }) => PlayerEventDetailsComponent
+          ),
       },
     ],
   },

@@ -1,12 +1,10 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { JigButton } from '@awdlab/jig/button';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigMessage } from '@awdlab/jig/message';
+import { JigSpinner } from '@awdlab/jig/spinner';
 import { Store } from '@ngrx/store';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { MessagesModule } from 'primeng/messages';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 import { UserDialogComponent } from './user-dialog/user-dialog.component';
 import { UserItemComponent } from './user-item/user-item.component';
@@ -19,6 +17,7 @@ import {
   userSelectors,
 } from '../../+state/users';
 import { User } from '../../models/parsed-models';
+import { ConfirmService } from '../../services/confirm.service';
 import { TranslateService } from '../../services/translate.service';
 import { notNullish } from '../../utils/common.utils';
 import { selectSignal } from '../../utils/ngrx.utils';
@@ -29,14 +28,12 @@ function userMatchesFilter(map: User | undefined, lowerCaseFilter: string): map 
 
 @Component({
   selector: 'app-users',
-  standalone: true,
   imports: [
-    ButtonModule,
-    CommonModule,
-    FormsModule,
-    InputTextModule,
-    MessagesModule,
-    ProgressSpinnerModule,
+    JigButton,
+    JigInput,
+    JigInputField,
+    JigMessage,
+    JigSpinner,
     UserDialogComponent,
     UserItemComponent,
     UserPushDialogComponent,
@@ -48,8 +45,7 @@ function userMatchesFilter(map: User | undefined, lowerCaseFilter: string): map 
 export class UsersComponent {
   private readonly _store = inject(Store);
   private readonly _allUsers = selectSignal(userSelectors.selectAll);
-  private readonly _confirmationService = inject(ConfirmationService);
-  private readonly _messageService = inject(MessageService);
+  private readonly _confirmService = inject(ConfirmService);
 
   private readonly _actionState = selectSignal(selectUsersActionState('load'));
 
@@ -75,17 +71,18 @@ export class UsersComponent {
     keepUsersLoaded();
   }
 
-  protected deleteUser(user: User) {
-    this._confirmationService.confirm({
+  protected async deleteUser(user: User) {
+    const accepted = await this._confirmService.confirm({
       header: this.translations.users_deleteDialog_title(),
       message: this.translations.users_deleteDialog_text(user),
       acceptLabel: this.translations.shared_delete(),
-      acceptButtonStyleClass: 'p-button-danger',
-      acceptIcon: 'p-button-icon-left i-[mdi--delete]',
+      danger: true,
+      acceptIcon: 'i-[mdi--delete]',
       rejectLabel: this.translations.shared_cancel(),
-      rejectButtonStyleClass: 'p-button-text',
-      accept: () => this._store.dispatch(removeUserAction({ userId: user.id })),
     });
+    if (!accepted) return;
+
+    this._store.dispatch(removeUserAction({ userId: user.id }));
   }
 
   private filterUsers(maps: (User | undefined)[], filter: string): User[] {

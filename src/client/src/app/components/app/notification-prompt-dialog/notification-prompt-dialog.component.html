@@ -1,34 +1,47 @@
-<p-dialog
-  [visible]="visible()"
-  (visibleChange)="visible.set($event)"
+<jig-dialog
+  data-testid="notification-prompt"
+  closeBy="none"
+  [closeButton]="false"
   [modal]="true"
-  [closable]="false"
-  [draggable]="false"
+  [open]="visible()"
+  [label]="translations.setup_enableNotifications()"
+  [size]="{ width: '30rem', maxWidth: '90vw' }"
+  (openChange)="visible.set($event)"
 >
-  <p-header>
-    <div class="flex items-center">
-      <div class="i-[mdi--bell]"></div>
-      <div class="ml-2">{{ translations.setup_enableNotifications() }}</div>
+  <ng-template #header>
+    <div class="flex items-center gap-2 text-xl font-bold">
+      <span class="i-[mdi--bell]"></span>
+      <span>{{ translations.setup_enableNotifications() }}</span>
     </div>
-  </p-header>
+  </ng-template>
 
-  <div>{{ translations.setup_enableNotificationsDescription() }}</div>
+  <ng-template #content>
+    <div>{{ translations.setup_enableNotificationsDescription() }}</div>
+  </ng-template>
 
-  <p-footer>
-    <div class="flex justify-end gap-2">
-      <p-button
-        styleClass="min-w-24"
-        label="{{ translations.shared_no() }}"
+  <ng-template #footer>
+    <div class="app-dialog-footer">
+      <button
+        jigButton
+        kind="text"
+        class="min-w-24"
+        data-testid="prompt-no"
+        type="button"
         [disabled]="isLoading()"
-        [text]="true"
-        (onClick)="onReject()"
-      />
-      <p-button
-        styleClass="min-w-24"
-        label="{{ translations.shared_yes() }}"
+        (click)="onReject()"
+      >
+        {{ translations.shared_no() }}
+      </button>
+      <button
+        jigButton
+        class="min-w-24"
+        data-testid="prompt-yes"
+        type="button"
         [disabled]="isLoading()"
-        (onClick)="onAccept()"
-      />
+        (click)="onAccept()"
+      >
+        {{ translations.shared_yes() }}
+      </button>
     </div>
-  </p-footer>
-</p-dialog>
+  </ng-template>
+</jig-dialog>

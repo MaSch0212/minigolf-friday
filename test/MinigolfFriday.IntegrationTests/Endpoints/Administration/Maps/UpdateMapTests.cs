@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Maps;
 public class UpdateMapTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateMap_NoChanges_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateMap_NoChanges_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
 
         await sut.AppClient.UpdateMapAsync(map.Id, new());
@@ -16,10 +15,9 @@ public class UpdateMapTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task UpdateMap_Name_Success(DatabaseProvider databaseProvider)
+    public async Task UpdateMap_Name_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
 
         await sut.AppClient.UpdateMapAsync(map.Id, new() { Name = "Renamed Map" });

@@ -1,0 +1,13 @@
+# Only take releases that have been public for at least 7 days.
+minimumReleaseAge: 10080
+
+# Install scripts that may run. pnpm 9 ran them all; newer versions ask for a list.
+allowBuilds:
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  playwright-easy-network-stub: false
+  '@parcel/watcher': false
+overrides:
+  # eslint-plugin-ng-module-sort pins a version that crashes on ESLint 10 (no FlatESLint).
+  '@typescript-eslint/utils': ^8.74.0

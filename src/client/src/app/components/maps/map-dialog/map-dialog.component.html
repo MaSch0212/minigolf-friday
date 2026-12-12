@@ -1,39 +1,43 @@
-<p-dialog
-  [header]="
+<jig-dialog
+  data-testid="map-dialog"
+  closeBy="escape"
+  [modal]="true"
+  [open]="visible()"
+  [title]="
     mapToUpdate()
       ? translations.maps_dialog_editHeader(mapToUpdate())
       : translations.maps_dialog_addHeader()
   "
-  [visible]="visible()"
-  (visibleChange)="visible.set($event)"
-  [modal]="true"
+  (openChange)="visible.set($event)"
 >
-  <div class="grid grid-cols-1 gap-4" [formGroup]="form">
-    <span class="p-float-label required">
+  <div class="grid grid-cols-1 gap-4 pt-2" [formGroup]="form">
+    <jig-input-field labelKind="floatOn" [label]="translations.maps_dialog_name()">
       <input
-        pInputText
-        [id]="id('name')"
+        jigInput
+        data-testid="map-name"
         type="text"
         formControlName="name"
         autofocus
         autocomplete="off"
         (keyup.enter)="submit()"
       />
-      <label [htmlFor]="id('name')">{{ translations.maps_dialog_name() }}</label>
-    </span>
+    </jig-input-field>
   </div>
 
-  <ng-template pTemplate="footer">
-    <p-button
-      [disabled]="isLoading()"
-      [text]="true"
-      label="{{ translations.shared_cancel() }}"
-      (onClick)="close()"
-    />
-    <p-button
-      [disabled]="isLoading()"
-      label="{{ translations.shared_save() }}"
-      (onClick)="submit()"
-    />
+  <ng-template #footer>
+    <div class="app-dialog-footer">
+      <button jigButton kind="text" type="button" [disabled]="isLoading()" (click)="close()">
+        {{ translations.shared_cancel() }}
+      </button>
+      <button
+        jigButton
+        data-testid="map-save"
+        type="button"
+        [disabled]="isLoading()"
+        (click)="submit()"
+      >
+        {{ translations.shared_save() }}
+      </button>
+    </div>
   </ng-template>
-</p-dialog>
+</jig-dialog>

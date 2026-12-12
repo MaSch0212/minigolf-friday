@@ -1,13 +1,11 @@
-import { animate, style, transition, trigger } from '@angular/animations';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { JigButton } from '@awdlab/jig/button';
+import { JigMenu } from '@awdlab/jig/menu';
+import { JigPopover } from '@awdlab/jig/popover';
+import { JigTooltip } from '@awdlab/jig/tooltip';
 import { Store } from '@ngrx/store';
-import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { MenuModule } from 'primeng/menu';
-import { MenubarModule } from 'primeng/menubar';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { TooltipModule } from 'primeng/tooltip';
 
 import { selectAppTitle } from '../../../+state/app';
 import { AuthService } from '../../../services/auth.service';
@@ -16,27 +14,16 @@ import { TranslateService, TranslationKey } from '../../../services/translate.se
 import { UpdateService } from '../../../services/update.service';
 import { chainSignals } from '../../../utils/signal.utils';
 
+function navItem(id: string, label: string, iconClass: string, route: string) {
+  return { id, label, iconClass, route };
+}
+
 @Component({
   selector: 'app-menu',
-  standalone: true,
-  imports: [
-    ButtonModule,
-    CommonModule,
-    MenuModule,
-    MenubarModule,
-    OverlayPanelModule,
-    TooltipModule,
-  ],
+  imports: [CommonModule, JigButton, JigMenu, JigPopover, JigTooltip, RouterLink],
   templateUrl: './menu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('flyInTopAnimation', [
-      transition(':enter', [
-        style({ transform: 'translateY(-200%)', opacity: 0 }),
-        animate('300ms ease-out', style({ transform: 'translateY(0)', opacity: 1 })),
-      ]),
-    ]),
-  ],
+  styleUrl: './menu.component.scss',
 })
 export class MenuComponent {
   private readonly _store = inject(Store);
@@ -59,32 +46,12 @@ export class MenuComponent {
 
   protected readonly isServerConnected = this._realtimeEventsService.isConnected;
 
-  protected readonly adminMenuItems = computed<MenuItem[]>(() => [
-    {
-      label: this.translations.nav_home(),
-      icon: 'i-[mdi--home]',
-      routerLink: '/home',
-    },
-    {
-      label: this.translations.nav_maps(),
-      icon: 'i-[mdi--golf]',
-      routerLink: '/manage/maps',
-    },
-    {
-      label: this.translations.nav_users(),
-      icon: 'i-[mdi--account-multiple]',
-      routerLink: '/manage/users',
-    },
-    {
-      label: this.translations.nav_events(),
-      icon: 'i-[mdi--calendar]',
-      routerLink: '/manage/events',
-    },
-    {
-      label: this.translations.nav_settings(),
-      icon: 'i-[mdi--cog]',
-      routerLink: '/user-settings',
-    },
+  protected readonly navItems = computed(() => [
+    navItem('home', this.translations.nav_home(), 'i-[mdi--home]', '/home'),
+    navItem('maps', this.translations.nav_maps(), 'i-[mdi--golf]', '/manage/maps'),
+    navItem('users', this.translations.nav_users(), 'i-[mdi--account-multiple]', '/manage/users'),
+    navItem('events', this.translations.nav_events(), 'i-[mdi--calendar]', '/manage/events'),
+    navItem('settings', this.translations.nav_settings(), 'i-[mdi--cog]', '/user-settings'),
   ]);
 
   protected updateApp() {

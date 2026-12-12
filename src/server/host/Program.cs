@@ -19,8 +19,6 @@ ValidatorOptions.Global.LanguageManager = new ValidationLanguageManager();
 
 var builder = WebApplication.CreateBuilder(args);
 
-AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-
 builder.Services.AddAndBindOptions<JwtOptions>();
 builder.Services.AddAndBindOptions<AdminOptions>();
 builder.Services.AddAndBindOptions<IdOptions>();
@@ -50,13 +48,10 @@ builder.Services.AddScoped<IUserPushSubscriptionMapper, UserPushSubscriptionMapp
 builder.Services.AddScoped<IUserSettingsMapper, UserSettingsMapper>();
 
 builder.Services.AddHealthChecks().AddDbContextCheck<DatabaseContext>();
-builder.Services.AddFastEndpoints(o =>
-{
-    IEnumerable<Type> endpointTypes = MinigolfFriday.Host.DiscoveredTypes.All;
-    if (Environment.GetEnvironmentVariable("ENABLE_DEV_ENDPOINTS") != "true")
-        endpointTypes = endpointTypes.Where(x => !x.FullName!.Contains(".Dev."));
-    o.SourceGeneratorDiscoveredTypes.AddRange(endpointTypes);
-});
+IEnumerable<Type> endpointTypes = MinigolfFriday.Host.DiscoveredTypes.All;
+if (Environment.GetEnvironmentVariable("ENABLE_DEV_ENDPOINTS") != "true")
+    endpointTypes = endpointTypes.Where(x => !x.FullName!.Contains(".Dev."));
+builder.Services.AddFastEndpoints(endpointTypes.ToList());
 builder
     .Services.AddSignalR()
     .AddJsonProtocol(options =>

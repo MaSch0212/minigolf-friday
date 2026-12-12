@@ -85,7 +85,7 @@ public class UpdateEventEndpoint(
         ThrowIfAnyErrors();
 
         await updateBuilder.ExecuteAsync(ct);
-        await SendAsync(null, cancellation: ct);
+        await Send.ResponseAsync(null, cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventChanged(

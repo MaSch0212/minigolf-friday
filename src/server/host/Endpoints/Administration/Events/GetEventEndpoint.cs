@@ -54,6 +54,6 @@ public class GetEventEndpoint(
             return;
         }
 
-        await SendAsync(new(@event), cancellation: ct);
+        await Send.ResponseAsync(new(@event), cancellation: ct);
     }
 }

@@ -1,8 +1,5 @@
 export type PushNotificationDataType =
-  | 'event-published'
-  | 'event-started'
-  | 'event-instance-updated'
-  | 'event-timeslot-starting';
+  'event-published' | 'event-started' | 'event-instance-updated' | 'event-timeslot-starting';
 
 export type PushNotificationData<T extends PushNotificationDataType = PushNotificationDataType> = {
   'event-published': {

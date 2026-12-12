@@ -6,10 +6,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Instan
 public partial class BuildEventInstancesTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task BuildEventInstances_Single_Success(DatabaseProvider databaseProvider)
+    public async Task BuildEventInstances_Single_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var user = await sut.User().BuildAsync();
         var @event = await sut.Event()
@@ -21,7 +20,7 @@ public partial class BuildEventInstancesTests
                 @event.Id,
                 new()
                 {
-                    TimeslotRegistrations = [new() { TimeslotId = @event.Timeslots.First().Id }]
+                    TimeslotRegistrations = [new() { TimeslotId = @event.Timeslots.First().Id }],
                 }
             )
         );
@@ -39,8 +38,8 @@ public partial class BuildEventInstancesTests
                     new EventTimeslotInstances()
                     {
                         TimeslotId = @event.Timeslots.First().Id,
-                        Instances = [new() { PlayerIds = [user.User.Id] }]
-                    }
+                        Instances = [new() { PlayerIds = [user.User.Id] }],
+                    },
                 ],
                 o => o.Excluding(su => InstancesIgnoreRegex().IsMatch(su.Path))
             );
@@ -48,10 +47,9 @@ public partial class BuildEventInstancesTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task BuildEventInstances_ManyPlayers_Success(DatabaseProvider databaseProvider)
+    public async Task BuildEventInstances_ManyPlayers_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var users = await sut.User().BuildAsync(14);
         var @event = await sut.Event()
@@ -65,7 +63,10 @@ public partial class BuildEventInstancesTests
                     @event.Id,
                     new()
                     {
-                        TimeslotRegistrations = [new() { TimeslotId = @event.Timeslots.First().Id }]
+                        TimeslotRegistrations =
+                        [
+                            new() { TimeslotId = @event.Timeslots.First().Id },
+                        ],
                     }
                 )
             );
@@ -85,12 +86,9 @@ public partial class BuildEventInstancesTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task BuildEventInstances_WithFallback_BarelyEnoughPlayers_NoFallback(
-        DatabaseProvider databaseProvider
-    )
+    public async Task BuildEventInstances_WithFallback_BarelyEnoughPlayers_NoFallback()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var users = await sut.User().BuildAsync(6);
         var @event = await sut.Event()
@@ -110,9 +108,9 @@ public partial class BuildEventInstancesTests
                             new()
                             {
                                 TimeslotId = @event.Timeslots.First().Id,
-                                FallbackTimeslotId = @event.Timeslots.ElementAt(1).Id
-                            }
-                        ]
+                                FallbackTimeslotId = @event.Timeslots.ElementAt(1).Id,
+                            },
+                        ],
                     }
                 )
             );
@@ -126,8 +124,8 @@ public partial class BuildEventInstancesTests
                     {
                         TimeslotRegistrations =
                         [
-                            new() { TimeslotId = @event.Timeslots.ElementAt(1).Id }
-                        ]
+                            new() { TimeslotId = @event.Timeslots.ElementAt(1).Id },
+                        ],
                     }
                 )
             );
@@ -149,12 +147,9 @@ public partial class BuildEventInstancesTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task BuildEventInstances_WithFallback_NotEnoughPlayers_UseFallback(
-        DatabaseProvider databaseProvider
-    )
+    public async Task BuildEventInstances_WithFallback_NotEnoughPlayers_UseFallback()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var users = await sut.User().BuildAsync(5);
         var @event = await sut.Event()
@@ -174,9 +169,9 @@ public partial class BuildEventInstancesTests
                             new()
                             {
                                 TimeslotId = @event.Timeslots.First().Id,
-                                FallbackTimeslotId = @event.Timeslots.ElementAt(1).Id
-                            }
-                        ]
+                                FallbackTimeslotId = @event.Timeslots.ElementAt(1).Id,
+                            },
+                        ],
                     }
                 )
             );
@@ -190,8 +185,8 @@ public partial class BuildEventInstancesTests
                     {
                         TimeslotRegistrations =
                         [
-                            new() { TimeslotId = @event.Timeslots.ElementAt(1).Id }
-                        ]
+                            new() { TimeslotId = @event.Timeslots.ElementAt(1).Id },
+                        ],
                     }
                 )
             );

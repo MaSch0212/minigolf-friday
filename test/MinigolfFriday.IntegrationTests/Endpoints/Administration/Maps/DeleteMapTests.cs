@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Maps;
 public class DeleteMapTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task DeleteMap_Success(DatabaseProvider databaseProvider)
+    public async Task DeleteMap_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
 
         await sut.AppClient.DeleteMapAsync(map.Id);

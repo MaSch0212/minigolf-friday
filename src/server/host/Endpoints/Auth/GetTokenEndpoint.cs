@@ -63,20 +63,19 @@ public class GetTokenEndpoint(
         if (user == null)
         {
             Logger.LogWarning("Invalid login token: {LoginToken}", req.LoginToken);
-            await SendUnauthorizedAsync(ct);
+            await Send.UnauthorizedAsync(ct);
             return;
         }
 
         var token = jwtService.GenerateToken(user.Id, user.Roles.ToArray());
-        User u =
-            new(
-                user.Id < 0 ? "admin" : idService.User.Encode(user.Id),
-                user.Alias ?? "unknown",
-                user.Roles.ToArray(),
-                new([], []),
-                null
-            );
-        await SendAsync(new(token.ToTokenString(), token.ValidTo, u), cancellation: ct);
+        User u = new(
+            user.Id < 0 ? "admin" : idService.User.Encode(user.Id),
+            user.Alias ?? "unknown",
+            user.Roles.ToArray(),
+            new([], []),
+            null
+        );
+        await Send.ResponseAsync(new(token.ToTokenString(), token.ValidTo, u), cancellation: ct);
     }
 
     private record UserInfo(long Id, string? Alias, IEnumerable<Role> Roles);

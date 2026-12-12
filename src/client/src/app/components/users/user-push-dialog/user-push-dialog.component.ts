@@ -1,11 +1,9 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { AutoFocusModule } from 'primeng/autofocus';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { JigButton } from '@awdlab/jig/button';
+import { JigDialog } from '@awdlab/jig/dialog';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
 
 import { NotificationsService } from '../../../api/services';
 import { User } from '../../../models/parsed-models';
@@ -13,16 +11,7 @@ import { TranslateService } from '../../../services/translate.service';
 
 @Component({
   selector: 'app-user-push-dialog',
-  standalone: true,
-  imports: [
-    AutoFocusModule,
-    ButtonModule,
-    CommonModule,
-    DialogModule,
-    InputTextModule,
-    InputTextareaModule,
-    ReactiveFormsModule,
-  ],
+  imports: [JigButton, JigDialog, JigInput, JigInputField, ReactiveFormsModule],
   templateUrl: './user-push-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

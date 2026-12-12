@@ -1,0 +1,117 @@
+version: 2
+
+# Major versions are proposed too, except where an ignore rule says why not. Releases have to be
+# 7 days old, like `minimumReleaseAge` in `pnpm-workspace.yaml`.
+updates:
+  # .NET updates stay within the current major. Moving to the next LTS is a manual change that
+  # touches the target frameworks, these packages, the Docker images and CI together.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      dotnet:
+        patterns:
+          - "Microsoft.AspNetCore.*"
+          - "Microsoft.EntityFrameworkCore.*"
+          - "Microsoft.Extensions.*"
+          - "dotnet-ef"
+      fast-endpoints:
+        patterns:
+          - "FastEndpoints*"
+      mstest:
+        patterns:
+          - "MSTest.*"
+    ignore:
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dotnet-ef"
+        update-types: ["version-update:semver-major"]
+      # FluentAssertions 8 and later need a paid license for commercial use.
+      - dependency-name: "FluentAssertions"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      docker:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "dotnet/aspnet"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /src/client
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    # A package belongs to the first group that matches it. Packages that have to move together
+    # are grouped for all versions. Of the others, minor and patch updates share a pull request
+    # and each major gets its own.
+    groups:
+      # Dependabot does not run the `ng update` migrations; run them on the branch of a major.
+      angular:
+        patterns:
+          - "@angular/*"
+          - "angular-eslint"
+          - "@ngrx/*"
+          - "@ngneers/*"
+      jig:
+        patterns:
+          - "@awdlab/*"
+      tailwind:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "@iconify/tailwind4"
+          - "prettier-plugin-tailwindcss"
+      eslint:
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "eslint-plugin-*"
+          - "typescript-eslint"
+      goast:
+        patterns:
+          - "@goast/*"
+      end-to-end-tests:
+        patterns:
+          - "@playwright/test"
+          - "easy-network-stub"
+          - "playwright-easy-network-stub"
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
+    ignore:
+      # Angular supports one TypeScript minor at a time; raise it together with Angular.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Follows the Node version in `engines` and CI.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  # Actions are pinned to commit hashes; Dependabot updates the hash and the version comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-and-patch:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]

@@ -25,6 +25,8 @@ export class ThemeService {
       if (!this._linkElement.href.endsWith(css)) {
         this._linkElement.href = css;
       }
+      // jig looks for the class on <html>, Tailwind and the app's styles on <body>.
+      document.documentElement.classList.toggle('dark', theme === 'dark');
       document.body.classList.toggle('dark', theme === 'dark');
     });
   }

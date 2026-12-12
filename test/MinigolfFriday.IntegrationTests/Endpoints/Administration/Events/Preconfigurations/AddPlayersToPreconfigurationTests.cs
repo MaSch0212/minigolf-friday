@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Precon
 public class AddPlayersToPreconfigurationTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task AddPlayersToPreconfig_Single_Success(DatabaseProvider databaseProvider)
+    public async Task AddPlayersToPreconfig_Single_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()
             .WithTimeslot(map.Id, x => x.WithPreconfiguration())
@@ -25,10 +24,9 @@ public class AddPlayersToPreconfigurationTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task AddPlayersToPreconfig_Multiple_Success(DatabaseProvider databaseProvider)
+    public async Task AddPlayersToPreconfig_Multiple_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event()
             .WithTimeslot(map.Id, x => x.WithPreconfiguration())

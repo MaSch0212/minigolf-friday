@@ -52,11 +52,11 @@ public class CreateEventEndpoint(
         {
             Date = req.Date,
             RegistrationDeadline = req.RegistrationDeadline,
-            Staged = true
+            Staged = true,
         };
         databaseContext.Events.Add(entity);
         await databaseContext.SaveChangesAsync(ct);
-        await SendAsync(new(eventMapper.Map(entity)), 201, ct);
+        await Send.ResponseAsync(new(eventMapper.Map(entity)), 201, ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.EventChanged(

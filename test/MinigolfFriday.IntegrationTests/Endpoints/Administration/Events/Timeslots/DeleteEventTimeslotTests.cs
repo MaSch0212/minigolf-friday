@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events.Timesl
 public class DeleteEventTimeslotTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task DeleteEventTimeslot_Success(DatabaseProvider databaseProvider)
+    public async Task DeleteEventTimeslot_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var @event = await sut.Event().WithTimeslot(map.Id).BuildAsync();
 
@@ -17,12 +16,9 @@ public class DeleteEventTimeslotTests
     }
 
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task DeleteEventTimeslot_WithPlayersAndPreconfigs_Success(
-        DatabaseProvider databaseProvider
-    )
+    public async Task DeleteEventTimeslot_WithPlayersAndPreconfigs_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var map = await sut.MinigolfMap().BuildAsync();
         var user = await sut.User().BuildAsync();
         var @event = await sut.Event()
@@ -36,8 +32,8 @@ public class DeleteEventTimeslotTests
                 {
                     TimeslotRegistrations =
                     [
-                        new() { TimeslotId = @event.Timeslots.ElementAt(0).Id }
-                    ]
+                        new() { TimeslotId = @event.Timeslots.ElementAt(0).Id },
+                    ],
                 }
             )
         );

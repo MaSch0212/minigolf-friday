@@ -14,7 +14,7 @@ export type UsersFeatureState = EntityState<User> & {
 };
 
 export const userEntityAdapter = createEntityAdapter<User>({
-  selectId: user => user.id,
+  selectId: (user: User) => user.id,
   sortComparer: (a, b) => a.alias.localeCompare(b.alias),
 });
 

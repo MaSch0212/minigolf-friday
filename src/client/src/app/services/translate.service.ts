@@ -1,18 +1,16 @@
 import { registerLocaleData } from '@angular/common';
-import { effect, inject, Injectable } from '@angular/core';
+import { computed, effect, inject, Injectable } from '@angular/core';
+import { I18n } from '@awdlab/jig/i18n';
 import { BaseTranslateService, TranslateKeys } from '@ngneers/signal-translate';
-import { PrimeNGConfig } from 'primeng/api';
 
 import { getLocalStorage, setLocalStorage } from '../utils/local-storage.utils';
 
 import type en from '../i18n/en.json';
-import type primengEn from '../i18n/primeng.en.json';
 
 type LangType = {
   translations: typeof en;
   locale: unknown;
   localeExtra: unknown;
-  primengTranslations: typeof primengEn;
 };
 const langs: Record<string, () => Promise<LangType>> = {
   en: () => import('../i18n/en').then(x => x.default),
@@ -25,12 +23,17 @@ export type TranslationKey = TranslateKeys<typeof en, '_'>;
 
 @Injectable({ providedIn: 'root' })
 export class TranslateService extends BaseTranslateService<typeof en> {
-  private readonly _primengConfig = inject(PrimeNGConfig);
+  private readonly _jigI18n = inject(I18n);
+
+  public readonly dateFormat = computed<'MM/dd/yyyy' | 'dd.MM.yyyy'>(() =>
+    this.language().startsWith('de') ? 'dd.MM.yyyy' : 'MM/dd/yyyy'
+  );
 
   constructor() {
     super(['en', 'de'], getLocalStorage(langLocalStorageKey));
 
     effect(() => {
+      this._jigI18n.setLanguage(this.language());
       if (this.isLanguage(null)) {
         setLocalStorage(langLocalStorageKey, null);
       } else {
@@ -52,9 +55,8 @@ export class TranslateService extends BaseTranslateService<typeof en> {
   }
 
   protected override async loadTranslations(lang: string): Promise<typeof en> {
-    const { translations, locale, localeExtra, primengTranslations } = await langs[lang]();
+    const { translations, locale, localeExtra } = await langs[lang]();
     registerLocaleData(locale, lang, localeExtra);
-    this._primengConfig.setTranslation(primengTranslations);
     return translations;
   }
 }

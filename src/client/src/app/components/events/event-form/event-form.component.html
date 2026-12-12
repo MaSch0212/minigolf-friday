@@ -1,31 +1,24 @@
-<div class="grid grid-cols-1 gap-4 sm:grid-cols-2" [formGroup]="form">
+<div class="sm:grid-cols-2 grid grid-cols-1 gap-4">
   @if (hasFailed()) {
-    <p-messages severity="error">
-      <ng-template pTemplate>
-        <span class="i-[mdi--close-circle-outline] mr-2"></span>
-        <span
-          >{{ translations.events_createDialog_error_save() }}
-          {{ translations.shared_tryAgainLater() }}</span
-        >
-      </ng-template>
-    </p-messages>
+    <jig-message class="sm:col-span-2" color="error">
+      <span class="mr-2 i-[mdi--close-circle-outline]"></span>
+      <span
+        >{{ translations.events_createDialog_error_save() }}
+        {{ translations.shared_tryAgainLater() }}</span
+      >
+    </jig-message>
   }
 
-  <span class="p-float-label required">
-    <p-calendar formControlName="date" appendTo="body" [touchUI]="hasTouchScreen"></p-calendar>
-    <label>{{ translations.events_date() }}</label>
-    <small [formControlErrors]="form.controls.date.errors"></small>
-  </span>
+  <app-date-field
+    testId="event-date"
+    [control]="form.controls.date"
+    [label]="translations.events_date()"
+  />
 
-  <span class="p-float-label required">
-    <p-calendar
-      formControlName="registrationDeadline"
-      [showTime]="true"
-      [showSeconds]="false"
-      appendTo="body"
-      [touchUI]="hasTouchScreen"
-    ></p-calendar>
-    <label>{{ translations.events_registrationDeadline() }}</label>
-    <small [formControlErrors]="form.controls.registrationDeadline.errors"></small>
-  </span>
+  <app-date-field
+    testId="event-deadline"
+    [control]="form.controls.registrationDeadline"
+    [label]="translations.events_registrationDeadline()"
+    [showTime]="true"
+  />
 </div>

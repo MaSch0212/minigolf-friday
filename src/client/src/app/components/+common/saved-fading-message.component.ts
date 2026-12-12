@@ -5,7 +5,6 @@ import { TranslateService } from '../../services/translate.service';
 
 @Component({
   selector: 'app-saved-fading-message',
-  standalone: true,
   imports: [FadingMessageComponent],
   template: `
     <app-fading-message

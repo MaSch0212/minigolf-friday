@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,34 +9,26 @@ import {
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { CardModule } from 'primeng/card';
-import { InputTextModule } from 'primeng/inputtext';
-import { PasswordModule } from 'primeng/password';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { TooltipModule } from 'primeng/tooltip';
+import { JigButton } from '@awdlab/jig/button';
+import { JigInput } from '@awdlab/jig/input';
+import { JigInputField } from '@awdlab/jig/input-field';
+import { JigSpinner } from '@awdlab/jig/spinner';
 import { distinctUntilChanged, map, startWith } from 'rxjs';
 
 import { ErrorTextDirective } from '../../directives/error-text.directive';
-import { OnEnterDirective } from '../../directives/on-enter.directive';
 import { AuthService, SignInResult } from '../../services/auth.service';
 import { Logger } from '../../services/logger.service';
 import { TranslateService } from '../../services/translate.service';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
   imports: [
-    ButtonModule,
-    CardModule,
-    CommonModule,
     ErrorTextDirective,
-    InputTextModule,
-    OnEnterDirective,
-    PasswordModule,
-    ProgressSpinnerModule,
+    JigButton,
+    JigInput,
+    JigInputField,
+    JigSpinner,
     ReactiveFormsModule,
-    TooltipModule,
   ],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,25 +67,19 @@ export class LoginComponent {
       )
       .subscribe(() => this.loginResult.set(null));
 
-    effect(
-      () => {
-        if (this.isLoggingIn()) {
-          this.loginForm.disable();
-        } else {
-          this.loginForm.enable();
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this.isLoggingIn()) {
+        this.loginForm.disable();
+      } else {
+        this.loginForm.enable();
+      }
+    });
 
-    effect(
-      () => {
-        if (this._authService.isAuthorized()) {
-          this._router.navigate([this._returnUrl()]);
-        }
-      },
-      { allowSignalWrites: true }
-    );
+    effect(() => {
+      if (this._authService.isAuthorized()) {
+        this._router.navigate([this._returnUrl()]);
+      }
+    });
   }
 
   protected async login(): Promise<void> {

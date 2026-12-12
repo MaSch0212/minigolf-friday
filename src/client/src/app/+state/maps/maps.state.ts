@@ -13,7 +13,7 @@ export type MapsFeatureState = EntityState<MinigolfMap> & {
 };
 
 export const mapsEntityAdapter = createEntityAdapter<MinigolfMap>({
-  selectId: map => map.id,
+  selectId: (map: MinigolfMap) => map.id,
   sortComparer: (a, b) => a.name.localeCompare(b.name),
 });
 

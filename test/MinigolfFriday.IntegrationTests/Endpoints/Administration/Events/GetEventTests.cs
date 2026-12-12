@@ -4,10 +4,9 @@ namespace MinigolfFriday.IntegrationTests.Endpoints.Administration.Events;
 public class GetEventTests
 {
     [TestMethod]
-    [DatabaseProviderDataSource]
-    public async Task GetEvent_Success(DatabaseProvider databaseProvider)
+    public async Task GetEvent_Success()
     {
-        await using var sut = await Sut.CreateAsync(databaseProvider);
+        await using var sut = await Sut.CreateAsync();
         var @event = await sut.Event().BuildAsync();
 
         var response = await sut.AppClient.GetEventAsync(@event.Id);

@@ -51,7 +51,7 @@ public class UpdateMapEndpoint(
 
         map.Name = req.Name ?? map.Name;
         await databaseContext.SaveChangesAsync(ct);
-        await SendOkAsync(ct);
+        await Send.OkAsync(cancellation: ct);
 
         await realtimeEventsService.SendEventAsync(
             new RealtimeEvent.MapChanged(

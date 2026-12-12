@@ -1,5 +1,5 @@
 import { Directive, effect, inject, input, OnDestroy } from '@angular/core';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NgControl } from '@angular/forms';
 import { Observable, Subscription } from 'rxjs';
 
 @Directive({
@@ -7,7 +7,7 @@ import { Observable, Subscription } from 'rxjs';
   standalone: true,
 })
 export class ResetNgModelDirective implements OnDestroy {
-  private readonly _valueAccessor = inject(NG_VALUE_ACCESSOR);
+  private readonly _ngControl = inject(NgControl, { self: true });
   private _subscription?: Subscription;
 
   public readonly resetNgModel = input.required<Observable<unknown>>();
@@ -16,7 +16,8 @@ export class ResetNgModelDirective implements OnDestroy {
   constructor() {
     effect(() => {
       this._subscription = this.resetNgModel().subscribe(() => {
-        this._valueAccessor.forEach(x => x.writeValue(this.ngModel()));
+        // jig controls have no value accessor; writing through the form control reaches both.
+        this._ngControl.control?.setValue(this.ngModel(), { emitViewToModelChange: false });
       });
     });
   }

@@ -20,7 +20,7 @@ public class GetWellKnownConfigurationEndpoint(IOptions<WebPushOptions> webPushO
 
     public override async Task HandleAsync(CancellationToken ct)
     {
-        await SendAsync(
+        await Send.ResponseAsync(
             new GetWellKnownConfigurationResponse(webPushOptions.Value.PublicKey),
             cancellation: ct
         );
