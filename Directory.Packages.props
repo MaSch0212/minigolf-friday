@@ -28,7 +28,7 @@
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageVersion Include="NSwag.MSBuild" Version="14.8.0" />
     <PackageVersion Include="Sqids" Version="3.2.1" />
-    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
     <PackageVersion Include="Testcontainers" Version="4.17.0" />
     <PackageVersion Include="WebPush" Version="1.0.13" />
   </ItemGroup>
