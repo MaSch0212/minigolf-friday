@@ -57,7 +57,7 @@
     "@awdlab/jig-playwright": "0.0.9",
     "@eslint/compat": "^2.1.1",
     "@goast/core": "^0.7.1",
-    "@goast/typescript": "^0.9.3",
+    "@goast/typescript": "^0.10.0",
     "@iconify-json/flag": "^1.2.16",
     "@iconify-json/mdi": "^1.2.3",
     "@iconify/tailwind4": "^1.2.3",
