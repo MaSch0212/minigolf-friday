@@ -286,8 +286,8 @@ importers:
         specifier: ^0.7.1
         version: 0.7.1
       '@goast/typescript':
-        specifier: ^0.9.3
-        version: 0.9.3
+        specifier: ^0.10.0
+        version: 0.10.0
       '@iconify-json/flag':
         specifier: ^1.2.16
         version: 1.2.16
@@ -908,8 +908,8 @@ packages:
   '@goast/core@0.7.1':
     resolution: {integrity: sha512-uoEW/kBBI/6xkNqgEqNTSLICoQnWQL1l8S3mXxVc14hZbzcF4ZjSwtT4ZwP8dm0PS3c/nZ+Fy20dyCy4kuiGsg==}
 
-  '@goast/typescript@0.9.3':
-    resolution: {integrity: sha512-yE2b57zERoPrfSRGSsh+1zcxAgfLKClca3A1jPbIHO365JrE7+KkQOFb/zuHba8bYbgX8aKRa19cDlHGr1L+Yg==}
+  '@goast/typescript@0.10.0':
+    resolution: {integrity: sha512-gcGzpFz6s3NuqLxK4Xa0fXneEyIl1NG5dCzq3oTRvukaLE/XMuvki+3ETBVlIXE15HKsg3X8DFTA4Ywyfb+1Qw==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -4826,7 +4826,7 @@ snapshots:
       fs-extra: 11.4.1
       yaml: 2.9.1
 
-  '@goast/typescript@0.9.3':
+  '@goast/typescript@0.10.0':
     dependencies:
       '@goast/core': 0.7.1
       fs-extra: 11.4.1
