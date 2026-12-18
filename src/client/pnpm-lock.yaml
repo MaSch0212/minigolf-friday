@@ -278,7 +278,7 @@ importers:
         version: 22.3.3(@angular/compiler@22.3.3)(typescript@6.0.3)
       '@awdlab/jig-playwright':
         specifier: 0.0.9
-        version: 0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(abeb301733648e502fb403b77b85adda))(@playwright/test@1.65.2)
+        version: 0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(abeb301733648e502fb403b77b85adda))(@playwright/test@1.66.0)
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -298,8 +298,8 @@ importers:
         specifier: ^1.2.3
         version: 1.2.3(tailwindcss@4.3.5)
       '@playwright/test':
-        specifier: ^1.65.2
-        version: 1.65.2
+        specifier: ^1.66.0
+        version: 1.66.0
       '@tailwindcss/postcss':
         specifier: ^4.3.5
         version: 4.3.5
@@ -335,7 +335,7 @@ importers:
         version: 31.2.0
       playwright-easy-network-stub:
         specifier: ^7.0.0
-        version: 7.0.0(@playwright/test@1.65.2)(easy-network-stub@9.0.1)
+        version: 7.0.0(@playwright/test@1.66.0)(easy-network-stub@9.0.1)
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -1620,8 +1620,8 @@ packages:
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
 
-  '@playwright/test@1.65.2':
-    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+  '@playwright/test@1.66.0':
+    resolution: {integrity: sha512-P+EWb/ZNUIcVi5ohPAEZaNk1udV7Q+aW+AuQ4P2QKKOrU90AGjBL4TV0zZKNTON7KkEX6i7OQJisgwIqfozbAw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3410,8 +3410,8 @@ packages:
     resolution: {integrity: sha512-vv7l/mM7B9WgrhDaudIqv1x6v4LOBRYYmpWGdWushhpbCmVHp11sUB2v4hj1CAeTGXVxuZFz6xOU1RalAiPKfQ==}
     engines: {node: '>=20.x'}
 
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3425,8 +3425,8 @@ packages:
       ws:
         optional: true
 
-  playwright@1.65.2:
-    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+  playwright@1.66.0:
+    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -4543,11 +4543,11 @@ snapshots:
       '@iconify/types': 2.0.0
       tslib: 2.9.1
 
-  '@awdlab/jig-playwright@0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(abeb301733648e502fb403b77b85adda))(@playwright/test@1.65.2)':
+  '@awdlab/jig-playwright@0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(abeb301733648e502fb403b77b85adda))(@playwright/test@1.66.0)':
     dependencies:
       '@awdlab/jig': 0.0.14(abeb301733648e502fb403b77b85adda)
       '@awdlab/jig-themes': 0.0.11
-      '@playwright/test': 1.65.2
+      '@playwright/test': 1.66.0
 
   '@awdlab/jig-themes@0.0.11':
     dependencies:
@@ -5388,9 +5388,9 @@ snapshots:
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
 
-  '@playwright/test@1.65.2':
+  '@playwright/test@1.66.0':
     dependencies:
-      playwright: 1.65.2
+      playwright: 1.66.0
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
@@ -7246,16 +7246,16 @@ snapshots:
     optionalDependencies:
       '@napi-rs/nice': 1.1.1
 
-  playwright-core@1.65.2: {}
+  playwright-core@1.66.0: {}
 
-  playwright-easy-network-stub@7.0.0(@playwright/test@1.65.2)(easy-network-stub@9.0.1):
+  playwright-easy-network-stub@7.0.0(@playwright/test@1.66.0)(easy-network-stub@9.0.1):
     dependencies:
-      '@playwright/test': 1.65.2
+      '@playwright/test': 1.66.0
       easy-network-stub: 9.0.1
 
-  playwright@1.65.2:
+  playwright@1.66.0:
     dependencies:
-      playwright-core: 1.65.2
+      playwright-core: 1.66.0
 
   portfinder@1.0.38(supports-color@8.1.1):
     dependencies:
