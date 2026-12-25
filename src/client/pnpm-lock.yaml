@@ -210,11 +210,11 @@ importers:
         specifier: ^22.3.4
         version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
       '@awdlab/jig':
-        specifier: 0.0.14
-        version: 0.0.14(a11a90a1c0a07538effd9443d08a2743)
+        specifier: 0.0.15
+        version: 0.0.15(118fa7d7fe295e121b4bf4a35b0c6ee0)
       '@awdlab/jig-themes':
-        specifier: 0.0.11
-        version: 0.0.11
+        specifier: 0.0.12
+        version: 0.0.12
       '@floating-ui/dom':
         specifier: ^1.8.0
         version: 1.8.0
@@ -278,7 +278,7 @@ importers:
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@awdlab/jig-playwright':
         specifier: 0.0.9
-        version: 0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(a11a90a1c0a07538effd9443d08a2743))(@playwright/test@1.66.1)
+        version: 0.0.9(@awdlab/jig-themes@0.0.12)(@awdlab/jig@0.0.15(118fa7d7fe295e121b4bf4a35b0c6ee0))(@playwright/test@1.66.1)
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -587,11 +587,11 @@ packages:
       '@awdlab/jig-themes': 0.0.11
       '@playwright/test': '>=1.55.0'
 
-  '@awdlab/jig-themes@0.0.11':
-    resolution: {integrity: sha512-4V/+dRqdffKzd66ylllByDbKKRNlmSkihcKhhN9nl7ykv/QX5dSu4QUvsjFCuL7KVXKSOFXNNfpqjD2UpMNztg==}
+  '@awdlab/jig-themes@0.0.12':
+    resolution: {integrity: sha512-7PKu1XiwP9P7RcheSrsooD0ghDUAg7etdoe2DkrL5Qegshaaf3cAwGtE/b85ug3Le1us/8lcgmGH/FkNkWT5kQ==}
 
-  '@awdlab/jig@0.0.14':
-    resolution: {integrity: sha512-DAdJI2lqt0If/epkJQmVuECu/bCXX79us1Q19lPiBmG1LbLrCBjNpMgRUt50/8TdEloBGaFU6rjFurq4d5jNnA==}
+  '@awdlab/jig@0.0.15':
+    resolution: {integrity: sha512-tR5zyePbC4nxGkOEM2R0aBJriS8w0hP4+do4tDAa7W0ozZ6G6Qy/ALIAsOb/ziy8tG4ZUix/fEhr6x4kQHmMtw==}
     peerDependencies:
       '@angular/common': ^22.2.3
       '@angular/compiler': ^22.2.3
@@ -599,7 +599,7 @@ packages:
       '@angular/forms': ^22.2.3
       '@angular/platform-browser': ^22.2.3
       '@angular/router': ^22.2.3
-      '@awdlab/jig-themes': ^0.0.11
+      '@awdlab/jig-themes': ^0.0.12
       '@floating-ui/dom': ^1.8.0
       '@iconify/icons-tabler': ^1.0.0
       '@ngneers/signal-translate': ^22.0.0
@@ -4546,18 +4546,18 @@ snapshots:
       '@iconify/types': 2.0.0
       tslib: 2.9.1
 
-  '@awdlab/jig-playwright@0.0.9(@awdlab/jig-themes@0.0.11)(@awdlab/jig@0.0.14(a11a90a1c0a07538effd9443d08a2743))(@playwright/test@1.66.1)':
+  '@awdlab/jig-playwright@0.0.9(@awdlab/jig-themes@0.0.12)(@awdlab/jig@0.0.15(118fa7d7fe295e121b4bf4a35b0c6ee0))(@playwright/test@1.66.1)':
     dependencies:
-      '@awdlab/jig': 0.0.14(a11a90a1c0a07538effd9443d08a2743)
-      '@awdlab/jig-themes': 0.0.11
+      '@awdlab/jig': 0.0.15(118fa7d7fe295e121b4bf4a35b0c6ee0)
+      '@awdlab/jig-themes': 0.0.12
       '@playwright/test': 1.66.1
 
-  '@awdlab/jig-themes@0.0.11':
+  '@awdlab/jig-themes@0.0.12':
     dependencies:
       '@awdlab/jig-custom-types': 0.0.3
       tslib: 2.9.1
 
-  '@awdlab/jig@0.0.14(a11a90a1c0a07538effd9443d08a2743)':
+  '@awdlab/jig@0.0.15(118fa7d7fe295e121b4bf4a35b0c6ee0)':
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/compiler': 22.3.4
@@ -4566,7 +4566,7 @@ snapshots:
       '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@angular/router': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@awdlab/jig-custom-types': 0.0.3
-      '@awdlab/jig-themes': 0.0.11
+      '@awdlab/jig-themes': 0.0.12
       '@floating-ui/dom': 1.8.0
       '@iconify/types': 2.0.0
       '@ngneers/signal-translate': 22.0.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
