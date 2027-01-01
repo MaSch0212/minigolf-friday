@@ -210,11 +210,11 @@ importers:
         specifier: ^22.3.4
         version: 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
       '@awdlab/jig':
-        specifier: 0.0.15
-        version: 0.0.15(7c259237955ebda9817227a84fa168e8)
+        specifier: 0.0.18
+        version: 0.0.18(e9bdd4454940a71c65b805086a1f1bd4)
       '@awdlab/jig-themes':
-        specifier: 0.0.12
-        version: 0.0.12
+        specifier: 0.0.14
+        version: 0.0.14
       '@floating-ui/dom':
         specifier: ^1.8.1
         version: 1.8.1
@@ -277,8 +277,8 @@ importers:
         specifier: ^22.3.4
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
       '@awdlab/jig-playwright':
-        specifier: 0.0.9
-        version: 0.0.9(@awdlab/jig-themes@0.0.12)(@awdlab/jig@0.0.15(7c259237955ebda9817227a84fa168e8))(@playwright/test@1.66.1)
+        specifier: 0.0.11
+        version: 0.0.11(@awdlab/jig@0.0.18(e9bdd4454940a71c65b805086a1f1bd4))(@playwright/test@1.66.1)
       '@eslint/compat':
         specifier: ^2.1.1
         version: 2.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -577,35 +577,54 @@ packages:
   '@antfu/install-pkg@2.1.0':
     resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==}
 
-  '@awdlab/jig-custom-types@0.0.3':
-    resolution: {integrity: sha512-qBn/VDnmKSwauuRQU5avMdWEyCqHdMoqcTDKTPJta4geATSvS/13hbZr4g+O1bXU+g8uic7KPP+22YrmamXivA==}
+  '@awdlab/jig-custom-types@0.0.4':
+    resolution: {integrity: sha512-TSYQITFFM29CSkxryOM7IgYigCokUa/D66m5ffvHm1bfe/WuBXyyRaqO8W078u1FWY8MWvHpZMScaGQqA+Pyzg==}
 
-  '@awdlab/jig-playwright@0.0.9':
-    resolution: {integrity: sha512-QBg4vw7TKevn2SgfKfG1VzltfDkt9lQGwZG5qD2xVlpdA9aifFRD0AD8WQqR1VlwDpb6DMytl3CAxJgW9e7MjA==}
+  '@awdlab/jig-playwright@0.0.11':
+    resolution: {integrity: sha512-vs+YwTnxWO/hBL0Gz1Wtq6IVyres+pa9/9naZYSBO135UnF8kEXayEJoC9cXOgrSF/D00+xmYabn9duJcMOUOQ==}
     peerDependencies:
-      '@awdlab/jig': 0.0.14
-      '@awdlab/jig-themes': 0.0.11
+      '@awdlab/jig': 0.0.17
       '@playwright/test': '>=1.55.0'
 
-  '@awdlab/jig-themes@0.0.12':
-    resolution: {integrity: sha512-7PKu1XiwP9P7RcheSrsooD0ghDUAg7etdoe2DkrL5Qegshaaf3cAwGtE/b85ug3Le1us/8lcgmGH/FkNkWT5kQ==}
+  '@awdlab/jig-themes@0.0.14':
+    resolution: {integrity: sha512-Hn5boINt/px+Z6EqF51J0xpMe3SP7REiV67z/d8RAY6Y/s8Ky26vvzBV0gbR/wtXLmoIZyl6/k63szpzpBTogg==}
 
-  '@awdlab/jig@0.0.15':
-    resolution: {integrity: sha512-tR5zyePbC4nxGkOEM2R0aBJriS8w0hP4+do4tDAa7W0ozZ6G6Qy/ALIAsOb/ziy8tG4ZUix/fEhr6x4kQHmMtw==}
+  '@awdlab/jig@0.0.18':
+    resolution: {integrity: sha512-vVHsm4jM+150X4qgFmA+/uuYZvfu7LVuJxUONV+yLOP4gXAJL0kmHGk21O1F/SGTwOYVfzxqA8+FC4TCjpdgwQ==}
     peerDependencies:
-      '@angular/common': ^22.2.3
-      '@angular/compiler': ^22.2.3
-      '@angular/core': ^22.2.3
-      '@angular/forms': ^22.2.3
-      '@angular/platform-browser': ^22.2.3
-      '@angular/router': ^22.2.3
-      '@awdlab/jig-themes': ^0.0.12
+      '@angular/common': ^22.3.4
+      '@angular/compiler': ^22.3.4
+      '@angular/core': ^22.3.4
+      '@angular/forms': ^22.3.4
+      '@angular/platform-browser': ^22.3.4
+      '@angular/router': ^22.3.4
       '@floating-ui/dom': ^1.8.0
       '@iconify/icons-tabler': ^1.0.0
       '@ngneers/signal-translate': ^22.0.0
+      '@tiptap/core': ^3.0.0
+      '@tiptap/extensions': ^3.0.0
+      '@tiptap/markdown': ^3.35.0
+      '@tiptap/pm': ^3.0.0
+      '@tiptap/starter-kit': ^3.0.0
+      chart.js: ^4.4.0
       rxjs: ~7.8.0
+      temporal-polyfill: '*'
     peerDependenciesMeta:
       '@iconify/icons-tabler':
+        optional: true
+      '@tiptap/core':
+        optional: true
+      '@tiptap/extensions':
+        optional: true
+      '@tiptap/markdown':
+        optional: true
+      '@tiptap/pm':
+        optional: true
+      '@tiptap/starter-kit':
+        optional: true
+      chart.js:
+        optional: true
+      temporal-polyfill:
         optional: true
 
   '@babel/code-frame@8.0.6':
@@ -4544,23 +4563,22 @@ snapshots:
       package-manager-detector: 1.9.0
       tinyexec: 1.4.0
 
-  '@awdlab/jig-custom-types@0.0.3':
+  '@awdlab/jig-custom-types@0.0.4':
     dependencies:
       '@iconify/types': 2.0.0
       tslib: 2.9.1
 
-  '@awdlab/jig-playwright@0.0.9(@awdlab/jig-themes@0.0.12)(@awdlab/jig@0.0.15(7c259237955ebda9817227a84fa168e8))(@playwright/test@1.66.1)':
+  '@awdlab/jig-playwright@0.0.11(@awdlab/jig@0.0.18(e9bdd4454940a71c65b805086a1f1bd4))(@playwright/test@1.66.1)':
     dependencies:
-      '@awdlab/jig': 0.0.15(7c259237955ebda9817227a84fa168e8)
-      '@awdlab/jig-themes': 0.0.12
+      '@awdlab/jig': 0.0.18(e9bdd4454940a71c65b805086a1f1bd4)
       '@playwright/test': 1.66.1
 
-  '@awdlab/jig-themes@0.0.12':
+  '@awdlab/jig-themes@0.0.14':
     dependencies:
-      '@awdlab/jig-custom-types': 0.0.3
+      '@awdlab/jig-custom-types': 0.0.4
       tslib: 2.9.1
 
-  '@awdlab/jig@0.0.15(7c259237955ebda9817227a84fa168e8)':
+  '@awdlab/jig@0.0.18(e9bdd4454940a71c65b805086a1f1bd4)':
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/compiler': 22.3.4
@@ -4568,8 +4586,8 @@ snapshots:
       '@angular/forms': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
       '@angular/router': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
-      '@awdlab/jig-custom-types': 0.0.3
-      '@awdlab/jig-themes': 0.0.12
+      '@awdlab/jig-custom-types': 0.0.4
+      '@awdlab/jig-themes': 0.0.14
       '@floating-ui/dom': 1.8.1
       '@iconify/types': 2.0.0
       '@ngneers/signal-translate': 22.0.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))
