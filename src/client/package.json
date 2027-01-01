@@ -45,7 +45,7 @@
     "@ngrx/store-devtools": "22.0.1",
     "copy-to-clipboard": "^4.0.2",
     "eruda": "^3.4.3",
-    "immer": "^11.2.15",
+    "immer": "^11.2.26",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
     "tsx": "^4.23.16"
